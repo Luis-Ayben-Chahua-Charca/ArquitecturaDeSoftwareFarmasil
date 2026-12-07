@@ -30,6 +30,7 @@ Doce diagramas, en el orden del informe. Cada uno tiene su propia dirección (`�
 En cada diagrama se puede:
 
 - acercar, alejar, desplazar y verlo en pantalla completa;
+- descargarlo completo como imagen PNG en alta resolución con el botón **PNG**, con las capas que estén encendidas;
 - encender o apagar capas: **Notas**, **Referencias** (códigos ESP, RNF y DEC) y **Detalle técnico**
   (identificadores de controles y SQL literal);
 - hacer clic en un elemento para ver su detalle, sus relaciones y su trazabilidad en el panel lateral;
