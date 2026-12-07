@@ -6,6 +6,7 @@ import VisorSecuencia from './visor/VisorSecuencia.jsx';
 import VisorTabla from './visor/VisorTabla.jsx';
 import PanelLateral from './PanelLateral.jsx';
 import { ORDEN_EXPOSICION } from './exposicion.js';
+import { exportarPng } from './exportar.js';
 
 function codigoDeRuta() {
   const c = decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
@@ -136,6 +137,20 @@ export default function App() {
     URL.revokeObjectURL(a.href);
   };
 
+  const [exportando, setExportando] = useState(false);
+  const exportar = async () => {
+    if (!lienzo.current || exportando) return;
+    setExportando(true);
+    try {
+      await exportarPng(lienzo.current, codigo);
+    } catch (e) {
+      console.error(e);
+      window.alert(`No se pudo exportar ${codigo}: ${e.message || e}`);
+    } finally {
+      setExportando(false);
+    }
+  };
+
   const pantallaCompleta = () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else lienzo.current?.requestFullscreen?.();
@@ -205,6 +220,9 @@ export default function App() {
                 {c.nombre}
               </label>
             ))}
+            <button className="exportar" onClick={exportar} disabled={!datos || exportando} title="Descargar el diagrama completo como imagen PNG, con las capas encendidas">
+              {exportando ? 'Exportando…' : 'PNG'}
+            </button>
             <button className="icono" onClick={pantallaCompleta} title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
             <button className={`icono ${panelAbierto ? 'activo' : ''}`} onClick={() => setPanelAbierto((v) => !v)} title="Panel de información" aria-label="Panel de información">ⓘ</button>
           </div>
