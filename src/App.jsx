@@ -248,6 +248,7 @@ export default function App() {
           setPestana={setPestana}
           alCerrar={() => setPanelAbierto(false)}
           alCambiarDatos={alCambiarDatos}
+          alSeleccionar={alSeleccionar}
           capas={capas}
           sucio={sucio}
           estadoGuardado={estadoGuardado}

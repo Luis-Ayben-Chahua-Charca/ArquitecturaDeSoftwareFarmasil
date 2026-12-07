@@ -49,7 +49,10 @@ export function calcularAnclas(nodosRF, aristas, actividad = false) {
   const rect = (id) => {
     if (!rects.has(id)) {
       const n = mapa.get(id);
-      rects.set(id, n ? rectAbsoluto(n, mapa) : null);
+      let r = n ? rectAbsoluto(n, mapa) : null;
+      // En una interfaz (piruleta) las líneas llegan al círculo, no a la caja que incluye el nombre.
+      if (r && n.data?.el?.tipo === 'interfaz') r = { x: r.cx - 8, y: r.y, w: 16, h: 16, cx: r.cx, cy: r.y + 8 };
+      rects.set(id, r);
     }
     return rects.get(id);
   };
@@ -130,8 +133,9 @@ export function calcularAnclas(nodosRF, aristas, actividad = false) {
   for (const a of aristas) {
     if (!lados[a.id]) continue;
     const { lo, ld } = lados[a.id];
-    const [sx, sy] = punto(rect(a.origen), lo, fraccion[`${a.id}|o`] ?? 0.5);
-    const [tx, ty] = punto(rect(a.destino), ld, fraccion[`${a.id}|d`] ?? 0.5);
+    // posOrigen/posDestino (0 a 1) fijan a mano el punto del lado cuando el reparto automático cruza líneas.
+    const [sx, sy] = punto(rect(a.origen), lo, a.posOrigen ?? fraccion[`${a.id}|o`] ?? 0.5);
+    const [tx, ty] = punto(rect(a.destino), ld, a.posDestino ?? fraccion[`${a.id}|d`] ?? 0.5);
     res[a.id] = { sx, sy, tx, ty, lo, ld };
   }
   return res;

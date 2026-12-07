@@ -1,5 +1,6 @@
 import { CAPAS } from './catalogo.js';
-import { buscarElementoSecuencia, cambiarElementoSecuencia } from './visor/comun.js';
+import { useState } from 'react';
+import { NOMBRE_TIPO_ARISTA, buscarElementoSecuencia, cambiarElementoSecuencia } from './visor/comun.js';
 
 const LADOS = [['auto', 'Automático'], ['top', 'Arriba'], ['right', 'Derecha'], ['bottom', 'Abajo'], ['left', 'Izquierda']];
 const RUTAS = [['ortogonal', 'Ortogonal'], ['recta', 'Recta'], ['curva', 'Curva']];
@@ -43,7 +44,83 @@ function limpiar(obj) {
   return out;
 }
 
-function EditorGrafo({ datos, seleccion, cambiarDatos }) {
+const nombreNodo = (n) => `${(n.etiqueta || n.tipo).split('\n')[0]} · ${n.id}`;
+
+function SelectorNodo({ datos, valor, alCambiar }) {
+  const lista = [...datos.nodos].sort((a, b) => nombreNodo(a).localeCompare(nombreNodo(b)));
+  return (
+    <select value={valor} onChange={(e) => alCambiar(e.target.value)}>
+      {lista.map((n) => <option key={n.id} value={n.id}>{nombreNodo(n)}</option>)}
+    </select>
+  );
+}
+
+function SelectorTipo({ valor, alCambiar }) {
+  return (
+    <select value={valor} onChange={(e) => alCambiar(e.target.value)}>
+      {Object.entries(NOMBRE_TIPO_ARISTA).map(([k, t]) => <option key={k} value={k}>{t}</option>)}
+    </select>
+  );
+}
+
+// Punto del lado por el que sale o llega la flecha: 0 % es el extremo izquierdo o superior; vacío = automático.
+function PosicionLado({ valor, alCambiar }) {
+  return (
+    <input
+      type="number" min="0" max="100" step="5" placeholder="Automático"
+      value={valor === undefined ? '' : Math.round(valor * 100)}
+      onChange={(e) => alCambiar(e.target.value === '' ? undefined : Math.min(100, Math.max(0, Number(e.target.value))) / 100)}
+    />
+  );
+}
+
+function idLibre(lista, base) {
+  if (!lista.some((x) => x.id === base)) return base;
+  let k = 2;
+  while (lista.some((x) => x.id === `${base}-${k}`)) k += 1;
+  return `${base}-${k}`;
+}
+
+// Copia el elemento junto a sí mismo (mismo contenedor) y lo deja seleccionado.
+// Con «Duplicar con sus relaciones» la copia recibe también las relaciones del original.
+function duplicar(datos, n, conRelaciones, cambiarDatos, alSeleccionar) {
+  const nuevoId = idLibre(datos.nodos, n.id.replace(/-\d+$/, ''));
+  cambiarDatos((d) => {
+    const copia = { ...structuredClone(n), id: nuevoId, pos: { x: (n.pos?.x ?? 0) + 40, y: (n.pos?.y ?? 0) + 40 } };
+    let aristas = d.aristas;
+    if (conRelaciones) {
+      const nuevas = [];
+      for (const a of d.aristas) {
+        if (a.origen !== n.id && a.destino !== n.id) continue;
+        const id = idLibre([...aristas, ...nuevas], `${a.id}-copia`);
+        nuevas.push({ ...structuredClone(a), id, origen: a.origen === n.id ? nuevoId : a.origen, destino: a.destino === n.id ? nuevoId : a.destino, etqDesp: undefined });
+      }
+      aristas = [...aristas, ...nuevas];
+    }
+    return { ...d, nodos: [...d.nodos, copia], aristas };
+  });
+  alSeleccionar?.({ tipo: 'nodo', id: nuevoId });
+}
+
+function NuevaRelacion({ datos, n, cambiarDatos, alSeleccionar }) {
+  const [tipo, setTipo] = useState(datos.tipo === 'actividad' ? 'flujo' : 'dependencia');
+  const [destino, setDestino] = useState(datos.nodos.find((x) => x.id !== n.id)?.id);
+  const agregar = () => {
+    const id = idLibre(datos.aristas, `r${datos.aristas.length + 1}`);
+    cambiarDatos((d) => ({ ...d, aristas: [...d.aristas, { id, origen: n.id, destino, tipo }] }));
+    alSeleccionar?.({ tipo: 'arista', id });
+  };
+  return (
+    <fieldset className="nueva-relacion">
+      <legend>Nueva relación desde este elemento</legend>
+      <Campo etiqueta="Tipo"><SelectorTipo valor={tipo} alCambiar={setTipo} /></Campo>
+      <Campo etiqueta="Hasta"><SelectorNodo datos={datos} valor={destino} alCambiar={setDestino} /></Campo>
+      <button onClick={agregar} disabled={!destino}>Agregar relación</button>
+    </fieldset>
+  );
+}
+
+function EditorGrafo({ datos, seleccion, cambiarDatos, alSeleccionar }) {
   if (seleccion.tipo === 'carril') {
     const id = seleccion.id.replace('carril:', '');
     const c = datos.carriles.find((x) => x.id === id);
@@ -62,6 +139,12 @@ function EditorGrafo({ datos, seleccion, cambiarDatos }) {
     return (
       <>
         <h4>Relación ({a.tipo})</h4>
+        <Campo etiqueta="Tipo"><SelectorTipo valor={a.tipo} alCambiar={(v) => cambiar({ tipo: v })} /></Campo>
+        <div className="fila2">
+          <Campo etiqueta="Desde"><SelectorNodo datos={datos} valor={a.origen} alCambiar={(v) => cambiar({ origen: v, ladoOrigen: undefined })} /></Campo>
+          <Campo etiqueta="Hasta"><SelectorNodo datos={datos} valor={a.destino} alCambiar={(v) => cambiar({ destino: v, ladoDestino: undefined })} /></Campo>
+        </div>
+        <button className="enlace" onClick={() => cambiar({ origen: a.destino, destino: a.origen, ladoOrigen: a.ladoDestino, ladoDestino: a.ladoOrigen, etqOrigen: a.etqDestino, etqDestino: a.etqOrigen })}>Invertir el sentido</button>
         <Campo etiqueta="Etiqueta"><Texto valor={a.etiqueta} alCambiar={(v) => cambiar({ etiqueta: v })} /></Campo>
         <Campo etiqueta="Referencia (capa Referencias)"><input value={a.referencia ?? ''} onChange={(e) => cambiar({ referencia: e.target.value })} /></Campo>
         {a.etqDesp && <button className="enlace" onClick={() => cambiar({ etqDesp: undefined })}>Devolver la etiqueta a su sitio</button>}
@@ -88,8 +171,19 @@ function EditorGrafo({ datos, seleccion, cambiarDatos }) {
             </select>
           </Campo>
         </div>
+        <div className="fila2">
+          <Campo etiqueta="Punto de salida (%)"><PosicionLado valor={a.posOrigen} alCambiar={(v) => cambiar({ posOrigen: v })} /></Campo>
+          <Campo etiqueta="Punto de llegada (%)"><PosicionLado valor={a.posDestino} alCambiar={(v) => cambiar({ posDestino: v })} /></Campo>
+        </div>
         <Capa valor={a.capa} alCambiar={(v) => cambiar({ capa: v })} />
         <Oculto valor={a.oculto} alCambiar={(v) => cambiar({ oculto: v })} />
+        <div className="acciones-elemento">
+          <button className="peligro" onClick={() => {
+            if (!window.confirm('¿Eliminar esta relación del diagrama?')) return;
+            cambiarDatos((d) => ({ ...d, aristas: d.aristas.filter((x) => x.id !== a.id) }));
+            alSeleccionar?.(null);
+          }}>Eliminar relación</button>
+        </div>
       </>
     );
   }
@@ -138,6 +232,18 @@ function EditorGrafo({ datos, seleccion, cambiarDatos }) {
       })}
       {n.tipo !== 'grupo' && <Capa valor={n.capa} alCambiar={(v) => cambiar({ capa: v })} />}
       <Oculto valor={n.oculto} alCambiar={(v) => cambiar({ oculto: v })} />
+      <div className="acciones-elemento">
+        <button onClick={() => duplicar(datos, n, false, cambiarDatos, alSeleccionar)} title="Copia el elemento sin relaciones">Duplicar</button>
+        <button onClick={() => duplicar(datos, n, true, cambiarDatos, alSeleccionar)} title="Copia el elemento y también sus relaciones">Duplicar con sus relaciones</button>
+        <button className="peligro" onClick={() => {
+          if (datos.nodos.some((x) => x.padre === n.id)) { window.alert('Primero saca o elimina los elementos que contiene.'); return; }
+          const rel = datos.aristas.filter((a) => a.origen === n.id || a.destino === n.id).length;
+          if (!window.confirm(`¿Eliminar este elemento${rel ? ` y sus ${rel} relaciones` : ''}?`)) return;
+          cambiarDatos((d) => ({ ...d, nodos: d.nodos.filter((x) => x.id !== n.id), aristas: d.aristas.filter((a) => a.origen !== n.id && a.destino !== n.id) }));
+          alSeleccionar?.(null);
+        }}>Eliminar</button>
+      </div>
+      {n.tipo !== 'grupo' && <NuevaRelacion key={n.id} datos={datos} n={n} cambiarDatos={cambiarDatos} alSeleccionar={alSeleccionar} />}
     </>
   );
 }
@@ -175,7 +281,7 @@ function EditorSecuencia({ datos, seleccion, cambiarDatos }) {
 }
 
 export default function PanelEdicion({
-  datos, seleccion, alCambiarDatos, capas, sucio, estadoGuardado, guardar, descargar, reorganizar, descartar,
+  datos, seleccion, alCambiarDatos, alSeleccionar, capas, sucio, estadoGuardado, guardar, descargar, reorganizar, descartar,
 }) {
   const cambiarDatos = (f) => alCambiarDatos(f, true);
   const capasDistintas = Object.keys(CAPAS).some((k) => !!capas[k] !== !!datos.capas?.[k]);
@@ -196,7 +302,7 @@ export default function PanelEdicion({
       {seleccion ? (
         datos.tipo === 'secuencia'
           ? <EditorSecuencia datos={datos} seleccion={seleccion} cambiarDatos={cambiarDatos} />
-          : <EditorGrafo datos={datos} seleccion={seleccion} cambiarDatos={cambiarDatos} />
+          : <EditorGrafo datos={datos} seleccion={seleccion} cambiarDatos={cambiarDatos} alSeleccionar={alSeleccionar} />
       ) : (
         <div className="ayuda">
           <p>Haz clic en un elemento para editarlo.</p>
@@ -205,6 +311,8 @@ export default function PanelEdicion({
             <li><kbd>Shift</kbd> + arrastrar selecciona varios; <kbd>Ctrl</kbd> + clic añade a la selección.</li>
             <li>«Ocultar en la versión publicada» quita el elemento del sitio del profesor sin borrarlo.</li>
             <li>La capa decide qué interruptor lo muestra (Notas, Referencias, Detalle técnico).</li>
+            <li>Para crear una relación, arrastra el punto morado del borde derecho de un elemento y suéltalo sobre otro.</li>
+            <li>Al seleccionar un elemento puedes duplicarlo, con o sin sus relaciones, o eliminarlo. Al seleccionar una relación puedes cambiar su tipo y sus extremos.</li>
           </ul>
           {datos.tipo !== 'secuencia' && (
             <button onClick={reorganizar}>Reorganizar automáticamente</button>

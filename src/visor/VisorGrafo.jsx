@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Background, Controls, ReactFlow, ReactFlowProvider, useNodesInitialized, useNodesState, useReactFlow,
 } from '@xyflow/react';
-import { TIPOS_NODO } from './nodos.jsx';
+import { EdicionContexto, TIPOS_NODO } from './nodos.jsx';
 import { AristaFlotante, MarcadoresUML, calcularAnclas } from './aristas.jsx';
 import { disponerCarriles, disponerGrafo } from './disposicion.js';
 import { esVisible } from './comun.js';
@@ -180,6 +180,20 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
   const moverEtiqueta = useCallback((id, desp) => {
     alCambiarDatos((d) => ({ ...d, aristas: d.aristas.map((a) => (a.id === id ? { ...a, etqDesp: desp } : a)) }), true);
   }, [alCambiarDatos]);
+  // Relación nueva: se arrastra desde el tirador de un nodo y se suelta sobre cualquier parte de otro.
+  const conectar = useCallback((evento, estado) => {
+    const origen = estado.fromNode?.id;
+    const punto = 'changedTouches' in evento ? evento.changedTouches[0] : evento;
+    const destino = document.elementFromPoint(punto.clientX, punto.clientY)?.closest('.react-flow__node')?.getAttribute('data-id');
+    if (!origen || !destino || destino.startsWith('carril:')) return;
+    const tipo = datos.tipo === 'actividad' ? 'flujo' : datos.nodos.some((n) => n.tipo === 'estado') ? 'transicion' : 'dependencia';
+    let k = datos.aristas.length + 1;
+    while (datos.aristas.some((a) => a.id === `r${k}`)) k += 1;
+    const id = `r${k}`;
+    alCambiarDatos((d) => ({ ...d, aristas: [...d.aristas, { id, origen, destino, tipo }] }), true);
+    alSeleccionar({ tipo: 'arista', id });
+  }, [datos, alCambiarDatos, alSeleccionar]);
+
   const edges = useMemo(() => aristasVisibles.map((a) => ({
     id: a.id,
     source: a.origen,
@@ -199,7 +213,9 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
   })), [aristasVisibles, anclas, seleccion, tipoPorId, seleccionarArista, moverEtiqueta, capas, edicion]);
 
   return (
+    <EdicionContexto.Provider value={edicion}>
     <ReactFlow
+      className={edicion ? 'rf-edicion' : ''}
       nodes={nodes}
       edges={edges}
       nodeTypes={TIPOS_NODO}
@@ -210,7 +226,9 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
       onPaneClick={() => alSeleccionar(null)}
       onNodeDragStop={sincronizar}
       nodesDraggable={edicion}
-      nodesConnectable={false}
+      nodesConnectable={edicion}
+      onConnectEnd={edicion ? conectar : undefined}
+      connectionLineStyle={{ stroke: '#5d4fc4', strokeWidth: 1.5, strokeDasharray: '5 4' }}
       edgesFocusable={false}
       deleteKeyCode={null}
       selectionKeyCode={edicion ? 'Shift' : null}
@@ -225,6 +243,7 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
       <Background gap={24} size={1} color="#d9d8e6" />
       <Controls showInteractive={false} position="bottom-left" />
     </ReactFlow>
+    </EdicionContexto.Provider>
   );
 }
 

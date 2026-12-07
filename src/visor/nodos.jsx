@@ -1,4 +1,8 @@
+import { createContext, useContext } from 'react';
 import { Handle, NodeResizer, Position } from '@xyflow/react';
+
+// En modo edición cada nodo muestra un tirador para arrastrar una relación nueva hasta otro nodo.
+export const EdicionContexto = createContext(false);
 
 // React Flow necesita un "handle" por nodo para aceptar aristas; las aristas flotantes calculan
 // sus propios extremos, así que estos quedan invisibles en el centro.
@@ -7,6 +11,9 @@ function Anclas() {
     <>
       <Handle type="target" position={Position.Top} className="ancla-oculta" isConnectable={false} />
       <Handle type="source" position={Position.Bottom} className="ancla-oculta" isConnectable={false} />
+      {useContext(EdicionContexto) && (
+        <Handle type="source" id="conectar" position={Position.Right} className="ancla-conectar" title="Arrastra hasta otro elemento para crear una relación" />
+      )}
     </>
   );
 }
