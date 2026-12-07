@@ -32,11 +32,16 @@ En cada diagrama se puede:
 - acercar, alejar, desplazar y verlo en pantalla completa;
 - encender o apagar capas: **Notas**, **Referencias** (códigos ESP, RNF y DEC) y **Detalle técnico**
   (identificadores de controles y SQL literal);
-- hacer clic en un elemento para ver su detalle y sus relaciones en el panel lateral;
+- hacer clic en un elemento para ver su detalle, sus relaciones y su trazabilidad en el panel lateral;
 - leer por qué entra en la arquitectura final y consultar su fuente PlantUML.
 
 ACD-03 es una matriz y se muestra como tabla; con **Referencias** sus lecturas de verificación muestran
 su número H. AG-N2 no tiene fuente PlantUML: se reconstruyó desde la matriz de dependencias v2.00.
+
+La trazabilidad enlaza cada elemento con los requisitos de los que sale: la educción de su módulo si
+es general (un componente, un paquete, una fila de ACD-03), o la especificación y su ilación si es
+específico (un estado de GUI-03, una transición de EST-01). Un elemento sin trazabilidad propia muestra la
+de su contenedor, y cada código abre la línea exacta del documento en `docs/requisitos/`.
 
 El criterio de selección está en [seleccion-diagramas.md](seleccion-diagramas.md).
 
@@ -68,6 +73,12 @@ npm run dev
     «Ocultar en la versión publicada», que lo quita del sitio sin borrarlo.
   - **Guardar** escribe `public/diagramas/<código>.json`. El sitio publicado no tiene modo edición.
 
+Si cambian los documentos de `docs/requisitos/`, regenera el índice que usa el panel:
+
+```powershell
+npm run trazabilidad
+```
+
 ## Estructura
 
 | Ruta | Contenido |
@@ -75,6 +86,7 @@ npm run dev
 | `public/diagramas/*.json` | Un archivo por diagrama: elementos, relaciones, capas y posiciones |
 | `public/fuentes/` | Fuente PlantUML de cada diagrama (pestaña «Fuente» del portal); la matriz en el caso de AG-N2 |
 | `src/catalogo.js` | Orden del menú y estado de cada diagrama |
+| `src/trazabilidad.json` | Índice EDU, ILA, ESP y RNF con su archivo y línea; lo genera `scripts/trazabilidad.mjs` |
 | `src/visor/` | Visores: grafo, estados y actividad (React Flow + ELK), secuencia (SVG) y tabla (HTML) |
 | `docs/requisitos/` | Educciones, ilaciones, especificaciones, RNF, riesgos y trazabilidad |
 
