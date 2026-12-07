@@ -43,8 +43,8 @@
       "tipo": "estado",
       "etiqueta": "Bloqueado por devolución",
       "pos": {
-        "x": 980,
-        "y": 400
+        "x": 1007,
+        "y": 481
       },
       "traza": [
         "EDU-0015",
@@ -69,8 +69,8 @@
       "id": "fin",
       "tipo": "fin",
       "pos": {
-        "x": 1300,
-        "y": 138
+        "x": 1124,
+        "y": 76
       }
     },
     {
@@ -173,7 +173,7 @@
       "ladoDestino": "top",
       "etqDesp": {
         "x": 80,
-        "y": 83
+        "y": 82
       }
     },
     {
@@ -254,7 +254,11 @@
       "etiqueta": "T7 darDeBaja()\n[sin movimientos]",
       "referencia": "ESP-0044",
       "ladoOrigen": "top",
-      "ladoDestino": "bottom"
+      "ladoDestino": "bottom",
+      "etqDesp": {
+        "x": 1,
+        "y": -1
+      }
     },
     {
       "id": "nn1",

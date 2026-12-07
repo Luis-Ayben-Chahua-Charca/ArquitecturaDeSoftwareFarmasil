@@ -37,8 +37,8 @@
       "tipo": "inicio",
       "padre": "pantalla",
       "pos": {
-        "x": 250,
-        "y": 186
+        "x": 245,
+        "y": 103
       }
     },
     {
@@ -67,8 +67,8 @@
       "etiqueta": "Alta en preparación",
       "descripcion": "Formulario de captura",
       "pos": {
-        "x": 90,
-        "y": 400
+        "x": 118,
+        "y": 320
       },
       "traza": [
         "ESP-0033",

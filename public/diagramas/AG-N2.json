@@ -89,8 +89,8 @@
       "etiqueta": "Inventario (INV)",
       "color": "#F7E08A",
       "pos": {
-        "x": 567,
-        "y": 180
+        "x": 564,
+        "y": 176
       },
       "traza": [
         "EDU-0002"
@@ -105,8 +105,8 @@
       "etiqueta": "Restricciones de venta (RES)",
       "color": "#F2B3BC",
       "pos": {
-        "x": 870,
-        "y": 179
+        "x": 869,
+        "y": 176
       },
       "traza": [
         "EDU-0012"
@@ -153,8 +153,8 @@
       "etiqueta": "Reabastecimiento (REA)",
       "color": "#F7E08A",
       "pos": {
-        "x": 263,
-        "y": 469
+        "x": 258,
+        "y": 467
       },
       "traza": [
         "EDU-0016"
@@ -185,8 +185,8 @@
       "etiqueta": "Lotes (LOT)",
       "color": "#F7E08A",
       "pos": {
-        "x": 567,
-        "y": 605
+        "x": 564,
+        "y": 603
       },
       "traza": [
         "EDU-0015"
@@ -217,7 +217,7 @@
       "etiqueta": "Devoluciones (DEV)",
       "color": "#C6E5AE",
       "pos": {
-        "x": 903,
+        "x": 944,
         "y": 716
       },
       "traza": [
@@ -233,8 +233,8 @@
       "descripcion": "aspecto transversal",
       "color": "#FBCB9C",
       "pos": {
-        "x": 707,
-        "y": 955
+        "x": 719,
+        "y": 953
       },
       "traza": [
         "EDU-0013",
@@ -297,8 +297,8 @@
       "padre": "app",
       "etiqueta": "IProveedores",
       "pos": {
-        "x": 144,
-        "y": 196
+        "x": 158,
+        "y": 192
       },
       "traza": [
         "EDU-0014"
@@ -310,8 +310,8 @@
       "padre": "app",
       "etiqueta": "IInventario",
       "pos": {
-        "x": 480,
-        "y": 196
+        "x": 481,
+        "y": 192
       },
       "traza": [
         "EDU-0002"
@@ -323,8 +323,8 @@
       "padre": "app",
       "etiqueta": "IInventario",
       "pos": {
-        "x": 764,
-        "y": 196
+        "x": 766,
+        "y": 193
       },
       "traza": [
         "EDU-0002"
@@ -375,8 +375,8 @@
       "padre": "app",
       "etiqueta": "IReabastecimiento",
       "pos": {
-        "x": 289,
-        "y": 332
+        "x": 300,
+        "y": 335
       },
       "traza": [
         "EDU-0016"
@@ -388,8 +388,8 @@
       "padre": "app",
       "etiqueta": "IInventario",
       "pos": {
-        "x": 563,
-        "y": 332
+        "x": 569,
+        "y": 335
       },
       "traza": [
         "EDU-0002"
@@ -401,8 +401,8 @@
       "padre": "app",
       "etiqueta": "IInventario",
       "pos": {
-        "x": 614,
-        "y": 405
+        "x": 622,
+        "y": 407
       },
       "traza": [
         "EDU-0002"
@@ -454,7 +454,7 @@
       "etiqueta": "ILotes",
       "pos": {
         "x": 832,
-        "y": 621
+        "y": 620
       },
       "traza": [
         "EDU-0015"
@@ -466,8 +466,8 @@
       "padre": "app",
       "etiqueta": "IDevoluciones",
       "pos": {
-        "x": 943,
-        "y": 621
+        "x": 993,
+        "y": 626
       },
       "traza": [
         "EDU-0011"
