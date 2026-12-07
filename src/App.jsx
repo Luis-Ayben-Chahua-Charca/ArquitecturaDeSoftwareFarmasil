@@ -5,7 +5,7 @@ import VisorGrafo from './visor/VisorGrafo.jsx';
 import VisorSecuencia from './visor/VisorSecuencia.jsx';
 import VisorTabla from './visor/VisorTabla.jsx';
 import PanelLateral from './PanelLateral.jsx';
-import { ORDEN_EXPOSICION } from './exposicion.js';
+import { EXPO, ORDEN_EXPOSICION } from './expo.js';
 import { exportarPng } from './exportar.js';
 
 function codigoDeRuta() {
@@ -63,7 +63,7 @@ export default function App() {
   const [pestana, setPestana] = useState(EDICION ? 'edicion' : 'diagrama');
   const [panelAbierto, setPanelAbierto] = useState(() => window.innerWidth > 900);
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const [expo, setExpo] = useState(() => new URLSearchParams(window.location.search).has('expo'));
+  const [expo, setExpo] = useState(() => !!EXPO && new URLSearchParams(window.location.search).has('expo'));
   const lienzo = useRef(null);
 
   useEffect(() => {
@@ -198,9 +198,9 @@ export default function App() {
           <a href={`${REPOSITORIO}/tree/main/docs/requisitos`} target="_blank" rel="noreferrer">Requisitos y trazabilidad</a>
           <a href={REPOSITORIO} target="_blank" rel="noreferrer">Repositorio</a>
         </nav>
-        <button className={`boton-expo ${expo ? 'activo' : ''}`} onClick={alternarExpo} aria-pressed={expo} title="Recorrer los diagramas por orden de importancia">
+        {EXPO && <button className={`boton-expo ${expo ? 'activo' : ''}`} onClick={alternarExpo} aria-pressed={expo} title="Recorrer los diagramas por orden de importancia">
           {expo ? 'Salir de la exposición' : 'Exposición'}
-        </button>
+        </button>}
         {EDICION && <span className="modo-edicion">Modo edición (local)</span>}
       </header>
 
@@ -227,7 +227,7 @@ export default function App() {
             <button className={`icono ${panelAbierto ? 'activo' : ''}`} onClick={() => setPanelAbierto((v) => !v)} title="Panel de información" aria-label="Panel de información">ⓘ</button>
           </div>
         </div>
-        {expo && (
+        {EXPO && expo && (
           <div className="barra-expo">
             <button onClick={() => irExpo(-1)} disabled={posExpo <= 0}>
               ← {posExpo > 0 ? ORDEN_EXPOSICION[posExpo - 1] : 'Anterior'}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NOMBRE_TIPO_ARISTA, NOMBRE_TIPO_NODO, buscarElementoSecuencia } from './visor/comun.js';
 import PanelEdicion from './PanelEdicion.jsx';
 import Trazabilidad, { codigosDe } from './Trazabilidad.jsx';
-import { CIERRE, MARCO_TEORICO, ORDEN_EXPOSICION, PUNTOS } from './exposicion.js';
+import { EXPO, ORDEN_EXPOSICION } from './expo.js';
 
 function DetalleElemento({ datos, seleccion }) {
   if (!seleccion) {
@@ -129,7 +129,8 @@ function Fuente({ archivo }) {
 // Puntos del guion para el diagrama actual; el primero lleva el marco teórico y el último el cierre.
 function PuntosExposicion({ codigo }) {
   const n = ORDEN_EXPOSICION.indexOf(codigo);
-  if (n < 0) return null;
+  if (!EXPO || n < 0) return null;
+  const { CIERRE, MARCO_TEORICO, PUNTOS } = EXPO;
   return (
     <div className="puntos-expo">
       <h5>Exposición · {n + 1} de {ORDEN_EXPOSICION.length}</h5>
