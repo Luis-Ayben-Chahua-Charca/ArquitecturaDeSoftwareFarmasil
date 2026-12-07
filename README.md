@@ -51,14 +51,6 @@ es general (un componente, un paquete, una fila de ACD-03), o la especificación
 específico (un estado de GUI-03, una transición de EST-01). Un elemento sin trazabilidad propia muestra la
 de su contenedor, y cada código abre la línea exacta del documento en `docs/requisitos/`.
 
-### Recorrido «Exposición»
-
-El botón **Exposición** de la cabecera (o la dirección `…/?expo#/AG-N2`) recorre los diagramas por orden
-de importancia, que no es el del informe: AG-N2, ACD-01, ACD-03, VL-02, VL-04, EST-01, VP-01, SEC-01,
-VP-B, GUI-01, GUI-03 y VF-01. Una barra sobre el diagrama ofrece anterior y siguiente, y también se avanza
-con las flechas o con Av Pág y Re Pág, que es lo que envían los presentadores inalámbricos. El panel
-muestra los puntos del guion de cada diagrama, con el marco teórico en el primero y el cierre en el último.
-
 El criterio de selección está en [seleccion-diagramas.md](seleccion-diagramas.md).
 
 ### Requisitos, riesgos y trazabilidad
