@@ -23,13 +23,21 @@
       "estilo": "capa",
       "etiqueta": "Vista",
       "estereotipo": "layer",
-      "pos": {
+      "posDetalle": {
         "x": -192,
         "y": 292
       },
-      "tam": {
+      "tamDetalle": {
         "w": 238,
         "h": 187
+      },
+      "pos": {
+        "x": 0,
+        "y": 0
+      },
+      "tam": {
+        "w": 461,
+        "h": 136
       }
     },
     {
@@ -38,13 +46,21 @@
       "estilo": "capa",
       "etiqueta": "Controlador (VistaModelo)",
       "estereotipo": "layer",
-      "pos": {
-        "x": -193,
-        "y": 994
+      "posDetalle": {
+        "x": -122,
+        "y": 1003
       },
-      "tam": {
+      "tamDetalle": {
         "w": 773,
         "h": 699
+      },
+      "pos": {
+        "x": 531,
+        "y": 0
+      },
+      "tam": {
+        "w": 816,
+        "h": 272
       }
     },
     {
@@ -53,13 +69,21 @@
       "estilo": "capa",
       "etiqueta": "Modelo",
       "estereotipo": "layer",
-      "pos": {
-        "x": 855,
-        "y": 1354
+      "posDetalle": {
+        "x": 821,
+        "y": 1236
       },
-      "tam": {
+      "tamDetalle": {
         "w": 1634,
         "h": 1180
+      },
+      "pos": {
+        "x": 0,
+        "y": 363
+      },
+      "tam": {
+        "w": 1633,
+        "h": 603
       }
     },
     {
@@ -68,18 +92,26 @@
       "estilo": "paquete",
       "etiqueta": "Ventas (VEN)",
       "padre": "g-modelo",
-      "pos": {
-        "x": 77,
-        "y": 193
-      },
-      "tam": {
-        "w": 548,
-        "h": 622
-      },
       "traza": [
         "EDU-0001",
         "ESP-0001"
-      ]
+      ],
+      "posDetalle": {
+        "x": 77,
+        "y": 193
+      },
+      "tamDetalle": {
+        "w": 548,
+        "h": 622
+      },
+      "pos": {
+        "x": 444,
+        "y": 46
+      },
+      "tam": {
+        "w": 1167,
+        "h": 311
+      }
     },
     {
       "id": "g-lot",
@@ -87,17 +119,25 @@
       "estilo": "paquete",
       "etiqueta": "Lotes (LOT)",
       "padre": "g-modelo",
-      "pos": {
+      "traza": [
+        "EDU-0015"
+      ],
+      "posDetalle": {
         "x": 309,
         "y": 885
       },
-      "tam": {
+      "tamDetalle": {
         "w": 453,
         "h": 208
       },
-      "traza": [
-        "EDU-0015"
-      ]
+      "pos": {
+        "x": 724,
+        "y": 387
+      },
+      "tam": {
+        "w": 296,
+        "h": 194
+      }
     },
     {
       "id": "g-res",
@@ -105,17 +145,25 @@
       "estilo": "paquete",
       "etiqueta": "RestriccionesVenta (RES)",
       "padre": "g-modelo",
-      "pos": {
+      "traza": [
+        "EDU-0012"
+      ],
+      "posDetalle": {
         "x": 1133,
         "y": 885
       },
-      "tam": {
+      "tamDetalle": {
         "w": 479,
         "h": 142
       },
-      "traza": [
-        "EDU-0012"
-      ]
+      "pos": {
+        "x": 1260,
+        "y": 387
+      },
+      "tam": {
+        "w": 272,
+        "h": 163
+      }
     },
     {
       "id": "g-pag",
@@ -123,17 +171,25 @@
       "estilo": "paquete",
       "etiqueta": "MetodosPago (PAG)",
       "padre": "g-modelo",
-      "pos": {
+      "traza": [
+        "EDU-0009"
+      ],
+      "posDetalle": {
         "x": 782,
         "y": 885
       },
-      "tam": {
+      "tamDetalle": {
         "w": 330,
         "h": 142
       },
-      "traza": [
-        "EDU-0009"
-      ]
+      "pos": {
+        "x": 1044,
+        "y": 387
+      },
+      "tam": {
+        "w": 192,
+        "h": 163
+      }
     },
     {
       "id": "g-seg",
@@ -141,18 +197,26 @@
       "estilo": "paquete",
       "etiqueta": "Seguridad (transversal)",
       "padre": "g-modelo",
-      "pos": {
-        "x": 22,
-        "y": 885
-      },
-      "tam": {
-        "w": 266,
-        "h": 146
-      },
       "traza": [
         "EDU-0013",
         "RNF-0006"
-      ]
+      ],
+      "posDetalle": {
+        "x": 22,
+        "y": 885
+      },
+      "tamDetalle": {
+        "w": 266,
+        "h": 146
+      },
+      "pos": {
+        "x": 444,
+        "y": 387
+      },
+      "tam": {
+        "w": 256,
+        "h": 151
+      }
     },
     {
       "id": "g-pers",
@@ -160,17 +224,25 @@
       "estilo": "capa",
       "etiqueta": "Persistencia",
       "estereotipo": "layer",
-      "pos": {
-        "x": -31,
-        "y": 2208
+      "traza": [
+        "RNF-0009"
+      ],
+      "posDetalle": {
+        "x": -36,
+        "y": 2181
       },
-      "tam": {
+      "tamDetalle": {
         "w": 416,
         "h": 241
       },
-      "traza": [
-        "RNF-0009"
-      ]
+      "pos": {
+        "x": 1417,
+        "y": 0
+      },
+      "tam": {
+        "w": 518,
+        "h": 293
+      }
     },
     {
       "id": "VentaView",
@@ -201,13 +273,18 @@
           ]
         }
       ],
-      "pos": {
+      "traza": [
+        "ESP-0001"
+      ],
+      "posDetalle": {
         "x": 59,
         "y": 119
       },
-      "traza": [
-        "ESP-0001"
-      ]
+      "descripcion": "Pantalla XAML del registro de venta",
+      "pos": {
+        "x": 236,
+        "y": 46
+      }
     },
     {
       "id": "ViewModelBase",
@@ -223,9 +300,14 @@
           ]
         }
       ],
-      "pos": {
+      "posDetalle": {
         "x": 496,
         "y": 47
+      },
+      "descripcion": "Avisa a la Vista cuando cambia una propiedad",
+      "pos": {
+        "x": 22,
+        "y": 87
       }
     },
     {
@@ -255,13 +337,18 @@
           ]
         }
       ],
-      "pos": {
+      "traza": [
+        "ESP-0001"
+      ],
+      "posDetalle": {
         "x": 313,
         "y": 213
       },
-      "traza": [
-        "ESP-0001"
-      ]
+      "descripcion": "Estado y comandos de la pantalla de venta",
+      "pos": {
+        "x": 294,
+        "y": 80
+      }
     },
     {
       "id": "ICommand",
@@ -270,9 +357,14 @@
       "etiqueta": "ICommand",
       "estereotipo": ".NET",
       "padre": "g-ctrl",
-      "pos": {
+      "posDetalle": {
         "x": 22,
         "y": 397
+      },
+      "descripcion": "Contrato .NET de las acciones de la Vista",
+      "pos": {
+        "x": 566,
+        "y": 46
       }
     },
     {
@@ -287,11 +379,22 @@
           "lineas": [
             "+ consultarVentas(filtro) : IList<Venta>"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0001, 0002, 0003, 0004"
+          ]
         }
       ],
-      "pos": {
+      "posDetalle": {
         "x": 22,
         "y": 136
+      },
+      "descripcion": "Lo que Ventas ofrece a otros módulos",
+      "pos": {
+        "x": 201,
+        "y": 113
       }
     },
     {
@@ -311,11 +414,22 @@
             "+ crearVenta(lineas, idMetodoPago : int) : int",
             "+ consultarVentas(filtro) : IList<Venta>"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0001, 0002, 0003, 0004"
+          ]
         }
       ],
-      "pos": {
+      "posDetalle": {
         "x": 98,
         "y": 230
+      },
+      "descripcion": "Reglas de la venta; usa a los otros módulos por sus interfaces",
+      "pos": {
+        "x": 431,
+        "y": 147
       }
     },
     {
@@ -330,11 +444,22 @@
             "+ agregar(v : Venta) : void",
             "+ obtener(id : int) : Venta"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0001, 0002, 0003, 0004"
+          ]
         }
       ],
-      "pos": {
+      "posDetalle": {
         "x": 267,
         "y": 456
+      },
+      "descripcion": "Guardar y leer ventas, visto desde el Modelo",
+      "pos": {
+        "x": 753,
+        "y": 178
       }
     },
     {
@@ -344,9 +469,14 @@
       "etiqueta": "Venta",
       "estereotipo": "entity",
       "padre": "g-ven",
-      "pos": {
+      "posDetalle": {
         "x": 127,
         "y": 472
+      },
+      "descripcion": "Cabecera de la venta",
+      "pos": {
+        "x": 810,
+        "y": 90
       }
     },
     {
@@ -356,9 +486,14 @@
       "etiqueta": "DetalleVenta",
       "estereotipo": "entity",
       "padre": "g-ven",
-      "pos": {
+      "posDetalle": {
         "x": 123,
         "y": 554
+      },
+      "descripcion": "Línea de la venta",
+      "pos": {
+        "x": 1017,
+        "y": 90
       }
     },
     {
@@ -377,8 +512,19 @@
             "+ descontar(idLote : int, cantidad : int) : void",
             "+ restituir(idLote : int, cantidad : int) : void"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0041, 0042, 0043, 0044"
+          ]
         }
       ],
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "descripcion": "Remesas vendibles, FEFO y descuento de stock",
       "pos": {
         "x": 22,
         "y": 46
@@ -396,8 +542,19 @@
           "lineas": [
             "+ restriccionesActivas(idProducto : int) : IList<RestriccionDto>"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0029, 0030, 0031, 0032"
+          ]
         }
       ],
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "descripcion": "Restricciones activas de un medicamento",
       "pos": {
         "x": 22,
         "y": 46
@@ -415,8 +572,19 @@
           "lineas": [
             "+ metodosActivos() : IList<MetodoPagoDto>"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0017, 0018, 0019, 0020"
+          ]
         }
       ],
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "descripcion": "Métodos de pago activos",
       "pos": {
         "x": 22,
         "y": 46
@@ -434,8 +602,19 @@
             "+ UsuarioActual : SesionUsuario",
             "+ exigirRol(rol : Rol) : void"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0033, 0034, 0035, 0036"
+          ]
         }
       ],
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "descripcion": "Usuario actual y verificación de su rol",
       "pos": {
         "x": 22,
         "y": 46
@@ -456,9 +635,14 @@
           ]
         }
       ],
-      "pos": {
+      "posDetalle": {
         "x": 198,
         "y": 55
+      },
+      "descripcion": "Guarda la venta en DB_FARMASIL con ADO.NET",
+      "pos": {
+        "x": 22,
+        "y": 161
       }
     },
     {
@@ -477,8 +661,13 @@
           ]
         }
       ],
-      "pos": {
+      "posDetalle": {
         "x": 22,
+        "y": 46
+      },
+      "descripcion": "Abre, confirma o revierte la transacción",
+      "pos": {
+        "x": 38,
         "y": 46
       }
     },
@@ -489,9 +678,14 @@
       "etiqueta": "DB_FARMASIL",
       "estereotipo": "database, SQL Server Express",
       "padre": "g-pers",
-      "pos": {
+      "posDetalle": {
         "x": 33,
         "y": 173
+      },
+      "descripcion": "Base de datos SQL Server Express",
+      "pos": {
+        "x": 294,
+        "y": 71
       }
     },
     {
@@ -499,9 +693,13 @@
       "tipo": "nota",
       "padre": "g-vista",
       "etiqueta": "La Vista no conoce el Modelo:\nsolo se enlaza a la VistaModelo.",
-      "pos": {
+      "posDetalle": {
         "x": 22,
         "y": 46
+      },
+      "pos": {
+        "x": 22,
+        "y": 54
       }
     },
     {
@@ -510,9 +708,13 @@
       "capa": "notas",
       "padre": "g-ven",
       "etiqueta": "Interfaz provista a\nDocumentacionTributaria\ny ReportesVentas",
-      "pos": {
+      "posDetalle": {
         "x": 83,
         "y": 46
+      },
+      "pos": {
+        "x": 22,
+        "y": 125
       }
     },
     {
@@ -521,9 +723,13 @@
       "capa": "notas",
       "padre": "g-modelo",
       "etiqueta": "Ventas solo usa las interfaces de los paquetes de los que depende\n(PAG, RES, LOT). El precio y el nombre del medicamento llegan en\nRemesaVendibleDto a través de ILotes (LOT → INV), sin dependencia\ndirecta Ventas → Inventario.\nISesion entrega un SesionUsuario (IdUsuario, NombreUsuario, Rol), sin\nel hash de la contraseña. ILotes completa: matriz de interfaces, 5 bis.",
-      "pos": {
+      "posDetalle": {
         "x": 190,
         "y": 46
+      },
+      "pos": {
+        "x": 22,
+        "y": 60
       }
     }
   ],
@@ -664,5 +870,7 @@
   ],
   "traza": [
     "ESP-0001"
-  ]
+  ],
+  "vistaSimple": true,
+  "direccion": "RIGHT"
 }

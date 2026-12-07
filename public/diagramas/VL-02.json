@@ -2,7 +2,6 @@
   "codigo": "VL-02",
   "titulo": "Modelo de dominio",
   "tipo": "grafo",
-  "direccion": "RIGHT",
   "entregable": "Vista lógica",
   "version": "v02.00",
   "fuente": "docs/diagramas/plaintext-VistaLogica/VL-02_ModeloDominio.puml",
@@ -20,21 +19,162 @@
   },
   "nodos": [
     {
+      "id": "s-base",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Catálogo base",
+      "pos": {
+        "x": 1026,
+        "y": 0
+      },
+      "tam": {
+        "w": 340,
+        "h": 437
+      },
+      "posDetalle": {
+        "x": 1160,
+        "y": 0
+      },
+      "tamDetalle": {
+        "w": 340,
+        "h": 504
+      }
+    },
+    {
+      "id": "s-inv",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Inventario físico",
+      "pos": {
+        "x": 410,
+        "y": 583
+      },
+      "tam": {
+        "w": 340,
+        "h": 540
+      },
+      "posDetalle": {
+        "x": 522,
+        "y": 718
+      },
+      "tamDetalle": {
+        "w": 406,
+        "h": 741
+      }
+    },
+    {
+      "id": "s-abast",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Abastecimiento",
+      "pos": {
+        "x": 0,
+        "y": 583
+      },
+      "tam": {
+        "w": 340,
+        "h": 523
+      },
+      "posDetalle": {
+        "x": 0,
+        "y": 718
+      },
+      "tamDetalle": {
+        "w": 452,
+        "h": 592
+      }
+    },
+    {
+      "id": "s-op",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Operación diaria",
+      "pos": {
+        "x": 820,
+        "y": 583
+      },
+      "tam": {
+        "w": 670,
+        "h": 400
+      },
+      "posDetalle": {
+        "x": 998,
+        "y": 718
+      },
+      "tamDetalle": {
+        "w": 872,
+        "h": 484
+      }
+    },
+    {
+      "id": "s-deriv",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Derivados de la operación diaria",
+      "pos": {
+        "x": 1436,
+        "y": 0
+      },
+      "tam": {
+        "w": 340,
+        "h": 513
+      },
+      "posDetalle": {
+        "x": 1570,
+        "y": 0
+      },
+      "tamDetalle": {
+        "w": 400,
+        "h": 648
+      }
+    },
+    {
+      "id": "s-prov",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Gestión de proveedores",
+      "pos": {
+        "x": 0,
+        "y": 0
+      },
+      "tam": {
+        "w": 956,
+        "h": 405
+      },
+      "posDetalle": {
+        "x": 0,
+        "y": 0
+      },
+      "tamDetalle": {
+        "w": 1090,
+        "h": 506
+      }
+    },
+    {
       "id": "p1",
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "MetodosPago (PAG)",
-      "pos": {
-        "x": 1230,
-        "y": 1124
-      },
-      "tam": {
-        "w": 272,
-        "h": 158
-      },
       "traza": [
         "EDU-0009"
-      ]
+      ],
+      "padre": "s-base",
+      "pos": {
+        "x": 22,
+        "y": 252
+      },
+      "tam": {
+        "w": 250,
+        "h": 163
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 302
+      },
+      "tamDetalle": {
+        "w": 272,
+        "h": 180
+      }
     },
     {
       "id": "MetodoPago",
@@ -49,9 +189,20 @@
             "- idMetodoPago : int",
             "- nombreMetodo : string {unique}"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0017, 0018, 0019, 0020"
+          ]
         }
       ],
+      "descripcion": "Medio de pago aceptado en la venta",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -61,17 +212,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "Proveedores (PRV)",
-      "pos": {
-        "x": 2143,
-        "y": 527
-      },
-      "tam": {
-        "w": 292,
-        "h": 191
-      },
       "traza": [
         "EDU-0014"
-      ]
+      ],
+      "padre": "s-base",
+      "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "tam": {
+        "w": 296,
+        "h": 178
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 296,
+        "h": 228
+      }
     },
     {
       "id": "Proveedor",
@@ -88,9 +248,20 @@
             "- razonSocial : string",
             "- telefono : string [0..1]"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0037, 0038, 0039, 0040"
+          ]
         }
       ],
+      "descripcion": "Laboratorio o distribuidora que abastece la farmacia",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -100,17 +271,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "Inventario (INV)",
-      "pos": {
-        "x": 1707,
-        "y": 871
-      },
-      "tam": {
-        "w": 362,
-        "h": 252
-      },
       "traza": [
         "EDU-0002"
-      ]
+      ],
+      "padre": "s-inv",
+      "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "tam": {
+        "w": 296,
+        "h": 206
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 362,
+        "h": 273
+      }
     },
     {
       "id": "Producto",
@@ -142,9 +322,20 @@
             "Catálogo del medicamento; no",
             "conoce sus remesas ni su stock"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0005, 0006, 0007, 0008"
+          ]
         }
       ],
+      "descripcion": "Medicamento del catálogo; no guarda stock",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -154,17 +345,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "Lotes (LOT)",
-      "pos": {
-        "x": 1267,
-        "y": 482
-      },
-      "tam": {
-        "w": 311,
-        "h": 351
-      },
       "traza": [
         "EDU-0015"
-      ]
+      ],
+      "padre": "s-inv",
+      "pos": {
+        "x": 22,
+        "y": 280
+      },
+      "tam": {
+        "w": 296,
+        "h": 238
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 347
+      },
+      "tamDetalle": {
+        "w": 311,
+        "h": 372
+      }
     },
     {
       "id": "Lote",
@@ -202,9 +402,20 @@
             "Existencias reales y vencimiento de una",
             "remesa; criterio FEFO (ESP-0001, 0041-0044)"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0041, 0042, 0043, 0044"
+          ]
         }
       ],
+      "descripcion": "Remesa con su stock y su vencimiento (FEFO)",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -214,17 +425,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "Ventas (VEN)",
-      "pos": {
-        "x": 442,
-        "y": 1025
-      },
-      "tam": {
-        "w": 714,
-        "h": 236
-      },
       "traza": [
         "EDU-0001"
-      ]
+      ],
+      "padre": "s-op",
+      "pos": {
+        "x": 346,
+        "y": 46
+      },
+      "tam": {
+        "w": 302,
+        "h": 332
+      },
+      "posDetalle": {
+        "x": 346,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 504,
+        "h": 416
+      }
     },
     {
       "id": "Venta",
@@ -254,11 +474,22 @@
             "Registrar la venta de varias líneas",
             "en una sola transacción (ESP-0001)"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0001, 0002, 0003, 0004"
+          ]
         }
       ],
+      "descripcion": "Cabecera de una venta de varias líneas",
       "pos": {
         "x": 22,
-        "y": 63
+        "y": 46
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 46
       }
     },
     {
@@ -280,11 +511,22 @@
           "lineas": [
             "+ subtotal() : decimal"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0001, 0002, 0003, 0004"
+          ]
         }
       ],
+      "descripcion": "Línea vendida de una remesa concreta",
       "pos": {
-        "x": 502,
-        "y": 46
+        "x": 57,
+        "y": 188
+      },
+      "posDetalle": {
+        "x": 221,
+        "y": 238
       }
     },
     {
@@ -292,17 +534,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "RestriccionesVenta (RES)",
-      "pos": {
-        "x": 1341,
-        "y": 869
-      },
-      "tam": {
-        "w": 292,
-        "h": 219
-      },
       "traza": [
         "EDU-0012"
-      ]
+      ],
+      "padre": "s-op",
+      "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "tam": {
+        "w": 296,
+        "h": 221
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 296,
+        "h": 256
+      }
     },
     {
       "id": "RestriccionVenta",
@@ -324,9 +575,20 @@
           "lineas": [
             "+ esBloqueante() : bool"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0029, 0030, 0031, 0032"
+          ]
         }
       ],
+      "descripcion": "Regla que advierte o bloquea la venta de un medicamento",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -336,17 +598,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "DocumentacionTributaria (DOC)",
-      "pos": {
-        "x": 12,
-        "y": 1025
-      },
-      "tam": {
-        "w": 356,
-        "h": 252
-      },
       "traza": [
         "EDU-0003"
-      ]
+      ],
+      "padre": "s-deriv",
+      "pos": {
+        "x": 22,
+        "y": 269
+      },
+      "tam": {
+        "w": 296,
+        "h": 222
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 353
+      },
+      "tamDetalle": {
+        "w": 356,
+        "h": 273
+      }
     },
     {
       "id": "ComprobanteTributario",
@@ -370,9 +641,20 @@
             "+ anular() : void",
             "+ esModificable() : bool"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0009, 0010, 0011, 0012"
+          ]
         }
       ],
+      "descripcion": "Boleta o factura emitida para una venta",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -382,17 +664,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "ReportesVentas (REP)",
-      "pos": {
-        "x": 70,
-        "y": 1313
-      },
-      "tam": {
-        "w": 246,
-        "h": 257
-      },
       "traza": [
         "EDU-0010"
-      ]
+      ],
+      "padre": "s-deriv",
+      "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "tam": {
+        "w": 296,
+        "h": 195
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 246,
+        "h": 279
+      }
     },
     {
       "id": "ReporteVentas",
@@ -421,9 +712,20 @@
             "Índice de reportes generados; sin",
             "referencias a otras entidades (log)"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0021, 0022, 0023, 0024"
+          ]
         }
       ],
+      "descripcion": "Reporte generado sobre un período",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -433,17 +735,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "Devoluciones (DEV)",
-      "pos": {
-        "x": 571,
-        "y": 12
-      },
-      "tam": {
-        "w": 585,
-        "h": 285
-      },
       "traza": [
         "EDU-0011"
-      ]
+      ],
+      "padre": "s-prov",
+      "pos": {
+        "x": 618,
+        "y": 46
+      },
+      "tam": {
+        "w": 316,
+        "h": 337
+      },
+      "posDetalle": {
+        "x": 680,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 388,
+        "h": 438
+      }
     },
     {
       "id": "OrdenDevolucion",
@@ -469,9 +780,20 @@
             "+ eliminar() : void",
             "+ esModificable() : bool"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0025, 0026, 0027, 0028"
+          ]
         }
       ],
+      "descripcion": "Devolución de remesas a su proveedor",
       "pos": {
+        "x": 42,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -489,11 +811,22 @@
             "- idDetalleDev : int",
             "- cantidadDevolver : int"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0025, 0026, 0027, 0028"
+          ]
         }
       ],
+      "descripcion": "Remesa y cantidad que se devuelven",
       "pos": {
-        "x": 386,
-        "y": 146
+        "x": 22,
+        "y": 220
+      },
+      "posDetalle": {
+        "x": 33,
+        "y": 304
       }
     },
     {
@@ -501,17 +834,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "AlertasVencimiento (ALV)",
-      "pos": {
-        "x": 781,
-        "y": 333
-      },
-      "tam": {
-        "w": 375,
-        "h": 445
-      },
       "traza": [
         "EDU-0004"
-      ]
+      ],
+      "padre": "s-prov",
+      "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "tam": {
+        "w": 568,
+        "h": 221
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 630,
+        "h": 289
+      }
     },
     {
       "id": "ReglaAlertaVencimiento",
@@ -535,9 +877,20 @@
             "+ fechaLimite(hoy : DateOnly) : DateOnly",
             "+ registrarVerificacion(ahora : DateTime) : void"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0013, 0014, 0015, 0016"
+          ]
         }
       ],
+      "descripcion": "Umbral para avisar de vencimientos próximos",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -568,11 +921,22 @@
             "Histórico del retiro; conserva copias",
             "de texto aunque la remesa se elimine"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0013, 0014, 0015, 0016"
+          ]
         }
       ],
+      "descripcion": "Histórico de una remesa retirada",
       "pos": {
-        "x": 118,
-        "y": 250
+        "x": 294,
+        "y": 72
+      },
+      "posDetalle": {
+        "x": 373,
+        "y": 73
       }
     },
     {
@@ -580,17 +944,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "Reabastecimiento (REA)",
-      "pos": {
-        "x": 1271,
-        "y": 1318
-      },
-      "tam": {
-        "w": 362,
-        "h": 219
-      },
       "traza": [
         "EDU-0016"
-      ]
+      ],
+      "padre": "s-abast",
+      "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "tam": {
+        "w": 296,
+        "h": 206
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 46
+      },
+      "tamDetalle": {
+        "w": 362,
+        "h": 240
+      }
     },
     {
       "id": "ItemReabastecimiento",
@@ -612,9 +985,20 @@
           "lineas": [
             "+ cambiarPrioridad(p : Prioridad) : void"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0045, 0046, 0047, 0048"
+          ]
         }
       ],
+      "descripcion": "Medicamento pendiente de reponer",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -624,17 +1008,26 @@
       "tipo": "grupo",
       "estilo": "paquete",
       "etiqueta": "ComparacionPrecios (COT)",
-      "pos": {
-        "x": 1225,
-        "y": 1573
-      },
-      "tam": {
-        "w": 408,
-        "h": 219
-      },
       "traza": [
         "EDU-0017"
-      ]
+      ],
+      "padre": "s-abast",
+      "pos": {
+        "x": 22,
+        "y": 280
+      },
+      "tam": {
+        "w": 296,
+        "h": 221
+      },
+      "posDetalle": {
+        "x": 22,
+        "y": 314
+      },
+      "tamDetalle": {
+        "w": 408,
+        "h": 256
+      }
     },
     {
       "id": "CotizacionProveedor",
@@ -656,9 +1049,20 @@
           "lineas": [
             "+ esMasRecienteQue(otra : CotizacionProveedor) : bool"
           ]
+        },
+        {
+          "capa": "referencias",
+          "lineas": [
+            "ESP-0049, 0050, 0051, 0052"
+          ]
         }
       ],
+      "descripcion": "Precio que ofrece un proveedor por un medicamento",
       "pos": {
+        "x": 22,
+        "y": 46
+      },
+      "posDetalle": {
         "x": 22,
         "y": 46
       }
@@ -670,8 +1074,12 @@
       "etiqueta": "Mecanismos comunes (detalle en VL-03)\n«desactivable»: hereda de RegistroDesactivable (estado Activo/Inactivo)\n«auditable»: realiza IAuditable (registradoPor : Usuario, RNF-0006)\nTipos enumerados (EstadoLote, TipoComprobante, ...): ver VL-03",
       "estilo": "leyenda",
       "pos": {
-        "x": 2525,
-        "y": 985
+        "x": 1836,
+        "y": 0
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 0
       }
     },
     {
@@ -680,8 +1088,12 @@
       "capa": "notas",
       "etiqueta": "{stockActual >= 0}\n{unique (medicamento, numeroLote)}\n{al registrar: stockActual > 0}\n{desbloquear solo si no estaVencido(hoy)}\n{estadoLote = Disponible implica stockActual > 0\n (CHECK en el motor, sin valor inicial de stock)}\n{regla única del estado (DEC-034): Disponible con\n stock 0 pasa a Agotado; Agotado con stock > 0 y no\n vencida pasa a Disponible; Bloqueado solo cambia\n por alertas y devoluciones}\n{stock y estado se fijan en una sola sentencia}",
       "pos": {
-        "x": 2525,
-        "y": 288
+        "x": 1836,
+        "y": 108
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 108
       }
     },
     {
@@ -690,8 +1102,12 @@
       "capa": "notas",
       "etiqueta": "{montoTotal = líneas->sum(cantidad * precioUnitario)}\n{cada línea: remesaVendida.esVendible(hoy)\n (medicamento y remesa Disponible, stock > 0,\n no vencida) y cantidad <= remesaVendida.stockActual}\n{una remesa aparece una sola vez por venta;\n si se repite, se acumula la cantidad}\n{se evalúan todas las restricciones activas\n del medicamento (ESP-0001)}",
       "pos": {
-        "x": 2525,
-        "y": 727
+        "x": 1836,
+        "y": 335
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 335
       }
     },
     {
@@ -700,8 +1116,12 @@
       "capa": "notas",
       "etiqueta": "{por cada Venta, a lo sumo un\n comprobante con estadoDocumento = Emitido}\n{Anulado no es modificable (ESP-0011)}",
       "pos": {
-        "x": 2525,
-        "y": 633
+        "x": 1836,
+        "y": 511
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 511
       }
     },
     {
@@ -710,8 +1130,12 @@
       "capa": "notas",
       "etiqueta": "{motivo = PorDepuracionDeError implica comentario no vacío}\n{cada línea: remesaDevuelta.entregadoPor = remitidaA}\n{remitidaA es de solo lectura una vez registrada}\n{una remesa aparece una sola vez por orden}\n{estadoOrden <> Eliminada implica líneas->notEmpty()}\n{eliminar(): borra las líneas y marca Eliminada (ESP-0028)}\n{completar(): cada línea cantidadDevolver\n <= remesaDevuelta.stockActual (ESP-0027)}\n{Completada no es modificable ni eliminable (ESP-0027, 0028)}",
       "pos": {
-        "x": 2525,
-        "y": 12
+        "x": 1836,
+        "y": 602
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 602
       }
     },
     {
@@ -720,8 +1144,12 @@
       "capa": "notas",
       "etiqueta": "{unique (aReabastecer)}: un medicamento\nfigura a lo sumo una vez en la lista",
       "pos": {
-        "x": 2525,
-        "y": 908
+        "x": 1836,
+        "y": 795
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 795
       }
     },
     {
@@ -730,8 +1158,12 @@
       "capa": "notas",
       "etiqueta": "remesaRetirada queda nula si la remesa\nse elimina (ON DELETE SET NULL)\nLa remesa de un retiro no se modifica\n(DEC-035); una remesa admite varios retiros",
       "pos": {
-        "x": 2525,
-        "y": 521
+        "x": 1836,
+        "y": 869
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 869
       }
     },
     {
@@ -740,8 +1172,12 @@
       "capa": "notas",
       "etiqueta": "{a lo sumo una regla con estado = Activo}\nfechaUltimaVerif nula = todavía no evaluada",
       "pos": {
-        "x": 2525,
-        "y": 211
+        "x": 1836,
+        "y": 977
+      },
+      "posDetalle": {
+        "x": 2030,
+        "y": 977
       }
     }
   ],
@@ -870,7 +1306,8 @@
       "tipo": "asociacion",
       "etiqueta": "cotiza",
       "etqOrigen": "0..*",
-      "etqDestino": "1"
+      "etqDestino": "1",
+      "ladoOrigen": "left"
     },
     {
       "id": "r15",
@@ -930,5 +1367,6 @@
       "tipo": "nota",
       "capa": "notas"
     }
-  ]
+  ],
+  "vistaSimple": true
 }
