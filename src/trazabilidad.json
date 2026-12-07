@@ -1,0 +1,1164 @@
+{
+ "EDU-0001": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 31,
+  "nombre": "Gestión de ventas",
+  "especificaciones": [
+   "ESP-0001",
+   "ESP-0002",
+   "ESP-0003",
+   "ESP-0004"
+  ]
+ },
+ "EDU-0002": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 50,
+  "nombre": "Gestión de inventario",
+  "especificaciones": [
+   "ESP-0005",
+   "ESP-0006",
+   "ESP-0007",
+   "ESP-0008"
+  ]
+ },
+ "EDU-0003": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 69,
+  "nombre": "Gestión de documentación tributaria",
+  "especificaciones": [
+   "ESP-0009",
+   "ESP-0010",
+   "ESP-0011",
+   "ESP-0012"
+  ]
+ },
+ "EDU-0004": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 88,
+  "nombre": "Gestión de alertas de productos vencidos",
+  "especificaciones": [
+   "ESP-0013",
+   "ESP-0014",
+   "ESP-0015",
+   "ESP-0016"
+  ]
+ },
+ "EDU-0009": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 107,
+  "nombre": "Gestión de métodos de pago",
+  "especificaciones": [
+   "ESP-0017",
+   "ESP-0018",
+   "ESP-0019",
+   "ESP-0020"
+  ]
+ },
+ "EDU-0010": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 126,
+  "nombre": "Gestión de reportes de ventas",
+  "especificaciones": [
+   "ESP-0021",
+   "ESP-0022",
+   "ESP-0023",
+   "ESP-0024"
+  ]
+ },
+ "EDU-0011": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 145,
+  "nombre": "Gestión de devoluciones a proveedores",
+  "especificaciones": [
+   "ESP-0025",
+   "ESP-0026",
+   "ESP-0027",
+   "ESP-0028"
+  ]
+ },
+ "EDU-0012": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 164,
+  "nombre": "Gestión de alertas de restricciones de venta",
+  "especificaciones": [
+   "ESP-0029",
+   "ESP-0030",
+   "ESP-0031",
+   "ESP-0032"
+  ]
+ },
+ "EDU-0013": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 183,
+  "nombre": "Gestión de usuarios",
+  "especificaciones": [
+   "ESP-0033",
+   "ESP-0034",
+   "ESP-0035",
+   "ESP-0036"
+  ]
+ },
+ "EDU-0014": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 202,
+  "nombre": "Gestión de proveedores",
+  "especificaciones": [
+   "ESP-0037",
+   "ESP-0038",
+   "ESP-0039",
+   "ESP-0040"
+  ]
+ },
+ "EDU-0015": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 221,
+  "nombre": "Gestión de lotes",
+  "especificaciones": [
+   "ESP-0041",
+   "ESP-0042",
+   "ESP-0043",
+   "ESP-0044"
+  ]
+ },
+ "EDU-0016": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 240,
+  "nombre": "Gestión de reabastecimiento",
+  "especificaciones": [
+   "ESP-0045",
+   "ESP-0046",
+   "ESP-0047",
+   "ESP-0048"
+  ]
+ },
+ "EDU-0017": {
+  "tipo": "EDU",
+  "archivo": "01-educciones.md",
+  "linea": 259,
+  "nombre": "Gestión de comparación de precios de proveedores",
+  "especificaciones": [
+   "ESP-0049",
+   "ESP-0050",
+   "ESP-0051",
+   "ESP-0052"
+  ]
+ },
+ "ILA-0001": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 5,
+  "nombre": "Creación del registro de venta",
+  "edu": "EDU-0001",
+  "esp": "ESP-0001",
+  "fase": "Crear"
+ },
+ "ILA-0002": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 24,
+  "nombre": "Consulta del registro de venta",
+  "edu": "EDU-0001",
+  "esp": "ESP-0002",
+  "fase": "Leer"
+ },
+ "ILA-0003": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 43,
+  "nombre": "Actualización del registro de venta",
+  "edu": "EDU-0001",
+  "esp": "ESP-0003",
+  "fase": "Actualizar"
+ },
+ "ILA-0004": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 62,
+  "nombre": "Eliminación del registro de venta",
+  "edu": "EDU-0001",
+  "esp": "ESP-0004",
+  "fase": "Eliminar"
+ },
+ "ILA-0005": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 85,
+  "nombre": "Creación del producto de inventario",
+  "edu": "EDU-0002",
+  "esp": "ESP-0005",
+  "fase": "Crear"
+ },
+ "ILA-0006": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 104,
+  "nombre": "Consulta del producto de inventario",
+  "edu": "EDU-0002",
+  "esp": "ESP-0006",
+  "fase": "Leer"
+ },
+ "ILA-0007": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 123,
+  "nombre": "Actualización del producto de inventario",
+  "edu": "EDU-0002",
+  "esp": "ESP-0007",
+  "fase": "Actualizar"
+ },
+ "ILA-0008": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 142,
+  "nombre": "Eliminación del producto de inventario",
+  "edu": "EDU-0002",
+  "esp": "ESP-0008",
+  "fase": "Eliminar"
+ },
+ "ILA-0009": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 164,
+  "nombre": "Registrar comprobante tributario",
+  "edu": "EDU-0003",
+  "esp": "ESP-0009",
+  "fase": "Crear"
+ },
+ "ILA-0010": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 183,
+  "nombre": "Consultar comprobantes tributarios",
+  "edu": "EDU-0003",
+  "esp": "ESP-0010",
+  "fase": "Leer"
+ },
+ "ILA-0011": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 202,
+  "nombre": "Actualizar comprobante tributario",
+  "edu": "EDU-0003",
+  "esp": "ESP-0011",
+  "fase": "Actualizar"
+ },
+ "ILA-0012": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 221,
+  "nombre": "Anulación de comprobante tributario",
+  "edu": "EDU-0003",
+  "esp": "ESP-0012",
+  "fase": "Eliminar"
+ },
+ "ILA-0013": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 244,
+  "nombre": "Consulta de alertas de productos vencidos",
+  "edu": "EDU-0004",
+  "esp": "ESP-0013",
+  "fase": "Leer"
+ },
+ "ILA-0014": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 263,
+  "nombre": "Registro manual de alerta de producto vencido",
+  "edu": "EDU-0004",
+  "esp": "ESP-0014",
+  "fase": "Crear"
+ },
+ "ILA-0015": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 282,
+  "nombre": "Modificación de alerta de producto vencido",
+  "edu": "EDU-0004",
+  "esp": "ESP-0015",
+  "fase": "Actualizar"
+ },
+ "ILA-0016": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 301,
+  "nombre": "Eliminación de alerta de producto vencido",
+  "edu": "EDU-0004",
+  "esp": "ESP-0016",
+  "fase": "Eliminar"
+ },
+ "ILA-0017": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 323,
+  "nombre": "Registro de métodos de pago",
+  "edu": "EDU-0009",
+  "esp": "ESP-0017",
+  "fase": "Crear"
+ },
+ "ILA-0018": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 342,
+  "nombre": "Consulta de métodos de pago",
+  "edu": "EDU-0009",
+  "esp": "ESP-0018",
+  "fase": "Leer"
+ },
+ "ILA-0019": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 361,
+  "nombre": "Actualización de métodos de pago",
+  "edu": "EDU-0009",
+  "esp": "ESP-0019",
+  "fase": "Actualizar"
+ },
+ "ILA-0020": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 380,
+  "nombre": "Desactivación de métodos de pago",
+  "edu": "EDU-0009",
+  "esp": "ESP-0020",
+  "fase": "Eliminar"
+ },
+ "ILA-0021": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 403,
+  "nombre": "Generación de reportes de ventas",
+  "edu": "EDU-0010",
+  "esp": "ESP-0021",
+  "fase": "Crear"
+ },
+ "ILA-0022": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 422,
+  "nombre": "Consulta de reportes de ventas",
+  "edu": "EDU-0010",
+  "esp": "ESP-0022",
+  "fase": "Leer"
+ },
+ "ILA-0023": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 441,
+  "nombre": "Actualización del intervalo de un reporte de ventas",
+  "edu": "EDU-0010",
+  "esp": "ESP-0023",
+  "fase": "Actualizar"
+ },
+ "ILA-0024": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 460,
+  "nombre": "Eliminación de un reporte de ventas generado",
+  "edu": "EDU-0010",
+  "esp": "ESP-0024",
+  "fase": "Eliminar"
+ },
+ "ILA-0025": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 482,
+  "nombre": "Registrar orden de devolución",
+  "edu": "EDU-0011",
+  "esp": "ESP-0025",
+  "fase": "Crear"
+ },
+ "ILA-0026": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 501,
+  "nombre": "Consultar orden de devolución",
+  "edu": "EDU-0011",
+  "esp": "ESP-0026",
+  "fase": "Leer"
+ },
+ "ILA-0027": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 520,
+  "nombre": "Actualizar orden de devolución",
+  "edu": "EDU-0011",
+  "esp": "ESP-0027",
+  "fase": "Actualizar"
+ },
+ "ILA-0028": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 539,
+  "nombre": "Eliminar orden de devolución",
+  "edu": "EDU-0011",
+  "esp": "ESP-0028",
+  "fase": "Eliminar"
+ },
+ "ILA-0029": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 562,
+  "nombre": "Registrar alerta de restricción de venta",
+  "edu": "EDU-0012",
+  "esp": "ESP-0029",
+  "fase": "Crear"
+ },
+ "ILA-0030": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 581,
+  "nombre": "Consultar alerta de restricción de venta",
+  "edu": "EDU-0012",
+  "esp": "ESP-0030",
+  "fase": "Leer"
+ },
+ "ILA-0031": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 600,
+  "nombre": "Modificar alerta de restricción de venta",
+  "edu": "EDU-0012",
+  "esp": "ESP-0031",
+  "fase": "Actualizar"
+ },
+ "ILA-0032": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 619,
+  "nombre": "Desactivar alerta de restricción de venta",
+  "edu": "EDU-0012",
+  "esp": "ESP-0032",
+  "fase": "Eliminar"
+ },
+ "ILA-0033": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 642,
+  "nombre": "Creación de usuario",
+  "edu": "EDU-0013",
+  "esp": "ESP-0033",
+  "fase": "Crear"
+ },
+ "ILA-0034": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 661,
+  "nombre": "Consulta de usuarios",
+  "edu": "EDU-0013",
+  "esp": "ESP-0034",
+  "fase": "Leer"
+ },
+ "ILA-0035": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 680,
+  "nombre": "Actualización de usuario",
+  "edu": "EDU-0013",
+  "esp": "ESP-0035",
+  "fase": "Actualizar"
+ },
+ "ILA-0036": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 699,
+  "nombre": "Desactivación de usuario",
+  "edu": "EDU-0013",
+  "esp": "ESP-0036",
+  "fase": "Eliminar"
+ },
+ "ILA-0037": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 722,
+  "nombre": "Registro de proveedor",
+  "edu": "EDU-0014",
+  "esp": "ESP-0037",
+  "fase": "Crear"
+ },
+ "ILA-0038": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 741,
+  "nombre": "Consulta de proveedores",
+  "edu": "EDU-0014",
+  "esp": "ESP-0038",
+  "fase": "Leer"
+ },
+ "ILA-0039": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 760,
+  "nombre": "Actualización de proveedor",
+  "edu": "EDU-0014",
+  "esp": "ESP-0039",
+  "fase": "Actualizar"
+ },
+ "ILA-0040": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 779,
+  "nombre": "Desactivación de proveedor",
+  "edu": "EDU-0014",
+  "esp": "ESP-0040",
+  "fase": "Eliminar"
+ },
+ "ILA-0041": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 845,
+  "nombre": "Registro de remesa",
+  "edu": "EDU-0015",
+  "esp": "ESP-0041",
+  "fase": "Crear"
+ },
+ "ILA-0042": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 864,
+  "nombre": "Consulta de remesas",
+  "edu": "EDU-0015",
+  "esp": "ESP-0042",
+  "fase": "Leer"
+ },
+ "ILA-0043": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 883,
+  "nombre": "Actualización de remesa",
+  "edu": "EDU-0015",
+  "esp": "ESP-0043",
+  "fase": "Actualizar"
+ },
+ "ILA-0044": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 902,
+  "nombre": "Baja de remesa",
+  "edu": "EDU-0015",
+  "esp": "ESP-0044",
+  "fase": "Eliminar"
+ },
+ "ILA-0045": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 925,
+  "nombre": "Incorporación manual de ítem a la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "esp": "ESP-0045",
+  "fase": "Crear"
+ },
+ "ILA-0046": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 944,
+  "nombre": "Consulta de la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "esp": "ESP-0046",
+  "fase": "Leer"
+ },
+ "ILA-0047": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 963,
+  "nombre": "Actualización de ítem de la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "esp": "ESP-0047",
+  "fase": "Actualizar"
+ },
+ "ILA-0048": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 982,
+  "nombre": "Eliminación de ítem de la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "esp": "ESP-0048",
+  "fase": "Eliminar"
+ },
+ "ILA-0049": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 1005,
+  "nombre": "Registro de cotización de proveedor",
+  "edu": "EDU-0017",
+  "esp": "ESP-0049",
+  "fase": "Crear"
+ },
+ "ILA-0050": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 1024,
+  "nombre": "Consulta comparativa de precios y exportación por proveedor",
+  "edu": "EDU-0017",
+  "esp": "ESP-0050",
+  "fase": "Leer"
+ },
+ "ILA-0051": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 1043,
+  "nombre": "Actualización de cotización",
+  "edu": "EDU-0017",
+  "esp": "ESP-0051",
+  "fase": "Actualizar"
+ },
+ "ILA-0052": {
+  "tipo": "ILA",
+  "archivo": "02-ilaciones.md",
+  "linea": 1062,
+  "nombre": "Eliminación de cotización",
+  "edu": "EDU-0017",
+  "esp": "ESP-0052",
+  "fase": "Eliminar"
+ },
+ "ESP-0001": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 6,
+  "nombre": "Creación del registro de venta",
+  "edu": "EDU-0001",
+  "ila": "ILA-0001",
+  "fase": "Crear"
+ },
+ "ESP-0002": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 24,
+  "nombre": "Consulta del registro de venta",
+  "edu": "EDU-0001",
+  "ila": "ILA-0002",
+  "fase": "Leer"
+ },
+ "ESP-0003": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 42,
+  "nombre": "Actualización del registro de venta",
+  "edu": "EDU-0001",
+  "ila": "ILA-0003",
+  "fase": "Actualizar"
+ },
+ "ESP-0004": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 60,
+  "nombre": "Eliminación del registro de venta",
+  "edu": "EDU-0001",
+  "ila": "ILA-0004",
+  "fase": "Eliminar"
+ },
+ "ESP-0005": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 82,
+  "nombre": "Creación del producto de inventario",
+  "edu": "EDU-0002",
+  "ila": "ILA-0005",
+  "fase": "Crear"
+ },
+ "ESP-0006": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 100,
+  "nombre": "Consulta del producto de inventario",
+  "edu": "EDU-0002",
+  "ila": "ILA-0006",
+  "fase": "Leer"
+ },
+ "ESP-0007": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 118,
+  "nombre": "Actualización del producto de inventario",
+  "edu": "EDU-0002",
+  "ila": "ILA-0007",
+  "fase": "Actualizar"
+ },
+ "ESP-0008": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 136,
+  "nombre": "Eliminación del producto de inventario",
+  "edu": "EDU-0002",
+  "ila": "ILA-0008",
+  "fase": "Eliminar"
+ },
+ "ESP-0009": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 158,
+  "nombre": "Registro de comprobante tributario",
+  "edu": "EDU-0003",
+  "ila": "ILA-0009",
+  "fase": "Crear"
+ },
+ "ESP-0010": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 176,
+  "nombre": "Actualización de comprobante tributario",
+  "edu": "EDU-0003",
+  "ila": "ILA-0010",
+  "fase": "Leer"
+ },
+ "ESP-0011": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 193,
+  "nombre": "Actualización de comprobante tributario",
+  "edu": "EDU-0003",
+  "ila": "ILA-0011",
+  "fase": "Actualizar"
+ },
+ "ESP-0012": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 211,
+  "nombre": "Anulación de comprobante tributario",
+  "edu": "EDU-0003",
+  "ila": "ILA-0012",
+  "fase": "Eliminar"
+ },
+ "ESP-0013": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 233,
+  "nombre": "Consulta de alertas de productos vencidos",
+  "edu": "EDU-0004",
+  "ila": "ILA-0013",
+  "fase": "Leer"
+ },
+ "ESP-0014": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 251,
+  "nombre": "Registro manual de alerta de producto vencido",
+  "edu": "EDU-0004",
+  "ila": "ILA-0014",
+  "fase": "Crear"
+ },
+ "ESP-0015": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 269,
+  "nombre": "Modificación de alerta de producto vencido",
+  "edu": "EDU-0004",
+  "ila": "ILA-0015",
+  "fase": "Actualizar"
+ },
+ "ESP-0016": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 287,
+  "nombre": "Eliminación de alerta de producto vencido",
+  "edu": "EDU-0004",
+  "ila": "ILA-0016",
+  "fase": "Eliminar"
+ },
+ "ESP-0017": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 309,
+  "nombre": "Registro de método de pago",
+  "edu": "EDU-0009",
+  "ila": "ILA-0017",
+  "fase": "Crear"
+ },
+ "ESP-0018": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 327,
+  "nombre": "Consulta de métodos de pago",
+  "edu": "EDU-0009",
+  "ila": "ILA-0018",
+  "fase": "Leer"
+ },
+ "ESP-0019": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 345,
+  "nombre": "Actualización de método de pago",
+  "edu": "EDU-0009",
+  "ila": "ILA-0019",
+  "fase": "Actualizar"
+ },
+ "ESP-0020": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 363,
+  "nombre": "Desactivación de método de pago",
+  "edu": "EDU-0009",
+  "ila": "ILA-0020",
+  "fase": "Eliminar"
+ },
+ "ESP-0021": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 385,
+  "nombre": "Generación de reportes de ventas",
+  "edu": "EDU-0010",
+  "ila": "ILA-0021",
+  "fase": "Crear"
+ },
+ "ESP-0022": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 403,
+  "nombre": "Consulta de reportes de ventas",
+  "edu": "EDU-0010",
+  "ila": "ILA-0022",
+  "fase": "Leer"
+ },
+ "ESP-0023": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 421,
+  "nombre": "Actualización del intervalo de un reporte de ventas",
+  "edu": "EDU-0010",
+  "ila": "ILA-0023",
+  "fase": "Actualizar"
+ },
+ "ESP-0024": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 439,
+  "nombre": "Eliminación de un reporte de ventas generado",
+  "edu": "EDU-0010",
+  "ila": "ILA-0024",
+  "fase": "Eliminar"
+ },
+ "ESP-0025": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 461,
+  "nombre": "Registro de orden de devolución",
+  "edu": "EDU-0011",
+  "ila": "ILA-0025",
+  "fase": "Crear"
+ },
+ "ESP-0026": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 479,
+  "nombre": "Consulta de orden de devolución",
+  "edu": "EDU-0011",
+  "ila": "ILA-0026",
+  "fase": "Leer"
+ },
+ "ESP-0027": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 497,
+  "nombre": "Actualización de orden de devolución",
+  "edu": "EDU-0011",
+  "ila": "ILA-0027",
+  "fase": "Actualizar"
+ },
+ "ESP-0028": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 515,
+  "nombre": "Eliminación de orden de devolución",
+  "edu": "EDU-0011",
+  "ila": "ILA-0028",
+  "fase": "Eliminar"
+ },
+ "ESP-0029": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 537,
+  "nombre": "Registro de restricción de venta",
+  "edu": "EDU-0012",
+  "ila": "ILA-0029",
+  "fase": "Crear"
+ },
+ "ESP-0030": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 555,
+  "nombre": "Consulta de restricciones de venta",
+  "edu": "EDU-0012",
+  "ila": "ILA-0030",
+  "fase": "Leer"
+ },
+ "ESP-0031": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 573,
+  "nombre": "Modificación de restricción de venta",
+  "edu": "EDU-0012",
+  "ila": "ILA-0031",
+  "fase": "Actualizar"
+ },
+ "ESP-0032": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 591,
+  "nombre": "Desactivación de restricción de venta",
+  "edu": "EDU-0012",
+  "ila": "ILA-0032",
+  "fase": "Eliminar"
+ },
+ "ESP-0033": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 613,
+  "nombre": "Creación de usuario",
+  "edu": "EDU-0013",
+  "ila": "ILA-0033",
+  "fase": "Crear"
+ },
+ "ESP-0034": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 631,
+  "nombre": "Consulta de usuarios",
+  "edu": "EDU-0013",
+  "ila": "ILA-0034",
+  "fase": "Leer"
+ },
+ "ESP-0035": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 649,
+  "nombre": "Actualización de usuario",
+  "edu": "EDU-0013",
+  "ila": "ILA-0035",
+  "fase": "Actualizar"
+ },
+ "ESP-0036": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 667,
+  "nombre": "Desactivación de usuario",
+  "edu": "EDU-0013",
+  "ila": "ILA-0036",
+  "fase": "Eliminar"
+ },
+ "ESP-0037": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 689,
+  "nombre": "Registro de proveedor",
+  "edu": "EDU-0014",
+  "ila": "ILA-0037",
+  "fase": "Crear"
+ },
+ "ESP-0038": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 707,
+  "nombre": "Consulta de proveedores",
+  "edu": "EDU-0014",
+  "ila": "ILA-0038",
+  "fase": "Leer"
+ },
+ "ESP-0039": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 725,
+  "nombre": "Actualización de proveedor",
+  "edu": "EDU-0014",
+  "ila": "ILA-0039",
+  "fase": "Actualizar"
+ },
+ "ESP-0040": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 743,
+  "nombre": "Desactivación de proveedor",
+  "edu": "EDU-0014",
+  "ila": "ILA-0040",
+  "fase": "Eliminar"
+ },
+ "ESP-0041": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 765,
+  "nombre": "Registro de remesa",
+  "edu": "EDU-0015",
+  "ila": "ILA-0041",
+  "fase": "Crear"
+ },
+ "ESP-0042": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 783,
+  "nombre": "Consulta de remesas",
+  "edu": "EDU-0015",
+  "ila": "ILA-0042",
+  "fase": "Leer"
+ },
+ "ESP-0043": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 801,
+  "nombre": "Actualización de remesa",
+  "edu": "EDU-0015",
+  "ila": "ILA-0043",
+  "fase": "Actualizar"
+ },
+ "ESP-0044": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 819,
+  "nombre": "Baja de remesa",
+  "edu": "EDU-0015",
+  "ila": "ILA-0044",
+  "fase": "Eliminar"
+ },
+ "ESP-0045": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 841,
+  "nombre": "Incorporación manual de ítem a la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "ila": "ILA-0045",
+  "fase": "Crear"
+ },
+ "ESP-0046": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 859,
+  "nombre": "Consulta de la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "ila": "ILA-0046",
+  "fase": "Leer"
+ },
+ "ESP-0047": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 877,
+  "nombre": "Actualización de ítem de la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "ila": "ILA-0047",
+  "fase": "Actualizar"
+ },
+ "ESP-0048": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 895,
+  "nombre": "Eliminación de ítem de la lista de reabastecimiento",
+  "edu": "EDU-0016",
+  "ila": "ILA-0048",
+  "fase": "Eliminar"
+ },
+ "ESP-0049": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 917,
+  "nombre": "Registro de cotización de proveedor",
+  "edu": "EDU-0017",
+  "ila": "ILA-0049",
+  "fase": "Crear"
+ },
+ "ESP-0050": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 935,
+  "nombre": "Consulta comparativa de precios y exportación por proveedor",
+  "edu": "EDU-0017",
+  "ila": "ILA-0050",
+  "fase": "Leer"
+ },
+ "ESP-0051": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 953,
+  "nombre": "Actualización de cotización",
+  "edu": "EDU-0017",
+  "ila": "ILA-0051",
+  "fase": "Actualizar"
+ },
+ "ESP-0052": {
+  "tipo": "ESP",
+  "archivo": "03-especificaciones.md",
+  "linea": 971,
+  "nombre": "Eliminación de cotización",
+  "edu": "EDU-0017",
+  "ila": "ILA-0052",
+  "fase": "Eliminar"
+ },
+ "RNF-0001": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 5,
+  "nombre": "Funcionamiento sin conexión a internet permanente",
+  "atributo": "Disponibilidad"
+ },
+ "RNF-0002": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 19,
+  "nombre": "Facilidad de uso de la interfaz sin capacitación",
+  "atributo": "Usabilidad"
+ },
+ "RNF-0003": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 33,
+  "nombre": "Operación de un solo usuario por vez",
+  "atributo": "Restricción de operación"
+ },
+ "RNF-0004": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 47,
+  "nombre": "Tiempo de recuperación del servicio",
+  "atributo": "Fiabilidad"
+ },
+ "RNF-0005": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 61,
+  "nombre": "Velocidad en el registro de ventas",
+  "atributo": "Rendimiento"
+ },
+ "RNF-0006": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 75,
+  "nombre": "Control de acceso, autorización y protección de credenciales",
+  "atributo": "Seguridad"
+ },
+ "RNF-0007": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 89,
+  "nombre": "Funcionamiento en el equipo objetivo",
+  "atributo": "Compatibilidad"
+ },
+ "RNF-0008": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 103,
+  "nombre": "Stack tecnológico de implementación",
+  "atributo": "Restricción de implementación"
+ },
+ "RNF-0009": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 117,
+  "nombre": "Integridad y respaldo de la base de datos DB_FARMASIL",
+  "atributo": "Integridad"
+ },
+ "RNF-0010": {
+  "tipo": "RNF",
+  "archivo": "08-requisitos-no-funcionales.md",
+  "linea": 131,
+  "nombre": "Procesos programados del sistema",
+  "atributo": "Adecuación funcional"
+ }
+}
