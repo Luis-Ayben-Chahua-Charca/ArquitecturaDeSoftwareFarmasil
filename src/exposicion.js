@@ -28,7 +28,7 @@ export const PUNTOS = {
     ['Ejemplo', 'El stock se lee de dos vistas propiedad de Lotes, para que la definición de stock viva en un solo lugar.'],
   ],
   'VL-02': [
-    ['Qué muestra', 'Las dieciséis entidades del diccionario de datos, con sus asociaciones y su módulo dueño.'],
+    ['Qué muestra', 'Las quince clases del dominio, con sus asociaciones y su módulo dueño. La entidad Usuario, la decimosexta del diccionario, se modela aparte, con los mecanismos de seguridad.'],
     ['Decisión clave', 'El medicamento (Producto) está separado de sus remesas (Lote). El stock pertenece a la remesa y la venta apunta a una remesa, que se elige por FEFO.'],
     ['Consecuencia', 'Hay dos stocks, el físico y el vendible, y ninguno se guarda como columna.'],
   ],
