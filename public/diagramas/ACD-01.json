@@ -72,7 +72,6 @@
       "tipo": "componente",
       "padre": "G1",
       "etiqueta": "Métodos de Pago\n(PAG)",
-      "color": "#EDECFB",
       "pos": {
         "x": 20,
         "y": 48
@@ -86,7 +85,6 @@
       "tipo": "componente",
       "padre": "G1",
       "etiqueta": "Proveedores\n(PRV)",
-      "color": "#EDECFB",
       "pos": {
         "x": 195,
         "y": 48
@@ -115,7 +113,6 @@
       "tipo": "componente",
       "padre": "G2",
       "etiqueta": "Inventario\n(INV)",
-      "color": "#EDECFB",
       "pos": {
         "x": 20,
         "y": 48
@@ -129,7 +126,6 @@
       "tipo": "componente",
       "padre": "G2",
       "etiqueta": "Lotes\n(LOT)",
-      "color": "#EDECFB",
       "pos": {
         "x": 195,
         "y": 48
@@ -158,7 +154,6 @@
       "tipo": "componente",
       "padre": "G3",
       "etiqueta": "Ventas\n(VEN)",
-      "color": "#EDECFB",
       "pos": {
         "x": 20,
         "y": 48
@@ -172,7 +167,6 @@
       "tipo": "componente",
       "padre": "G3",
       "etiqueta": "Restricciones\nde Venta (RES)",
-      "color": "#EDECFB",
       "pos": {
         "x": 195,
         "y": 48
@@ -201,7 +195,6 @@
       "tipo": "componente",
       "padre": "G4",
       "etiqueta": "Documentación\nTributaria (DOC)",
-      "color": "#EDECFB",
       "pos": {
         "x": 20,
         "y": 48
@@ -215,7 +208,6 @@
       "tipo": "componente",
       "padre": "G4",
       "etiqueta": "Reportes\nde Ventas (REP)",
-      "color": "#EDECFB",
       "pos": {
         "x": 195,
         "y": 48
@@ -244,7 +236,6 @@
       "tipo": "componente",
       "padre": "G5",
       "etiqueta": "Devoluciones\n(DEV)",
-      "color": "#EDECFB",
       "pos": {
         "x": 20,
         "y": 48
@@ -258,7 +249,6 @@
       "tipo": "componente",
       "padre": "G5",
       "etiqueta": "Alertas de\nVencimiento (ALV)",
-      "color": "#EDECFB",
       "pos": {
         "x": 195,
         "y": 48
@@ -287,7 +277,6 @@
       "tipo": "componente",
       "padre": "G6",
       "etiqueta": "Reabastecimiento\n(REA)",
-      "color": "#EDECFB",
       "pos": {
         "x": 20,
         "y": 48
@@ -301,7 +290,6 @@
       "tipo": "componente",
       "padre": "G6",
       "etiqueta": "Comparación de\nPrecios (COT)",
-      "color": "#EDECFB",
       "pos": {
         "x": 195,
         "y": 48
@@ -328,7 +316,6 @@
       "etiqueta": "Usuarios (USR)",
       "estereotipo": "agente transversal",
       "descripcion": "sesión, rol y autoría",
-      "color": "#F5F5F5",
       "pos": {
         "x": 1360,
         "y": 330
@@ -363,7 +350,6 @@
       "etiqueta": "Evaluación de vencimientos",
       "estereotipo": "proceso programado",
       "descripcion": "módulo ALV, al iniciar y cada 24 h",
-      "color": "#EDECFB",
       "pos": {
         "x": 30,
         "y": 56
@@ -380,7 +366,6 @@
       "etiqueta": "Generación de la lista\nde reabastecimiento",
       "estereotipo": "proceso programado",
       "descripcion": "módulo REA, cada 15 días",
-      "color": "#EDECFB",
       "pos": {
         "x": 30,
         "y": 190
