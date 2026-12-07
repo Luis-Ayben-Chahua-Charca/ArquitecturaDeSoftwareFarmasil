@@ -63,7 +63,9 @@ function EditorGrafo({ datos, seleccion, cambiarDatos }) {
       <>
         <h4>Relación ({a.tipo})</h4>
         <Campo etiqueta="Etiqueta"><Texto valor={a.etiqueta} alCambiar={(v) => cambiar({ etiqueta: v })} /></Campo>
-        {a.tipo !== 'flujo' && a.tipo !== 'nota' && (
+        <Campo etiqueta="Referencia (capa Referencias)"><input value={a.referencia ?? ''} onChange={(e) => cambiar({ referencia: e.target.value })} /></Campo>
+        {a.etqDesp && <button className="enlace" onClick={() => cambiar({ etqDesp: undefined })}>Devolver la etiqueta a su sitio</button>}
+        {!['flujo', 'nota', 'transicion'].includes(a.tipo) && (
           <div className="fila2">
             <Campo etiqueta="Mult. origen"><input value={a.etqOrigen ?? ''} onChange={(e) => cambiar({ etqOrigen: e.target.value })} /></Campo>
             <Campo etiqueta="Mult. destino"><input value={a.etqDestino ?? ''} onChange={(e) => cambiar({ etqDestino: e.target.value })} /></Campo>
@@ -94,16 +96,34 @@ function EditorGrafo({ datos, seleccion, cambiarDatos }) {
   const n = datos.nodos.find((x) => x.id === seleccion.id);
   if (!n) return null;
   const cambiar = (campos) => cambiarDatos((d) => ({ ...d, nodos: d.nodos.map((x) => (x.id === n.id ? limpiar({ ...x, ...campos }) : x)) }));
-  const conTexto = !['inicio', 'fin', 'union', 'barra'].includes(n.tipo);
+  const conTexto = !['inicio', 'fin', 'union', 'barra'].includes(n.tipo) && !n.partes;
+  const conDescripcion = ['estado', 'componente', 'artefacto', 'rectangulo', 'cilindro', 'grupo', 'actor'].includes(n.tipo);
   return (
     <>
       <h4>{n.tipo === 'clase' ? 'Clase' : n.tipo === 'grupo' ? 'Agrupación' : n.tipo[0].toUpperCase() + n.tipo.slice(1)}</h4>
       {conTexto && <Campo etiqueta="Texto"><Texto valor={n.etiqueta} alCambiar={(v) => cambiar({ etiqueta: v })} filas={n.tipo === 'nota' ? 5 : 2} /></Campo>}
-      {(n.tipo === 'clase' || n.tipo === 'grupo') && (
+      {conDescripcion && (
+        <Campo etiqueta="Descripción"><Texto valor={n.descripcion} alCambiar={(v) => cambiar({ descripcion: v })} /></Campo>
+      )}
+      {n.partes?.map((pt, i) => {
+        const cambiarParte = (campos) => cambiar({ partes: n.partes.map((x, j) => (j === i ? limpiar({ ...x, ...campos }) : x)) });
+        return (
+          <fieldset key={i} className="seccion">
+            <legend>Parte {i + 1}</legend>
+            <Texto valor={pt.texto} alCambiar={(v) => cambiarParte({ texto: v })} filas={Math.min(8, pt.texto.split('\n').length + 1)} />
+            <Capa valor={pt.capa} alCambiar={(v) => cambiarParte({ capa: v })} />
+            <Oculto valor={pt.oculto} alCambiar={(v) => cambiarParte({ oculto: v })} />
+          </fieldset>
+        );
+      })}
+      {conTexto && (
+        <Campo etiqueta="Referencia (capa Referencias)"><input value={n.referencia ?? ''} onChange={(e) => cambiar({ referencia: e.target.value })} /></Campo>
+      )}
+      {['clase', 'grupo', 'componente', 'artefacto', 'rectangulo'].includes(n.tipo) && (
         <Campo etiqueta="Estereotipo"><input value={n.estereotipo ?? ''} onChange={(e) => cambiar({ estereotipo: e.target.value })} /></Campo>
       )}
-      {n.tipo === 'accion' && (
-        <Campo etiqueta="Control (capa Detalle técnico)"><input value={n.detalle ?? ''} onChange={(e) => cambiar({ detalle: e.target.value })} /></Campo>
+      {['accion', 'componente', 'rectangulo', 'artefacto'].includes(n.tipo) && (
+        <Campo etiqueta="Detalle (capa Detalle técnico)"><input value={n.detalle ?? ''} onChange={(e) => cambiar({ detalle: e.target.value })} /></Campo>
       )}
       {n.secciones?.map((s, i) => {
         const cambiarSec = (campos) => cambiar({ secciones: n.secciones.map((x, j) => (j === i ? limpiar({ ...x, ...campos }) : x)) });

@@ -13,17 +13,26 @@ async function obtenerElk() {
 // Grafos con paquetes anidados (vista lógica, centrada en datos…): ELK "layered" de arriba abajo.
 export async function disponerGrafo(datos, medidas) {
   const motor = await obtenerElk();
+  // Las notas sueltas de una capa apagada al inicio no entran en ELK (dejarían huecos al ocultarse):
+  // se apilan después en una columna a la derecha, unidas a su elemento por la línea de nota.
+  const aparte = new Set(datos.nodos
+    .filter((n) => n.tipo === 'nota' && !n.padre && n.capa && datos.capas?.[n.capa] === false)
+    .map((n) => n.id));
   const porPadre = new Map();
   for (const n of datos.nodos) {
+    if (aparte.has(n.id)) continue;
     const p = n.padre || null;
     if (!porPadre.has(p)) porPadre.set(p, []);
     porPadre.get(p).push(n);
   }
+  // La cabecera de un grupo crece con su descripción (p. ej. los nodos de despliegue).
+  const lineas = (t) => (t ? String(t).split('\n').length : 0);
   const construir = (n) => {
     if (n.tipo === 'grupo') {
+      const arriba = 46 + 17 * lineas(n.descripcion);
       return {
         id: n.id,
-        layoutOptions: { 'elk.padding': '[top=46,left=22,bottom=22,right=22]' },
+        layoutOptions: { 'elk.padding': `[top=${arriba},left=22,bottom=22,right=22]` },
         children: (porPadre.get(n.id) || []).map(construir),
       };
     }
@@ -34,7 +43,7 @@ export async function disponerGrafo(datos, medidas) {
     id: 'raiz',
     layoutOptions: {
       'elk.algorithm': 'layered',
-      'elk.direction': 'DOWN',
+      'elk.direction': datos.direccion || 'DOWN',
       'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
       'elk.layered.spacing.nodeNodeBetweenLayers': '64',
       'elk.spacing.nodeNode': '36',
@@ -43,12 +52,20 @@ export async function disponerGrafo(datos, medidas) {
     },
     children: (porPadre.get(null) || []).map(construir),
     // Herencia y realización se invierten para que lo general quede arriba.
-    edges: datos.aristas.map((a) => {
+    edges: datos.aristas.filter((a) => !aparte.has(a.origen) && !aparte.has(a.destino)).map((a) => {
       const invertir = a.tipo === 'herencia' || a.tipo === 'realizacion';
       return { id: a.id, sources: [invertir ? a.destino : a.origen], targets: [invertir ? a.origen : a.destino] };
     }),
   };
-  const res = await motor.layout(grafo);
+  let res;
+  try {
+    res = await motor.layout(grafo);
+  } catch {
+    // Si ELK rechaza las aristas que llegan a un grupo, se dispone sin ellas.
+    const grupos = new Set(datos.nodos.filter((n) => n.tipo === 'grupo').map((n) => n.id));
+    grafo.edges = grafo.edges.filter((e) => !grupos.has(e.sources[0]) && !grupos.has(e.targets[0]));
+    res = await motor.layout(grafo);
+  }
   const pos = {};
   const recorrer = (n) => {
     for (const h of n.children || []) {
@@ -57,6 +74,31 @@ export async function disponerGrafo(datos, medidas) {
     }
   };
   recorrer(res);
+
+  if (aparte.size) {
+    const absoluto = (id) => {
+      let x = 0;
+      let y = 0;
+      for (let n = datos.nodos.find((m) => m.id === id); n; n = datos.nodos.find((m) => m.id === n.padre)) {
+        x += pos[n.id]?.x ?? 0;
+        y += pos[n.id]?.y ?? 0;
+      }
+      return { x, y };
+    };
+    const raices = (porPadre.get(null) || []).map((n) => pos[n.id]).filter(Boolean);
+    const derecha = Math.max(...raices.map((p) => p.x + p.w)) + 90;
+    const notas = [...aparte].map((id) => {
+      const arista = datos.aristas.find((a) => a.tipo === 'nota' && (a.origen === id || a.destino === id));
+      const destino = arista && (arista.origen === id ? arista.destino : arista.origen);
+      return { id, orden: destino ? absoluto(destino).y : Infinity };
+    }).sort((a, b) => a.orden - b.orden);
+    let y = Math.min(...raices.map((p) => p.y));
+    for (const { id } of notas) {
+      const m = medidas[id] || { width: 200, height: 60 };
+      pos[id] = { x: Math.round(derecha), y: Math.round(y), w: m.width, h: m.height };
+      y += m.height + 24;
+    }
+  }
   return pos;
 }
 

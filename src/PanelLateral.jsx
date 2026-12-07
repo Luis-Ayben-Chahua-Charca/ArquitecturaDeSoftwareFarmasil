@@ -45,6 +45,7 @@ function DetalleElemento({ datos, seleccion }) {
         <h4>{NOMBRE_TIPO_ARISTA[a.tipo] || a.tipo}</h4>
         <p className="meta">{nombre(a.origen)} → {nombre(a.destino)}</p>
         {a.etiqueta && <p className="pre">{a.etiqueta}</p>}
+        {a.referencia && <p className="meta">Referencias: {a.referencia}</p>}
         {(a.etqOrigen || a.etqDestino) && <p className="meta">Multiplicidad: {a.etqOrigen || '—'} a {a.etqDestino || '—'}</p>}
       </>
     );
@@ -60,8 +61,11 @@ function DetalleElemento({ datos, seleccion }) {
         {n.tipo === 'clase' ? { interfaz: 'Interfaz', abstracta: 'Clase abstracta', basedatos: 'Base de datos' }[n.variante] || 'Clase' : NOMBRE_TIPO_NODO[n.tipo]}
         {n.estereotipo ? ` · «${n.estereotipo}»` : ''}
       </p>
-      {n.tipo === 'nota' && <p className="pre">{n.etiqueta}</p>}
-      {n.detalle && <p className="meta">Control: <code>{n.detalle}</code></p>}
+      {n.tipo === 'nota' && !n.partes && <p className="pre">{n.etiqueta}</p>}
+      {n.partes?.map((pt, i) => <p key={i} className="pre">{pt.texto}</p>)}
+      {n.descripcion && <p className="pre">{n.descripcion}</p>}
+      {n.referencia && <p className="meta">Referencias: {n.referencia}</p>}
+      {n.detalle && <p className="meta">Detalle: <code>{n.detalle}</code></p>}
       {n.secciones?.map((s, i) => (
         <pre key={i} className="miembros">{s.lineas.join('\n')}</pre>
       ))}
@@ -83,16 +87,17 @@ function DetalleElemento({ datos, seleccion }) {
   );
 }
 
-function Fuente({ codigo }) {
+// La fuente suele ser el .puml; AG-N2 no tiene uno y muestra la matriz de la que se reconstruyó.
+function Fuente({ archivo }) {
   const [texto, setTexto] = useState('Cargando…');
   useEffect(() => {
     let vivo = true;
-    fetch(`./fuentes/${codigo}.puml`, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+    fetch(`./fuentes/${archivo}`, { cache: 'no-store' })
+      .then((r) => (r.ok && !(r.headers.get('content-type') || '').includes('html') ? r.text() : Promise.reject(new Error(r.status))))
       .then((t) => vivo && setTexto(t))
       .catch(() => vivo && setTexto('No se encontró la fuente de este diagrama.'));
     return () => { vivo = false; };
-  }, [codigo]);
+  }, [archivo]);
   return <pre className="fuente">{texto}</pre>;
 }
 
@@ -129,7 +134,7 @@ export default function PanelLateral({ datos, seleccion, edicion, pestana, setPe
           </>
         )}
         {activa === 'elemento' && <DetalleElemento datos={datos} seleccion={seleccion} />}
-        {activa === 'fuente' && <Fuente codigo={datos.codigo} />}
+        {activa === 'fuente' && <Fuente archivo={datos.archivoFuente || `${datos.codigo}.puml`} />}
         {activa === 'edicion' && <PanelEdicion datos={datos} seleccion={seleccion} {...edicionProps} />}
       </div>
     </aside>

@@ -32,6 +32,26 @@ function Redimensionar({ data, selected, soloHorizontal, minW = 40, minH = 20 })
 
 const LETRA = { clase: 'C', abstracta: 'A', interfaz: 'I', basedatos: 'D' };
 
+// Códigos de trazabilidad (ESP, RNF, DEC…) que solo se muestran con la capa «Referencias».
+function Referencia({ data }) {
+  if (!data.el.referencia || !data.capas.referencias) return null;
+  return <div className="n-ref">{data.el.referencia}</div>;
+}
+
+// Texto por partes: cada parte puede pertenecer a una capa (p. ej. líneas técnicas de una nota).
+function Partes({ data }) {
+  const el = data.el;
+  if (!el.partes) return el.etiqueta ?? null;
+  return el.partes
+    .filter((p) => (!p.capa || data.capas[p.capa]) && (!p.oculto || data.edicion))
+    .map((p, i) => <div key={i} className={`n-parte ${p.capa ? `parte-${p.capa}` : ''} ${p.oculto ? 'oculto' : ''}`}>{p.texto}</div>);
+}
+
+function estiloColor(el) {
+  if (!el.color && !el.ancho) return undefined;
+  return { background: el.color, minWidth: el.ancho };
+}
+
 export function NodoClase({ data }) {
   const el = data.el;
   const secciones = (el.secciones || []).filter((s) => (!s.capa || data.capas[s.capa]) && (!s.oculto || data.edicion));
@@ -57,11 +77,14 @@ export function NodoClase({ data }) {
 export function NodoGrupo({ data, selected }) {
   const el = data.el;
   return (
-    <div className={clases('n-grupo', data, `g-${el.estilo}`)}>
+    <div className={clases('n-grupo', data, `g-${el.estilo}`)} style={estiloColor(el)}>
       <Redimensionar data={data} selected={selected} minW={120} minH={60} />
+      <Anclas />
       <div className="n-grupo-etq">
         {el.estereotipo && <span className="estereotipo">«{el.estereotipo}» </span>}
         {el.etiqueta}
+        {el.descripcion && <div className="n-grupo-desc">{el.descripcion}</div>}
+        <Referencia data={data} />
       </div>
     </div>
   );
@@ -81,7 +104,8 @@ export function NodoNota({ data }) {
   return (
     <div className={clases('n-nota', data, el.estilo === 'leyenda' ? 'leyenda' : '')}>
       <Anclas />
-      {el.etiqueta}
+      <Partes data={data} />
+      <Referencia data={data} />
     </div>
   );
 }
@@ -137,7 +161,110 @@ export function NodoBarra({ data, selected }) {
   );
 }
 
+// Estado de una máquina de estados: nombre y, debajo, su descripción.
+export function NodoEstado({ data }) {
+  const el = data.el;
+  return (
+    <div className={clases('n-estado', data)} style={estiloColor(el)}>
+      <Anclas />
+      <div className="n-estado-nombre">{el.etiqueta}</div>
+      {el.descripcion && <div className="n-estado-desc">{el.descripcion}</div>}
+      <Referencia data={data} />
+    </div>
+  );
+}
+
+function IconoComponente() {
+  return (
+    <svg className="icono-comp" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <rect x="4" y="1.5" width="10.5" height="13" fill="#fff" stroke="#444" />
+      <rect x="1.5" y="4" width="5" height="2.6" fill="#fff" stroke="#444" />
+      <rect x="1.5" y="9.4" width="5" height="2.6" fill="#fff" stroke="#444" />
+    </svg>
+  );
+}
+
+function IconoArtefacto() {
+  return (
+    <svg className="icono-comp" viewBox="0 0 14 16" width="13" height="15" aria-hidden="true">
+      <path d="M1.5 1.5 H9 L12.5 5 V14.5 H1.5 Z M9 1.5 V5 H12.5" fill="#fff" stroke="#444" />
+    </svg>
+  );
+}
+
+// Caja rectangular genérica: componente, artefacto o rectángulo simple.
+function Caja({ data, clase, icono }) {
+  const el = data.el;
+  return (
+    <div className={clases('n-caja', data, clase)} style={estiloColor(el)}>
+      <Anclas />
+      {icono}
+      {el.estereotipo && <div className="estereotipo">«{el.estereotipo}»</div>}
+      <div className="n-caja-nombre">{el.etiqueta}</div>
+      {el.descripcion && <div className="n-caja-desc">{el.descripcion}</div>}
+      {el.detalle && data.capas.detalle && <div className="n-detalle">{el.detalle}</div>}
+      <Referencia data={data} />
+    </div>
+  );
+}
+
+export function NodoComponente(props) {
+  return <Caja {...props} clase="c-componente" icono={<IconoComponente />} />;
+}
+
+export function NodoArtefacto(props) {
+  return <Caja {...props} clase="c-artefacto" icono={<IconoArtefacto />} />;
+}
+
+export function NodoRectangulo(props) {
+  return <Caja {...props} clase="c-rectangulo" />;
+}
+
+// Interfaz proporcionada en notación de "piruleta": círculo con el nombre debajo.
+export function NodoInterfaz({ data }) {
+  return (
+    <div className={clases('n-interfaz', data)}>
+      <Anclas />
+      <div className="n-interfaz-circulo" />
+      <div className="n-interfaz-nombre">{data.el.etiqueta}</div>
+    </div>
+  );
+}
+
+export function NodoActor({ data }) {
+  return (
+    <div className={clases('n-actor', data)}>
+      <Anclas />
+      <svg viewBox="0 0 30 46" width="30" height="46" aria-hidden="true">
+        <circle cx="15" cy="7" r="6" />
+        <path d="M15 13 V30 M3 19 H27 M15 30 L5 44 M15 30 L25 44" />
+      </svg>
+      <div className="n-actor-nombre">{data.el.etiqueta}</div>
+      {data.el.descripcion && <div className="n-caja-desc">{data.el.descripcion}</div>}
+    </div>
+  );
+}
+
+export function NodoCilindro({ data }) {
+  const el = data.el;
+  return (
+    <div className={clases('n-cilindro', data)} style={estiloColor(el)}>
+      <Anclas />
+      <div className="n-caja-nombre">{el.etiqueta}</div>
+      {el.descripcion && <div className="n-caja-desc">{el.descripcion}</div>}
+      <Referencia data={data} />
+    </div>
+  );
+}
+
 export const TIPOS_NODO = {
+  estado: NodoEstado,
+  componente: NodoComponente,
+  artefacto: NodoArtefacto,
+  rectangulo: NodoRectangulo,
+  interfaz: NodoInterfaz,
+  actor: NodoActor,
+  cilindro: NodoCilindro,
   clase: NodoClase,
   grupo: NodoGrupo,
   carril: NodoCarril,

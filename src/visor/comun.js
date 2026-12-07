@@ -27,6 +27,10 @@ export const NOMBRE_TIPO_ARISTA = {
   realizacion: 'Realización de interfaz',
   composicion: 'Composición',
   flujo: 'Flujo de control',
+  transicion: 'Transición',
+  enlace: 'Enlace',
+  enlaceDiscontinuo: 'Enlace (uso o pertenencia)',
+  fuerte: 'Acceso principal',
   nota: 'Enlace de nota',
 };
 
@@ -40,6 +44,13 @@ export const NOMBRE_TIPO_NODO = {
   inicio: 'Inicio',
   fin: 'Fin',
   barra: 'Bifurcación / unión paralela',
+  estado: 'Estado',
+  componente: 'Componente',
+  artefacto: 'Artefacto',
+  rectangulo: 'Elemento',
+  interfaz: 'Interfaz proporcionada',
+  actor: 'Actor',
+  cilindro: 'Base de datos',
 };
 
 export function buscarElementoSecuencia(lista, id) {

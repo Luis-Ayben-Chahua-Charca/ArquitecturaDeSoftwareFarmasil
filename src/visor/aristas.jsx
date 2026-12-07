@@ -1,8 +1,12 @@
-import { BaseEdge, EdgeLabelRenderer, getBezierPath, getSmoothStepPath, getStraightPath, Position } from '@xyflow/react';
+import { useState } from 'react';
+import {
+  BaseEdge, EdgeLabelRenderer, getBezierPath, getSmoothStepPath, getStraightPath, Position, useReactFlow,
+} from '@xyflow/react';
 
 const POS = { top: Position.Top, right: Position.Right, bottom: Position.Bottom, left: Position.Left };
 const NORMAL = { top: [0, -1], right: [1, 0], bottom: [0, 1], left: [-1, 0] };
-const PUNTUALES = new Set(['decision', 'union', 'inicio', 'fin']);
+const PUNTUALES = new Set(['decision', 'union', 'inicio', 'fin', 'interfaz']);
+const TANGENTE = { top: [1, 0], bottom: [1, 0], left: [0, 1], right: [0, 1] };
 
 // Rectángulo absoluto de un nodo de React Flow (suma las posiciones de sus padres).
 function rectAbsoluto(nodo, mapa) {
@@ -73,7 +77,24 @@ export function calcularAnclas(nodosRF, aristas, actividad = false) {
   }
   const extremos = [];
   const lados = {};
+  const res = {};
+  // Autolazos (transiciones de un estado a sí mismo): se reparten por el lado elegido (derecha por omisión).
+  const bucles = new Map();
   for (const a of aristas) {
+    if (a.origen !== a.destino) continue;
+    const lado = a.ladoOrigen && a.ladoOrigen !== 'auto' ? a.ladoOrigen : 'right';
+    const k = `${a.origen}|${lado}`;
+    if (!bucles.has(k)) bucles.set(k, []);
+    bucles.get(k).push(a);
+  }
+  for (const [k, lista] of bucles) {
+    const lado = k.split('|')[1];
+    const r = rect(lista[0].origen);
+    if (!r || !r.w) continue;
+    lista.forEach((a, i) => { res[a.id] = { bucle: true, r, lado, f: (i + 1) / (lista.length + 1) }; });
+  }
+  for (const a of aristas) {
+    if (a.origen === a.destino) continue;
     const ra = rect(a.origen);
     const rb = rect(a.destino);
     if (!ra || !rb || !ra.w || !rb.w) continue;
@@ -106,7 +127,6 @@ export function calcularAnclas(nodosRF, aristas, actividad = false) {
     lista.sort((p, q) => (horizontal ? p.otro.cx - q.otro.cx : p.otro.cy - q.otro.cy));
     lista.forEach((e, i) => { fraccion[`${e.arista}|${e.extremo}`] = (i + 1) / (lista.length + 1); });
   }
-  const res = {};
   for (const a of aristas) {
     if (!lados[a.id]) continue;
     const { lo, ld } = lados[a.id];
@@ -145,8 +165,28 @@ export const ESTILO_ARISTA = {
   realizacion: { trazo: '6 4', fin: 'm-hueco' },
   composicion: { inicio: 'm-rombo' },
   flujo: { fin: 'm-triangulo' },
+  transicion: { fin: 'm-flecha' },
+  enlace: {},
+  enlaceDiscontinuo: { trazo: '6 4' },
+  fuerte: { fin: 'm-triangulo', ancho: 2.8 },
   nota: { trazo: '2 3', color: '#9a9a9a' },
 };
+
+// Camino de un autolazo: sale y vuelve por el mismo lado del nodo.
+function caminoBucle({ r, lado, f }) {
+  const [nx, ny] = NORMAL[lado];
+  const [tx, ty] = TANGENTE[lado];
+  const [cx, cy] = punto(r, lado, f);
+  const s = Math.max(9, Math.min(16, (lado === 'left' || lado === 'right' ? r.h : r.w) * 0.22));
+  const d = 48;
+  const p1 = [cx - tx * s, cy - ty * s];
+  const p2 = [cx + tx * s, cy + ty * s];
+  const camino = `M${p1[0]},${p1[1]} C${p1[0] + nx * d},${p1[1] + ny * d} ${p2[0] + nx * d},${p2[1] + ny * d} ${p2[0]},${p2[1]}`;
+  const ax = cx + nx * d * 0.75 + nx * 6;
+  const ay = cy + ny * d * 0.75 + ny * 6;
+  const ancla = { right: '0, -50%', left: '-100%, -50%', top: '-50%, -100%', bottom: '-50%, 0' }[lado];
+  return { camino, transformar: `translate(${ax}px, ${ay}px) translate(${ancla})`, clase: lado === 'left' ? 'etq-der' : 'etq-izq' };
+}
 
 function etiquetaExtremo(x, y, lado, texto, clase) {
   const [nx, ny] = NORMAL[lado];
@@ -161,30 +201,65 @@ function etiquetaExtremo(x, y, lado, texto, clase) {
 }
 
 export function AristaFlotante({ id, data, selected }) {
+  const { getZoom } = useReactFlow();
+  const [arrastre, setArrastre] = useState(null);
   if (!data?.ancla) return null;
-  const { sx, sy, tx, ty, lo, ld } = data.ancla;
   const a = data.el;
   const estilo = ESTILO_ARISTA[a.tipo] || {};
-  const params = { sourceX: sx, sourceY: sy, targetX: tx, targetY: ty, sourcePosition: POS[lo], targetPosition: POS[ld] };
-  const ruta = a.ruta || (a.tipo === 'nota' ? 'recta' : 'ortogonal');
-  const [camino, lx, ly] =
-    ruta === 'recta' ? getStraightPath(params)
-      : ruta === 'curva' ? getBezierPath(params)
-        : getSmoothStepPath({ ...params, borderRadius: 8, offset: 22 });
-
-  // Las ramas que salen de una decisión llevan la etiqueta junto a la decisión, como en PlantUML.
-  let transformar = `translate(-50%, -50%) translate(${lx}px, ${ly}px)`;
+  let camino;
+  let transformar;
   let claseEtq = '';
-  if (data.desdeDecision) {
-    const junto = {
-      bottom: [sx + 6, sy + 3, '0, 0', 'etq-izq'],
-      top: [sx + 6, sy - 3, '0, -100%', 'etq-izq'],
-      right: [sx + 6, sy - 3, '0, -100%', 'etq-izq'],
-      left: [sx - 6, sy - 3, '-100%, -100%', 'etq-der'],
-    }[lo];
-    transformar = `translate(${junto[0]}px, ${junto[1]}px) translate(${junto[2]})`;
-    claseEtq = junto[3];
+  const anc = data.ancla;
+  if (anc.bucle) {
+    ({ camino, transformar, clase: claseEtq } = caminoBucle(anc));
+  } else {
+    const { sx, sy, tx, ty, lo, ld } = anc;
+    const params = { sourceX: sx, sourceY: sy, targetX: tx, targetY: ty, sourcePosition: POS[lo], targetPosition: POS[ld] };
+    const ruta = a.ruta || (a.tipo === 'nota' ? 'recta' : 'ortogonal');
+    let lx;
+    let ly;
+    [camino, lx, ly] =
+      ruta === 'recta' ? getStraightPath(params)
+        : ruta === 'curva' ? getBezierPath(params)
+          : getSmoothStepPath({ ...params, borderRadius: 8, offset: 22 });
+    transformar = `translate(-50%, -50%) translate(${lx}px, ${ly}px)`;
+    // Las ramas que salen de una decisión llevan la etiqueta junto a la decisión, como en PlantUML.
+    if (data.desdeDecision) {
+      const junto = {
+        bottom: [sx + 6, sy + 3, '0, 0', 'etq-izq'],
+        top: [sx + 6, sy - 3, '0, -100%', 'etq-izq'],
+        right: [sx + 6, sy - 3, '0, -100%', 'etq-izq'],
+        left: [sx - 6, sy - 3, '-100%, -100%', 'etq-der'],
+      }[lo];
+      transformar = `translate(${junto[0]}px, ${junto[1]}px) translate(${junto[2]})`;
+      claseEtq = junto[3];
+    }
   }
+  // La autora puede arrastrar la etiqueta en modo edición; el desplazamiento se guarda en "etqDesp".
+  const desp = arrastre || a.etqDesp;
+  if (desp) transformar += ` translate(${desp.x}px, ${desp.y}px)`;
+  const alPresionar = (e) => {
+    if (!data.edicion || e.button !== 0) return;
+    e.stopPropagation();
+    const z = getZoom();
+    const x0 = e.clientX;
+    const y0 = e.clientY;
+    const base = a.etqDesp || { x: 0, y: 0 };
+    let ultimo = null;
+    const mover = (ev) => {
+      ultimo = { x: Math.round(base.x + (ev.clientX - x0) / z), y: Math.round(base.y + (ev.clientY - y0) / z) };
+      setArrastre(ultimo);
+    };
+    const soltar = () => {
+      window.removeEventListener('pointermove', mover);
+      window.removeEventListener('pointerup', soltar);
+      setArrastre(null);
+      if (ultimo) data.alMoverEtiqueta?.(id, ultimo);
+    };
+    window.addEventListener('pointermove', mover);
+    window.addEventListener('pointerup', soltar);
+  };
+  const conRef = a.referencia && data.capas?.referencias;
   const color = selected ? 'var(--acento)' : estilo.color || '#444';
   return (
     <>
@@ -195,20 +270,22 @@ export function AristaFlotante({ id, data, selected }) {
         markerStart={estilo.inicio ? `url(#${estilo.inicio})` : undefined}
         interactionWidth={16}
         className={a.oculto ? 'arista-oculta' : ''}
-        style={{ stroke: color, strokeWidth: selected ? 2 : 1.3, strokeDasharray: estilo.trazo }}
+        style={{ stroke: color, strokeWidth: (estilo.ancho || 1.3) + (selected ? 0.7 : 0), strokeDasharray: estilo.trazo }}
       />
       <EdgeLabelRenderer>
-        {a.etiqueta && (
+        {(a.etiqueta || conRef) && (
           <div
-            className={`etq-arista nodrag nopan ${claseEtq} ${a.oculto ? 'oculto' : ''} ${selected ? 'sel' : ''}`}
+            className={`etq-arista nodrag nopan ${claseEtq} ${a.oculto ? 'oculto' : ''} ${selected ? 'sel' : ''} ${data.edicion ? 'movible' : ''}`}
             style={{ transform: transformar }}
+            onPointerDown={alPresionar}
             onClick={() => data.alSeleccionar?.(id)}
           >
             {a.etiqueta}
+            {conRef && <div className="ref">{a.referencia}</div>}
           </div>
         )}
-        {a.etqOrigen && etiquetaExtremo(sx, sy, lo, a.etqOrigen)}
-        {a.etqDestino && etiquetaExtremo(tx, ty, ld, a.etqDestino)}
+        {!anc.bucle && a.etqOrigen && etiquetaExtremo(anc.sx, anc.sy, anc.lo, a.etqOrigen)}
+        {!anc.bucle && a.etqDestino && etiquetaExtremo(anc.tx, anc.ty, anc.ld, a.etqDestino)}
       </EdgeLabelRenderer>
     </>
   );

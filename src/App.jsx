@@ -3,6 +3,7 @@ import { CAPAS, CATALOGO } from './catalogo.js';
 import { EDICION } from './visor/comun.js';
 import VisorGrafo from './visor/VisorGrafo.jsx';
 import VisorSecuencia from './visor/VisorSecuencia.jsx';
+import VisorTabla from './visor/VisorTabla.jsx';
 import PanelLateral from './PanelLateral.jsx';
 
 const REPOSITORIO = 'https://github.com/Luis-Ayben-Chahua-Charca/ArquitecturaDeSoftwareFarmasil';
@@ -140,7 +141,7 @@ export default function App() {
   };
 
   const entrada = useMemo(() => CATALOGO.find((d) => d.codigo === codigo), [codigo]);
-  const Visor = datos?.tipo === 'secuencia' ? VisorSecuencia : VisorGrafo;
+  const Visor = { secuencia: VisorSecuencia, tabla: VisorTabla }[datos?.tipo] || VisorGrafo;
 
   return (
     <div className={`app ${panelAbierto ? 'con-panel' : ''} ${menuAbierto ? 'menu-abierto' : ''}`}>

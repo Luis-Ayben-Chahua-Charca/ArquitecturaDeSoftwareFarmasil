@@ -187,6 +187,49 @@ hr { border: 0; border-top: 1px solid var(--borde); margin: 14px 0; }
 .n-fin div { width: 12px; height: 12px; border-radius: 50%; background: #222; }
 .n-barra { width: 100%; height: 8px; background: #333; border-radius: 2px; }
 
+.n-ref { font-family: var(--mono); font-size: 10.5px; color: #8a4b00; margin-top: 3px; white-space: pre-line; }
+.n-parte + .n-parte { margin-top: 4px; }
+.parte-detalle { font-family: var(--mono); font-size: 10.5px; color: var(--texto-suave); }
+.n-grupo-desc { font-weight: 400; font-size: 11.5px; color: #444; white-space: pre; margin-top: 1px; }
+.n-grupo > .n-grupo-etq .n-ref { font-weight: 400; }
+
+/* Estados */
+.n-estado { background: var(--acento-suave); border: 1.5px solid var(--acento); border-radius: 14px; padding: 8px 16px; text-align: center; font-size: 12.5px; cursor: pointer; min-width: 110px; }
+.n-estado-nombre { font-weight: 700; white-space: pre; }
+.n-estado-desc { border-top: 1px solid var(--acento); margin: 6px -16px 0; padding: 5px 14px 0; font-size: 11.5px; color: #333; white-space: pre; }
+.g-estado { border: 1.5px solid var(--acento); border-radius: 18px; background: rgba(237, 236, 251, .45); }
+.g-estado > .n-grupo-etq { left: 0; right: 0; text-align: center; border-bottom: 1.5px solid var(--acento); padding: 7px 10px; }
+
+/* Componentes, artefactos y cajas */
+.n-caja { position: relative; background: #fff; border: 1.5px solid #555; border-radius: 3px; padding: 8px 14px; text-align: center; font-size: 12.5px; cursor: pointer; min-width: 90px; }
+.n-caja .icono-comp { position: absolute; top: 5px; right: 5px; }
+.c-componente, .c-artefacto { padding-right: 26px; }
+.n-caja-nombre { font-weight: 700; white-space: pre; }
+.n-caja-desc { font-size: 11.5px; color: #333; white-space: pre; margin-top: 2px; }
+.c-rectangulo .n-caja-nombre { font-weight: 600; }
+.n-interfaz { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.n-interfaz-circulo { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #444; background: #fff; }
+.n-interfaz-nombre { font-size: 11.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+.n-actor { display: flex; flex-direction: column; align-items: center; cursor: pointer; font-size: 12.5px; text-align: center; }
+.n-actor svg circle, .n-actor svg path { fill: #fff; stroke: #333; stroke-width: 1.6; }
+.n-actor-nombre { font-weight: 700; white-space: pre; margin-top: 3px; }
+.n-cilindro { position: relative; background: #fff; border: 1.5px solid #555; border-top: 0; border-radius: 0 0 50% 50% / 0 0 14px 14px; padding: 22px 16px 14px; text-align: center; font-size: 12.5px; cursor: pointer; min-width: 110px; }
+.n-cilindro::before { content: ""; position: absolute; left: -1.5px; right: -1.5px; top: -7px; height: 18px; border: 1.5px solid #555; border-radius: 50%; background: inherit; }
+.n-cilindro > * { position: relative; }
+
+/* Nodos de despliegue (caja 3D) y bases de datos como contenedor */
+.g-nodo { border: 1.5px solid #555; background: rgba(255, 255, 255, .92); box-shadow: 8px -8px 0 -1.5px #fff, 8px -8px 0 0 #555; margin: 0; }
+.g-nodo > .n-grupo-etq { font-size: 12.5px; }
+.g-basedatos { border: 1.5px solid #555; border-top: 0; border-radius: 0 0 50% 50% / 0 0 22px 22px; background: rgba(255, 255, 255, .92); }
+.g-basedatos::before { content: ""; position: absolute; left: -1.5px; right: -1.5px; top: -12px; height: 26px; border: 1.5px solid #555; border-radius: 50%; background: #fff; }
+.g-basedatos > .n-grupo-etq { top: 14px; left: 0; right: 0; text-align: center; }
+.g-rectangulo { border: 1.5px solid #555; background: rgba(255, 255, 255, .9); }
+.react-flow__node.selected > .n-estado,
+.react-flow__node.selected > .n-caja,
+.react-flow__node.selected > .n-cilindro { box-shadow: 0 0 0 2.5px var(--acento); }
+.react-flow__node.selected > .n-interfaz .n-interfaz-circulo,
+.react-flow__node.selected > .n-actor { outline: 2.5px solid var(--acento); outline-offset: 2px; }
+
 /* Etiquetas por encima de grupos y carriles (z 0–2) y por debajo de clases y acciones (z 10). */
 .react-flow__edgelabel-renderer { z-index: 6; }
 .etq-arista {
@@ -195,6 +238,8 @@ hr { border: 0; border-top: 1px solid var(--borde); margin: 14px 0; }
 }
 .etq-arista.etq-izq { text-align: left; }
 .etq-arista.etq-der { text-align: right; }
+.etq-arista .ref { font-family: var(--mono); font-size: 10px; color: #8a4b00; font-weight: 400; }
+.etq-arista.movible { cursor: move; }
 .etq-arista.sel { color: var(--acento-fuerte); font-weight: 600; }
 .etq-extremo { position: absolute; font-size: 11px; font-weight: 600; color: #333; pointer-events: none; }
 .arista-oculta { opacity: .35; }
@@ -233,6 +278,32 @@ hr { border: 0; border-top: 1px solid var(--borde); margin: 14px 0; }
 .sq-nota.sel .sq-nota-fondo { stroke: var(--acento-fuerte); stroke-width: 2; }
 .sq-nota-txt { font-size: 12px; fill: #333; }
 .sq .oculto { outline: none; }
+
+/* ---------- Tabla (matrices) ---------- */
+.tabla-lienzo { position: absolute; inset: 0; overflow: auto; background: var(--fondo); padding: 18px; }
+.tabla-hoja { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 16px; width: max-content; max-width: 100%; margin: 0 auto; }
+.tabla-desplazable { overflow-x: auto; }
+.matriz { border-collapse: collapse; font-size: 12px; }
+.matriz th, .matriz td { border: 1px solid #c9c7d9; padding: 5px 7px; text-align: center; white-space: nowrap; }
+.matriz thead th { background: #f4f3fa; font-family: var(--mono); font-size: 11.5px; position: sticky; top: 0; cursor: help; }
+.matriz thead th.esquina { font-family: var(--fuente); text-align: left; }
+.matriz tbody th { text-align: left; font-weight: 400; background: #fafafd; }
+.matriz tr.sub th { padding-left: 22px; color: #444; font-size: 11.5px; }
+.mod-sub { font-family: var(--mono); font-size: 11px; color: var(--acento-fuerte); }
+.matriz td.cruce:not([class*="c-"]) { background: #f6f5fc; }
+.matriz tr.foco th, .matriz th.foco { background: var(--acento-suave); }
+.matriz td.cruce { box-shadow: inset 0 0 0 999px rgba(133, 119, 224, .06); }
+.c-dueno { background: #D9D4F7; }
+.c-interfaz { background: #DDEBF7; }
+.c-verif { background: #FFD9A8; }
+.tabla-pie { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin-top: 16px; }
+.leyenda-tabla { border-collapse: collapse; font-size: 12px; max-width: 640px; }
+.leyenda-tabla th, .leyenda-tabla td { border: 1px solid #d6d4e3; padding: 5px 8px; text-align: left; vertical-align: top; }
+.leyenda-tabla th { background: #f4f3fa; }
+.leyenda-tabla td:first-child { white-space: nowrap; text-align: center; }
+.leyenda-tabla code { font-size: 11px; }
+.tabla-notas { margin: 14px 0 0; padding-left: 18px; font-size: 12.5px; color: #333; max-width: 900px; }
+.tabla-notas li { margin-bottom: 4px; }
 
 /* ---------- Pantallas estrechas ---------- */
 @media (max-width: 900px) {

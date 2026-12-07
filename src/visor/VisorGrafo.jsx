@@ -154,7 +154,8 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
   useEffect(() => {
     if (fase === 'listo' && inicializados && !ajustado.current) {
       ajustado.current = true;
-      requestAnimationFrame(() => fitView({ padding: 0.06, duration: 0 }));
+      // Tras una disposición, React Flow necesita un momento para registrar las nuevas posiciones.
+      setTimeout(() => fitView({ padding: 0.06, duration: 0 }), 80);
     }
   }, [fase, inicializados, fitView]);
 
@@ -176,6 +177,9 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
     [nodes, aristasVisibles, datos.tipo],
   );
   const seleccionarArista = useCallback((id) => alSeleccionar({ tipo: 'arista', id }), [alSeleccionar]);
+  const moverEtiqueta = useCallback((id, desp) => {
+    alCambiarDatos((d) => ({ ...d, aristas: d.aristas.map((a) => (a.id === id ? { ...a, etqDesp: desp } : a)) }), true);
+  }, [alCambiarDatos]);
   const edges = useMemo(() => aristasVisibles.map((a) => ({
     id: a.id,
     source: a.origen,
@@ -183,8 +187,16 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
     type: 'flotante',
     zIndex: 5,
     selected: seleccion?.tipo === 'arista' && seleccion.id === a.id,
-    data: { el: a, ancla: anclas[a.id], desdeDecision: tipoPorId.get(a.origen) === 'decision', alSeleccionar: seleccionarArista },
-  })), [aristasVisibles, anclas, seleccion, tipoPorId, seleccionarArista]);
+    data: {
+      el: a,
+      ancla: anclas[a.id],
+      capas,
+      edicion,
+      desdeDecision: tipoPorId.get(a.origen) === 'decision',
+      alSeleccionar: seleccionarArista,
+      alMoverEtiqueta: moverEtiqueta,
+    },
+  })), [aristasVisibles, anclas, seleccion, tipoPorId, seleccionarArista, moverEtiqueta, capas, edicion]);
 
   return (
     <ReactFlow
