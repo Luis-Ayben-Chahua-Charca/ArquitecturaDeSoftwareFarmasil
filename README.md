@@ -10,7 +10,7 @@ desarrollado en WPF (.NET 10) con SQL Server Express.
 
 ### Diagramas de la arquitectura final
 
-Doce diagramas, en el orden del informe. Cada uno tiene su propia dirección (`…/#/<código>`).
+La arquitectura final y doce diagramas, en el orden del informe. Cada uno tiene su propia dirección (`…/#/<código>`).
 
 | Entregable | Código | Diagrama |
 | --- | --- | --- |
@@ -26,6 +26,12 @@ Doce diagramas, en el orden del informe. Cada uno tiene su propia dirección (`�
 | Arquitectura centrada en datos | ACD-03 | Matriz de acceso de los módulos al repositorio |
 | Arquitectura de GUIs | GUI-01 | Navegación global y acceso por rol |
 | Arquitectura de GUIs | GUI-03 | Diálogo común de mantenimiento |
+
+Abre el menú la lámina **AF-01 · Arquitectura final integrada** (Fig. 13 del informe V04.00): la vista de
+síntesis en cuatro capas lógicas dentro de un único equipo. Es la primera que se muestra al entrar al portal y
+se recorre como los demás diagramas, con zoom, desplazamiento y pantalla completa. La figura es un SVG en
+`public/laminas/`; el botón **PNG** descarga la versión en alta resolución y la pestaña «Fuente» muestra el
+script que la genera.
 
 En cada diagrama se puede:
 
@@ -99,6 +105,7 @@ npm run trazabilidad
 | Ruta | Contenido |
 | --- | --- |
 | `public/diagramas/*.json` | Un archivo por diagrama: elementos, relaciones, capas y posiciones |
+| `public/laminas/` | Láminas ya dibujadas (AF-01 en SVG y PNG) |
 | `public/fuentes/` | Fuente PlantUML de cada diagrama (pestaña «Fuente» del portal); la matriz en el caso de AG-N2 |
 | `src/catalogo.js` | Orden del menú y estado de cada diagrama |
 | `src/trazabilidad.json` | Índice EDU, ILA, ESP y RNF con su archivo y línea; lo genera `scripts/trazabilidad.mjs` |
