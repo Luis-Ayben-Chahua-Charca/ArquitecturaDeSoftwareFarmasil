@@ -35,6 +35,9 @@ En cada diagrama se puede:
 - hacer clic en un elemento para ver su detalle y sus relaciones en el panel lateral;
 - leer por qué entra en la arquitectura final y consultar su fuente PlantUML.
 
+ACD-03 es una matriz y se muestra como tabla; con **Referencias** sus lecturas de verificación muestran
+su número H. AG-N2 no tiene fuente PlantUML: se reconstruyó desde la matriz de dependencias v2.00.
+
 El criterio de selección está en [seleccion-diagramas.md](seleccion-diagramas.md).
 
 ### Requisitos, riesgos y trazabilidad
@@ -60,6 +63,7 @@ npm run dev
 - Vista pública: <http://localhost:5173/#/VL-04>
 - **Modo edición** (solo en local): <http://localhost:5173/?edit=true#/VL-04>
   - Arrastra los nodos; al seleccionar grupos, carriles o barras se redimensionan desde sus bordes.
+  - Las etiquetas de las flechas también se arrastran; «Devolver la etiqueta a su sitio» deshace el movimiento.
   - En el panel **Edición** se cambian textos, la capa de cada elemento, el trazado de las flechas y
     «Ocultar en la versión publicada», que lo quita del sitio sin borrarlo.
   - **Guardar** escribe `public/diagramas/<código>.json`. El sitio publicado no tiene modo edición.
@@ -69,9 +73,9 @@ npm run dev
 | Ruta | Contenido |
 | --- | --- |
 | `public/diagramas/*.json` | Un archivo por diagrama: elementos, relaciones, capas y posiciones |
-| `public/fuentes/*.puml` | Fuente PlantUML de cada diagrama (pestaña «Fuente» del portal) |
+| `public/fuentes/` | Fuente PlantUML de cada diagrama (pestaña «Fuente» del portal); la matriz en el caso de AG-N2 |
 | `src/catalogo.js` | Orden del menú y estado de cada diagrama |
-| `src/visor/` | Visores: grafo y actividad (React Flow + ELK) y secuencia (SVG) |
+| `src/visor/` | Visores: grafo, estados y actividad (React Flow + ELK), secuencia (SVG) y tabla (HTML) |
 | `docs/requisitos/` | Educciones, ilaciones, especificaciones, RNF, riesgos y trazabilidad |
 
 ## Publicación
