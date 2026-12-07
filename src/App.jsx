@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CAPAS, CATALOGO } from './catalogo.js';
+import { CAPAS, CATALOGO, REPOSITORIO } from './catalogo.js';
 import { EDICION } from './visor/comun.js';
 import VisorGrafo from './visor/VisorGrafo.jsx';
 import VisorSecuencia from './visor/VisorSecuencia.jsx';
 import VisorTabla from './visor/VisorTabla.jsx';
 import PanelLateral from './PanelLateral.jsx';
-
-const REPOSITORIO = 'https://github.com/Luis-Ayben-Chahua-Charca/ArquitecturaDeSoftwareFarmasil';
 
 function codigoDeRuta() {
   const c = decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));

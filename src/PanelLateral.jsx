@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NOMBRE_TIPO_ARISTA, NOMBRE_TIPO_NODO, buscarElementoSecuencia } from './visor/comun.js';
 import PanelEdicion from './PanelEdicion.jsx';
+import Trazabilidad, { codigosDe } from './Trazabilidad.jsx';
 
 function DetalleElemento({ datos, seleccion }) {
   if (!seleccion) {
@@ -8,7 +9,7 @@ function DetalleElemento({ datos, seleccion }) {
   }
   if (datos.tipo === 'secuencia') {
     const p = datos.participantes.find((x) => x.id === seleccion.id);
-    if (p) return <><h4>{p.etiqueta}</h4><p className="meta">Participante ({p.tipo})</p></>;
+    if (p) return <><h4>{p.etiqueta}</h4><p className="meta">Participante ({p.tipo})</p><Trazabilidad codigos={codigosDe(p)} /></>;
     const el = buscarElementoSecuencia(datos.elementos, seleccion.id);
     if (!el) return null;
     if (el.tipo === 'mensaje') {
@@ -18,6 +19,7 @@ function DetalleElemento({ datos, seleccion }) {
           <h4>{el.etiqueta}</h4>
           <p className="meta">{el.respuesta ? 'Respuesta' : 'Mensaje'}: {nombre(el.de)} → {nombre(el.a)}</p>
           {el.literal && (<><h5>Texto literal en la fuente</h5><pre className="literal">{el.literal}</pre></>)}
+          <Trazabilidad codigos={codigosDe(el)} />
         </>
       );
     }
@@ -29,12 +31,25 @@ function DetalleElemento({ datos, seleccion }) {
         </>
       );
     }
-    return <><h4>Nota</h4><p className="pre">{el.etiqueta}</p></>;
+    return <><h4>Nota</h4><p className="pre">{el.etiqueta}</p><Trazabilidad codigos={codigosDe(el)} /></>;
+  }
+
+  if (seleccion.tipo === 'fila') {
+    const f = datos.filas.find((x) => x.modulo === seleccion.id);
+    if (!f) return null;
+    return (
+      <>
+        <h4>{f.nombre} ({f.modulo})</h4>
+        <p className="meta">Fila de la matriz</p>
+        {f.sub && <p className="pre">{f.sub}</p>}
+        <Trazabilidad codigos={codigosDe(f)} />
+      </>
+    );
   }
 
   if (seleccion.tipo === 'carril') {
     const c = datos.carriles.find((x) => `carril:${x.id}` === seleccion.id);
-    return <><h4>{c?.etiqueta}</h4><p className="meta">Partición (carril)</p></>;
+    return <><h4>{c?.etiqueta}</h4><p className="meta">Partición (carril)</p><Trazabilidad codigos={codigosDe(c)} /></>;
   }
   if (seleccion.tipo === 'arista') {
     const a = datos.aristas.find((x) => x.id === seleccion.id);
@@ -47,11 +62,19 @@ function DetalleElemento({ datos, seleccion }) {
         {a.etiqueta && <p className="pre">{a.etiqueta}</p>}
         {a.referencia && <p className="meta">Referencias: {a.referencia}</p>}
         {(a.etqOrigen || a.etqDestino) && <p className="meta">Multiplicidad: {a.etqOrigen || '—'} a {a.etqDestino || '—'}</p>}
+        <Trazabilidad codigos={codigosDe(a)} />
       </>
     );
   }
   const n = datos.nodos.find((x) => x.id === seleccion.id);
   if (!n) return null;
+  // Sin trazabilidad propia, el elemento hereda la de su contenedor (p. ej. una clase dentro de su paquete).
+  let traza = codigosDe(n);
+  let heredada = null;
+  for (let p = datos.nodos.find((m) => m.id === n.padre); !traza.length && p; p = datos.nodos.find((m) => m.id === p.padre)) {
+    traza = codigosDe(p);
+    if (traza.length) heredada = p;
+  }
   const relaciones = datos.aristas.filter((a) => (a.origen === n.id || a.destino === n.id) && a.tipo !== 'nota');
   const nombre = (id) => datos.nodos.find((m) => m.id === id)?.etiqueta?.split('\n')[0] || id;
   return (
@@ -83,6 +106,7 @@ function DetalleElemento({ datos, seleccion }) {
           </ul>
         </>
       )}
+      <Trazabilidad codigos={traza} titulo={heredada ? `Trazabilidad (de ${nombre(heredada.id)})` : 'Trazabilidad'} />
     </>
   );
 }
@@ -130,6 +154,7 @@ export default function PanelLateral({ datos, seleccion, edicion, pestana, setPe
                 {datos.cabecera.map((l, i) => <p key={i} className="meta">{l}</p>)}
               </details>
             )}
+            <Trazabilidad codigos={codigosDe({ traza: datos.traza }, ...(datos.cabecera || []))} titulo="Trazabilidad del diagrama" />
             <p className="meta pie">Fuente: <code>{datos.fuente}</code>{datos.version && datos.version !== '—' ? ` (${datos.version})` : ''}</p>
           </>
         )}

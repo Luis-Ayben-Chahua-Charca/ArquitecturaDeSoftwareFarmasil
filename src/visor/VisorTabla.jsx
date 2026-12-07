@@ -6,7 +6,7 @@ function texto(item, capas) {
   return capas.referencias && item.textoRef ? item.textoRef : item.texto;
 }
 
-export default function VisorTabla({ datos, capas }) {
+export default function VisorTabla({ datos, capas, seleccion, alSeleccionar }) {
   const [foco, setFoco] = useState(null); // { fila, col }
   const nombreClase = Object.fromEntries(datos.colores.map((c) => [c.clase, c.nombre]));
   const nombreCol = Object.fromEntries(datos.columnas.map((c) => [c.clave, c.nombre]));
@@ -25,8 +25,8 @@ export default function VisorTabla({ datos, capas }) {
             </thead>
             <tbody>
               {datos.filas.map((f) => (
-                <tr key={f.modulo} className={`${f.sub ? 'sub' : ''} ${foco?.fila === f.modulo ? 'foco' : ''}`}>
-                  <th scope="row">
+                <tr key={f.modulo} className={`${f.sub ? 'sub' : ''} ${foco?.fila === f.modulo ? 'foco' : ''} ${seleccion?.tipo === 'fila' && seleccion.id === f.modulo ? 'sel' : ''}`}>
+                  <th scope="row" className="fila-sel" title="Ver trazabilidad del módulo" onClick={() => alSeleccionar?.({ tipo: 'fila', id: f.modulo })}>
                     {f.sub ? <span className="mod-sub">{f.modulo}</span> : <b>{f.modulo}</b>} {f.nombre}
                   </th>
                   {datos.columnas.map((c) => {

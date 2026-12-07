@@ -318,3 +318,15 @@ hr { border: 0; border-top: 1px solid var(--borde); margin: 14px 0; }
   .titulo-diagrama h1 { font-size: 15px; }
   .titulo-diagrama .entregable { display: none; }
 }
+
+/* Selección de fila en las matrices */
+.matriz th.fila-sel { cursor: pointer; }
+.matriz tr.sel th { background: var(--acento-suave); box-shadow: inset 3px 0 0 var(--acento); }
+
+/* Trazabilidad en el panel lateral */
+.trazabilidad { margin-top: 14px; border-top: 1px solid #e3e1ee; padding-top: 2px; }
+.traza-grupo { margin: 6px 0 8px; }
+.traza-tipo { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: #6b6880; margin-bottom: 3px; }
+.trazabilidad ul { margin: 0; padding-left: 16px; }
+.trazabilidad li { margin: 2px 0; line-height: 1.35; }
+.trazabilidad a code { color: var(--acento); }

@@ -1,3 +1,5 @@
+export const REPOSITORIO = 'https://github.com/Luis-Ayben-Chahua-Charca/ArquitecturaDeSoftwareFarmasil';
+
 // Orden del informe y del menú (lista definitiva del Redactor, 06/12/2026; ver seleccion-diagramas.md).
 // "listo" marca los diagramas que ya tienen su JSON en public/diagramas/.
 export const CATALOGO = [
