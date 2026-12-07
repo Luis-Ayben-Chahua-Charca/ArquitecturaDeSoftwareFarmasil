@@ -5,6 +5,8 @@ import VisorGrafo from './visor/VisorGrafo.jsx';
 import VisorSecuencia from './visor/VisorSecuencia.jsx';
 import PanelLateral from './PanelLateral.jsx';
 
+const REPOSITORIO = 'https://github.com/Luis-Ayben-Chahua-Charca/ArquitecturaDeSoftwareFarmasil';
+
 function codigoDeRuta() {
   const c = decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
   return CATALOGO.some((d) => d.codigo === c && d.listo) ? c : CATALOGO.find((d) => d.listo).codigo;
@@ -148,6 +150,10 @@ export default function App() {
           <span className="logo" aria-hidden="true" />
           <span><strong>FARMASIL_APP</strong> <span className="sub">Arquitectura final</span></span>
         </div>
+        <nav className="enlaces">
+          <a href={`${REPOSITORIO}/tree/main/docs/requisitos`} target="_blank" rel="noreferrer">Requisitos y trazabilidad</a>
+          <a href={REPOSITORIO} target="_blank" rel="noreferrer">Repositorio</a>
+        </nav>
         {EDICION && <span className="modo-edicion">Modo edición (local)</span>}
       </header>
 
