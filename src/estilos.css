@@ -330,3 +330,23 @@ hr { border: 0; border-top: 1px solid var(--borde); margin: 14px 0; }
 .trazabilidad ul { margin: 0; padding-left: 16px; }
 .trazabilidad li { margin: 2px 0; line-height: 1.35; }
 .trazabilidad a code { color: var(--acento); }
+
+/* Recorrido «Exposición» */
+.boton-expo { border: 1px solid var(--acento); background: var(--superficie); color: var(--acento-fuerte); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.boton-expo:hover { background: var(--acento-suave); }
+.boton-expo.activo { background: var(--acento); color: #fff; }
+.menu-item { position: relative; }
+.orden-expo { position: absolute; right: 6px; top: 7px; min-width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 999px; background: var(--acento-suave); color: var(--acento-fuerte); font-size: 11px; font-weight: 700; }
+.menu-item.activo .orden-expo { background: #fff; }
+.menu-item:has(.orden-expo) .titulo { padding-right: 20px; }
+.barra-expo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 16px; background: var(--acento-suave); border-bottom: 1px solid var(--borde); font-size: 13px; }
+.barra-expo button { border: 1px solid var(--acento); background: var(--superficie); color: var(--acento-fuerte); border-radius: 8px; padding: 4px 12px; font-family: var(--mono); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.barra-expo button:disabled { opacity: .4; cursor: default; }
+.barra-expo button:hover:not(:disabled) { background: var(--acento); color: #fff; }
+.puntos-expo { background: var(--acento-suave); border-radius: 10px; padding: 4px 12px 8px; margin: 10px 0 4px; }
+.puntos-expo h5 { margin-top: 8px; }
+.puntos-expo dl { margin: 6px 0 0; }
+.puntos-expo dt { font-weight: 650; font-size: 12.5px; color: var(--acento-fuerte); margin-top: 6px; }
+.puntos-expo dd { margin: 1px 0 0; line-height: 1.45; }
+.puntos-expo details { margin: 6px 0; }
+.puntos-expo summary { cursor: pointer; font-weight: 600; font-size: 12.5px; }

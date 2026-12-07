@@ -5,13 +5,14 @@ import VisorGrafo from './visor/VisorGrafo.jsx';
 import VisorSecuencia from './visor/VisorSecuencia.jsx';
 import VisorTabla from './visor/VisorTabla.jsx';
 import PanelLateral from './PanelLateral.jsx';
+import { ORDEN_EXPOSICION } from './exposicion.js';
 
 function codigoDeRuta() {
   const c = decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
   return CATALOGO.some((d) => d.codigo === c && d.listo) ? c : CATALOGO.find((d) => d.listo).codigo;
 }
 
-function Menu({ actual, filtro, setFiltro, alElegir }) {
+function Menu({ actual, filtro, setFiltro, alElegir, expo }) {
   const f = filtro.trim().toLowerCase();
   const lista = CATALOGO.filter((d) => !f || `${d.codigo} ${d.titulo} ${d.entregable}`.toLowerCase().includes(f));
   const grupos = [];
@@ -34,6 +35,7 @@ function Menu({ actual, filtro, setFiltro, alElegir }) {
               onClick={() => alElegir(d.codigo)}
               title={d.listo ? d.titulo : 'En preparación'}
             >
+              {expo && <span className="orden-expo" title="Orden en la exposición">{ORDEN_EXPOSICION.indexOf(d.codigo) + 1}</span>}
               <span className="codigo">{d.codigo}</span>
               <span className="titulo">{d.titulo}</span>
               {!d.listo && <span className="pronto">en preparación</span>}
@@ -60,6 +62,7 @@ export default function App() {
   const [pestana, setPestana] = useState(EDICION ? 'edicion' : 'diagrama');
   const [panelAbierto, setPanelAbierto] = useState(() => window.innerWidth > 900);
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [expo, setExpo] = useState(() => new URLSearchParams(window.location.search).has('expo'));
   const lienzo = useRef(null);
 
   useEffect(() => {
@@ -138,6 +141,33 @@ export default function App() {
     else lienzo.current?.requestFullscreen?.();
   };
 
+  // Recorrido «Exposición»: ?expo en la dirección, para que sobreviva a una recarga.
+  const alternarExpo = () => {
+    const url = new URL(window.location.href);
+    if (expo) url.searchParams.delete('expo'); else url.searchParams.set('expo', '');
+    window.history.replaceState(null, '', url.toString().replace('expo=', 'expo'));
+    setExpo(!expo);
+    if (!expo) { setPestana('diagrama'); setPanelAbierto(window.innerWidth > 900); }
+  };
+  const posExpo = ORDEN_EXPOSICION.indexOf(codigo);
+  const irExpo = (paso) => {
+    const c = ORDEN_EXPOSICION[posExpo + paso];
+    if (c) { elegir(c); setPestana('diagrama'); }
+  };
+  const irExpoRef = useRef(irExpo);
+  irExpoRef.current = irExpo;
+  // Flechas, Av Pág y Re Pág (lo que envían los presentadores inalámbricos) avanzan o retroceden.
+  useEffect(() => {
+    if (!expo) return undefined;
+    const tecla = (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+      const paso = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+      if (paso) { e.preventDefault(); irExpoRef.current(paso); }
+    };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [expo]);
+
   const entrada = useMemo(() => CATALOGO.find((d) => d.codigo === codigo), [codigo]);
   const Visor = { secuencia: VisorSecuencia, tabla: VisorTabla }[datos?.tipo] || VisorGrafo;
 
@@ -153,10 +183,13 @@ export default function App() {
           <a href={`${REPOSITORIO}/tree/main/docs/requisitos`} target="_blank" rel="noreferrer">Requisitos y trazabilidad</a>
           <a href={REPOSITORIO} target="_blank" rel="noreferrer">Repositorio</a>
         </nav>
+        <button className={`boton-expo ${expo ? 'activo' : ''}`} onClick={alternarExpo} aria-pressed={expo} title="Recorrer los diagramas por orden de importancia">
+          {expo ? 'Salir de la exposición' : 'Exposición'}
+        </button>
         {EDICION && <span className="modo-edicion">Modo edición (local)</span>}
       </header>
 
-      <Menu actual={codigo} filtro={filtro} setFiltro={setFiltro} alElegir={elegir} />
+      <Menu actual={codigo} filtro={filtro} setFiltro={setFiltro} alElegir={elegir} expo={expo} />
 
       <main className="principal">
         <div className="barra-diagrama">
@@ -176,12 +209,23 @@ export default function App() {
             <button className={`icono ${panelAbierto ? 'activo' : ''}`} onClick={() => setPanelAbierto((v) => !v)} title="Panel de información" aria-label="Panel de información">ⓘ</button>
           </div>
         </div>
+        {expo && (
+          <div className="barra-expo">
+            <button onClick={() => irExpo(-1)} disabled={posExpo <= 0}>
+              ← {posExpo > 0 ? ORDEN_EXPOSICION[posExpo - 1] : 'Anterior'}
+            </button>
+            <span className="paso-expo">Exposición · <b>{posExpo + 1}</b> de {ORDEN_EXPOSICION.length}</span>
+            <button onClick={() => irExpo(1)} disabled={posExpo >= ORDEN_EXPOSICION.length - 1}>
+              {posExpo < ORDEN_EXPOSICION.length - 1 ? ORDEN_EXPOSICION[posExpo + 1] : 'Siguiente'} →
+            </button>
+          </div>
+        )}
         <div className="lienzo" ref={lienzo}>
           {error && <div className="aviso">No se pudo cargar {codigo}: {error}</div>}
           {!error && !datos && <div className="aviso">Cargando…</div>}
           {datos && (
             <Visor
-              key={`${datos.codigo}-${recarga}`}
+              key={`${datos.codigo}-${recarga}-${expo}`}
               datos={datos}
               capas={capas}
               edicion={EDICION}
@@ -199,6 +243,7 @@ export default function App() {
           datos={datos}
           seleccion={seleccion}
           edicion={EDICION}
+          expo={expo}
           pestana={pestana}
           setPestana={setPestana}
           alCerrar={() => setPanelAbierto(false)}

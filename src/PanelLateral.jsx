@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { NOMBRE_TIPO_ARISTA, NOMBRE_TIPO_NODO, buscarElementoSecuencia } from './visor/comun.js';
 import PanelEdicion from './PanelEdicion.jsx';
 import Trazabilidad, { codigosDe } from './Trazabilidad.jsx';
+import { CIERRE, MARCO_TEORICO, ORDEN_EXPOSICION, PUNTOS } from './exposicion.js';
 
 function DetalleElemento({ datos, seleccion }) {
   if (!seleccion) {
@@ -125,7 +126,35 @@ function Fuente({ archivo }) {
   return <pre className="fuente">{texto}</pre>;
 }
 
-export default function PanelLateral({ datos, seleccion, edicion, pestana, setPestana, alCerrar, ...edicionProps }) {
+// Puntos del guion para el diagrama actual; el primero lleva el marco teórico y el último el cierre.
+function PuntosExposicion({ codigo }) {
+  const n = ORDEN_EXPOSICION.indexOf(codigo);
+  if (n < 0) return null;
+  return (
+    <div className="puntos-expo">
+      <h5>Exposición · {n + 1} de {ORDEN_EXPOSICION.length}</h5>
+      {n === 0 && (
+        <details>
+          <summary>Marco teórico (antes de este diagrama)</summary>
+          {MARCO_TEORICO.map((t, i) => <p key={i}>{t}</p>)}
+        </details>
+      )}
+      <dl>
+        {PUNTOS[codigo]?.map(([r, t]) => (
+          <div key={r}><dt>{r}</dt><dd>{t}</dd></div>
+        ))}
+      </dl>
+      {n === ORDEN_EXPOSICION.length - 1 && (
+        <details>
+          <summary>Cierre</summary>
+          <p>{CIERRE}</p>
+        </details>
+      )}
+    </div>
+  );
+}
+
+export default function PanelLateral({ datos, seleccion, edicion, expo, pestana, setPestana, alCerrar, ...edicionProps }) {
   const pestanas = edicion ? ['edicion', 'diagrama', 'elemento', 'fuente'] : ['diagrama', 'elemento', 'fuente'];
   const nombres = { edicion: 'Edición', diagrama: 'Diagrama', elemento: 'Elemento', fuente: 'Fuente' };
   const activa = pestanas.includes(pestana) ? pestana : pestanas[0];
@@ -144,6 +173,7 @@ export default function PanelLateral({ datos, seleccion, edicion, pestana, setPe
           <>
             <p className="entregable">{datos.entregable}</p>
             <h3>{datos.codigo} · {datos.titulo}</h3>
+            {expo && <PuntosExposicion codigo={datos.codigo} />}
             <h5>Por qué entra</h5>
             <p>{datos.porQue}</p>
             <h5>Lo esencial</h5>
