@@ -3,6 +3,7 @@ export const REPOSITORIO = 'https://github.com/Luis-Ayben-Chahua-Charca/Arquitec
 // Orden del informe y del menú (lista definitiva del Redactor, 06/12/2026; ver seleccion-diagramas.md).
 // "listo" marca los diagramas que ya tienen su JSON en public/diagramas/.
 export const CATALOGO = [
+  { codigo: 'AF-01', titulo: 'Arquitectura final integrada', entregable: 'Arquitectura final', listo: true },
   { codigo: 'AG-N2', titulo: 'Arquitectura genérica de componentes, nivel 2', entregable: 'Arquitectura genérica', listo: true },
   { codigo: 'EST-01', titulo: 'Estados de la remesa', entregable: 'Comportamiento', listo: true },
   { codigo: 'SEC-01', titulo: 'Secuencia del registro de venta', entregable: 'Comportamiento', listo: true },
