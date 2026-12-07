@@ -1,6 +1,6 @@
 import { CAPAS } from './catalogo.js';
 import { useState } from 'react';
-import { NOMBRE_TIPO_ARISTA, buscarElementoSecuencia, cambiarElementoSecuencia } from './visor/comun.js';
+import { GRIS, NOMBRE_TIPO_ARISTA, PALETA_MODULOS, buscarElementoSecuencia, cambiarElementoSecuencia, colorDe, modulosDe } from './visor/comun.js';
 
 const LADOS = [['auto', 'Automático'], ['top', 'Arriba'], ['right', 'Derecha'], ['bottom', 'Abajo'], ['left', 'Izquierda']];
 const RUTAS = [['ortogonal', 'Ortogonal'], ['recta', 'Recta'], ['curva', 'Curva']];
@@ -71,6 +71,31 @@ function PosicionLado({ valor, alCambiar }) {
       value={valor === undefined ? '' : Math.round(valor * 100)}
       onChange={(e) => alCambiar(e.target.value === '' ? undefined : Math.min(100, Math.max(0, Number(e.target.value))) / 100)}
     />
+  );
+}
+
+const CON_COLOR = new Set(['grupo', 'estado', 'componente', 'artefacto', 'rectangulo', 'cilindro', 'clase', 'accion', 'participante']);
+
+// Color del elemento: automático (el de su módulo según la trazabilidad), uno de la paleta de AG-N2,
+// gris para actores y equipo, sin color o uno libre.
+function SelectorColor({ el, alCambiar }) {
+  const modulos = modulosDe(el);
+  const auto = colorDe({ ...el, color: undefined });
+  const muestras = [...PALETA_MODULOS.map((g) => [g.color, `${g.modulos.join(', ')} · ${g.nombre}`]), [GRIS, 'Gris · actores y equipo']];
+  return (
+    <div className="campo">
+      <span>Color</span>
+      <div className="muestras">
+        <button className={`muestra auto ${!el.color ? 'activa' : ''}`} style={{ background: auto || '#fff' }} onClick={() => alCambiar(undefined)}
+          title={auto ? `Automático: color de ${modulos[0]}` : modulos.length > 2 ? 'Automático: toca más de dos módulos, queda sin color' : 'Automático: sin módulo en su trazabilidad'}>A</button>
+        {muestras.map(([c, t]) => (
+          <button key={c} className={`muestra ${el.color?.toLowerCase() === c.toLowerCase() ? 'activa' : ''}`} style={{ background: c }} title={t} onClick={() => alCambiar(c)} />
+        ))}
+        <button className={`muestra ninguno ${el.color === 'ninguno' ? 'activa' : ''}`} title="Sin color" onClick={() => alCambiar('ninguno')}>∅</button>
+        <input type="color" title="Otro color" value={/^#[0-9a-f]{6}$/i.test(el.color || '') ? el.color : auto || '#ffffff'} onChange={(e) => alCambiar(e.target.value)} />
+      </div>
+      <small>{!el.color ? (auto ? `Automático: hereda el color de ${modulos.slice(0, 2).join(' y ')}.` : 'Automático: sin color.') : 'Color fijado a mano; «A» vuelve al automático.'}</small>
+    </div>
   );
 }
 
@@ -230,6 +255,7 @@ function EditorGrafo({ datos, seleccion, cambiarDatos, alSeleccionar }) {
           </fieldset>
         );
       })}
+      {CON_COLOR.has(n.tipo) && <SelectorColor el={n} alCambiar={(v) => cambiar({ color: v })} />}
       {n.tipo !== 'grupo' && <Capa valor={n.capa} alCambiar={(v) => cambiar({ capa: v })} />}
       <Oculto valor={n.oculto} alCambiar={(v) => cambiar({ oculto: v })} />
       <div className="acciones-elemento">
@@ -256,6 +282,7 @@ function EditorSecuencia({ datos, seleccion, cambiarDatos }) {
       <>
         <h4>Participante</h4>
         <Campo etiqueta="Nombre"><input value={p.etiqueta} onChange={(e) => cambiar({ etiqueta: e.target.value })} /></Campo>
+        {p.tipo !== 'actor' && <SelectorColor el={p} alCambiar={(v) => cambiar({ color: v })} />}
       </>
     );
   }

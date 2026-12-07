@@ -5,7 +5,7 @@ import {
 import { EdicionContexto, TIPOS_NODO } from './nodos.jsx';
 import { AristaFlotante, MarcadoresUML, calcularAnclas } from './aristas.jsx';
 import { disponerCarriles, disponerGrafo } from './disposicion.js';
-import { esVisible } from './comun.js';
+import { colorDe, esVisible } from './comun.js';
 
 const TIPOS_ARISTA = { flotante: AristaFlotante };
 const CON_TAMANO = new Set(['grupo', 'barra']);
@@ -50,7 +50,7 @@ function construirNodos(datos, capas, edicion, midiendo, alTerminarCambio) {
       hidden: !midiendo && !esVisible(n, capas, edicion),
       zIndex: esGrupo ? (n.miembros ? -1 : profundidad(n, porId)) : 10,
       className: midiendo ? 'midiendo' : '',
-      data: { el: n, capas, edicion, alTerminarCambio },
+      data: { el: { ...n, color: colorDe(n) }, capas, edicion, alTerminarCambio },
     };
     if (n.padre) {
       nodo.parentId = n.padre;
@@ -227,6 +227,7 @@ function Interior({ datos, capas, edicion, seleccion, alSeleccionar, alCambiarDa
       onNodeDragStop={sincronizar}
       nodesDraggable={edicion}
       nodesConnectable={edicion}
+      zIndexMode="manual"
       onConnectEnd={edicion ? conectar : undefined}
       connectionLineStyle={{ stroke: '#5d4fc4', strokeWidth: 1.5, strokeDasharray: '5 4' }}
       edgesFocusable={false}

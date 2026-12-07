@@ -1,3 +1,4 @@
+import INDICE_TRAZA from '../trazabilidad.json';
 // Utilidades compartidas por los visores.
 
 export const EDICION =
@@ -75,4 +76,39 @@ export function cambiarElementoSecuencia(lista, id, cambio) {
     }
     return el;
   });
+}
+
+// Colores de los módulos, tomados de AG-N2 (capas de dependencia). Un elemento sin color propio hereda
+// el de su módulo según su trazabilidad; si toca más de dos módulos es genérico y queda sin color.
+
+export const PALETA_MODULOS = [
+  { color: '#BFE6F8', nombre: 'Catálogo base', modulos: ['PRV', 'PAG'] },
+  { color: '#F7E08A', nombre: 'Inventario físico y abastecimiento', modulos: ['INV', 'LOT', 'REA', 'COT'] },
+  { color: '#F2B3BC', nombre: 'Control de la venta y vencimientos', modulos: ['RES', 'ALV'] },
+  { color: '#C6E5AE', nombre: 'Operación sobre remesas', modulos: ['VEN', 'DEV'] },
+  { color: '#CACAF8', nombre: 'Salidas derivadas de las ventas', modulos: ['DOC', 'REP'] },
+  { color: '#FBCB9C', nombre: 'Aspecto transversal', modulos: ['USR'] },
+];
+export const GRIS = '#E6E6EA';
+const EDU_MODULO = {
+  'EDU-0001': 'VEN', 'EDU-0002': 'INV', 'EDU-0003': 'DOC', 'EDU-0004': 'ALV', 'EDU-0009': 'PAG', 'EDU-0010': 'REP', 'EDU-0011': 'DEV',
+  'EDU-0012': 'RES', 'EDU-0013': 'USR', 'EDU-0014': 'PRV', 'EDU-0015': 'LOT', 'EDU-0016': 'REA', 'EDU-0017': 'COT',
+};
+const COLOR_DE_MODULO = Object.fromEntries(PALETA_MODULOS.flatMap((g) => g.modulos.map((m) => [m, g.color])));
+
+export function modulosDe(el) {
+  const s = [];
+  for (const c of el?.traza || []) {
+    const edu = c.startsWith('EDU') ? c : INDICE_TRAZA[c]?.edu;
+    const m = EDU_MODULO[edu];
+    if (m && !s.includes(m)) s.push(m);
+  }
+  return s;
+}
+
+export function colorDe(el) {
+  if (el.color === 'ninguno') return undefined;
+  if (el.color) return el.color;
+  const m = modulosDe(el);
+  return m.length && m.length <= 2 ? COLOR_DE_MODULO[m[0]] : undefined;
 }

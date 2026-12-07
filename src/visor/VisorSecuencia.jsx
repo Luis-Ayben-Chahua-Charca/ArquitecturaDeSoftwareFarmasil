@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { Background, Controls, ReactFlow, ReactFlowProvider, useReactFlow } from '@xyflow/react';
-import { anchoTexto, esVisible } from './comun.js';
+import { anchoTexto, colorDe, esVisible } from './comun.js';
 
 const FUENTE_NEGRITA = 'bold 12px "Segoe UI", Arial, sans-serif';
 const LINEA = 15;
@@ -153,7 +153,7 @@ function Participante({ p, x, ancho, sel, alSeleccionar }) {
   }
   return (
     <g {...comun}>
-      <rect x={x - ancho / 2} y={Y_CAB} width={ancho} height={ALTO_CAB - 8} rx="4" className="sq-caja" />
+      <rect x={x - ancho / 2} y={Y_CAB} width={ancho} height={ALTO_CAB - 8} rx="4" className="sq-caja" style={colorDe(p) ? { fill: colorDe(p) } : undefined} />
       <text x={x} y={Y_CAB + (ALTO_CAB - 8) / 2 + 4} textAnchor="middle" className="sq-part-txt">{p.etiqueta}</text>
     </g>
   );

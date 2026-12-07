@@ -54,16 +54,18 @@ function Partes({ data }) {
     .map((p, i) => <div key={i} className={`n-parte ${p.capa ? `parte-${p.capa}` : ''} ${p.oculto ? 'oculto' : ''}`}>{p.texto}</div>);
 }
 
-function estiloColor(el) {
+// En agrupaciones el color va aclarado para que el contenido se lea encima.
+function estiloColor(el, aclarar = false) {
   if (!el.color && !el.ancho) return undefined;
-  return { background: el.color, minWidth: el.ancho };
+  const fondo = el.color && aclarar && /^#[0-9a-f]{6}$/i.test(el.color) ? `${el.color}66` : el.color;
+  return { background: fondo, minWidth: el.ancho };
 }
 
 export function NodoClase({ data }) {
   const el = data.el;
   const secciones = (el.secciones || []).filter((s) => (!s.capa || data.capas[s.capa]) && (!s.oculto || data.edicion));
   return (
-    <div className={clases('n-clase', data, `v-${el.variante || 'clase'}`)}>
+    <div className={clases('n-clase', data, `v-${el.variante || 'clase'}`)} style={estiloColor(el)}>
       <Anclas />
       <div className="n-clase-cab">
         <span className={`insignia i-${el.variante || 'clase'}`}>{LETRA[el.variante] || 'C'}</span>
@@ -84,7 +86,7 @@ export function NodoClase({ data }) {
 export function NodoGrupo({ data, selected }) {
   const el = data.el;
   return (
-    <div className={clases('n-grupo', data, `g-${el.estilo}`)} style={estiloColor(el)}>
+    <div className={clases('n-grupo', data, `g-${el.estilo}`)} style={estiloColor(el, true)}>
       <Redimensionar data={data} selected={selected} minW={120} minH={60} />
       <Anclas />
       <div className="n-grupo-etq">
@@ -120,7 +122,7 @@ export function NodoNota({ data }) {
 export function NodoAccion({ data }) {
   const el = data.el;
   return (
-    <div className={clases('n-accion', data)}>
+    <div className={clases('n-accion', data)} style={estiloColor(data.el)}>
       <Anclas />
       <div>{el.etiqueta}</div>
       {el.detalle && data.capas.detalle && <div className="n-detalle">{el.detalle}</div>}
