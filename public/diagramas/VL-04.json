@@ -12,7 +12,7 @@
     "La VistaModelo cumple el rol de Controlador del patrón MVC."
   ],
   "capas": {
-    "notas": true,
+    "notas": false,
     "referencias": false,
     "detalle": false
   },
