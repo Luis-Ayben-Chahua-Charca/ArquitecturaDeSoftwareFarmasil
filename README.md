@@ -37,6 +37,7 @@ En cada diagrama se puede:
 
 ACD-03 es una matriz y se muestra como tabla; con **Referencias** sus lecturas de verificación muestran
 su número H. AG-N2 no tiene fuente PlantUML: se reconstruyó desde la matriz de dependencias v2.00.
+Como en el diagrama original, AG-N2 dibuja una interfaz por cada dependencia, entre el proveedor y quien la usa.
 
 La trazabilidad enlaza cada elemento con los requisitos de los que sale: la educción de su módulo si
 es general (un componente, un paquete, una fila de ACD-03), o la especificación y su ilación si es
@@ -77,6 +78,10 @@ npm run dev
 - **Modo edición** (solo en local): <http://localhost:5173/?edit=true#/VL-04>
   - Arrastra los nodos; al seleccionar grupos, carriles o barras se redimensionan desde sus bordes.
   - Las etiquetas de las flechas también se arrastran; «Devolver la etiqueta a su sitio» deshace el movimiento.
+  - Para crear una relación, arrastra el punto morado del borde derecho de un elemento y suéltalo sobre otro.
+    También se crea desde el panel, con «Nueva relación desde este elemento».
+  - Un elemento se puede duplicar (con o sin sus relaciones) o eliminar. En una relación se cambian el tipo,
+    los extremos, el sentido y el punto exacto del lado por el que sale o llega.
   - En el panel **Edición** se cambian textos, la capa de cada elemento, el trazado de las flechas y
     «Ocultar en la versión publicada», que lo quita del sitio sin borrarlo.
   - **Guardar** escribe `public/diagramas/<código>.json`. El sitio publicado no tiene modo edición.
