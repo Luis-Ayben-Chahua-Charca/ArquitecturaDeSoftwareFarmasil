@@ -39,6 +39,12 @@ ACD-03 es una matriz y se muestra como tabla; con **Referencias** sus lecturas d
 su número H. AG-N2 no tiene fuente PlantUML: se reconstruyó desde la matriz de dependencias v2.00.
 Como en el diagrama original, AG-N2 dibuja una interfaz por cada dependencia, entre el proveedor y quien la usa.
 
+VL-02 y VL-04 se abren en una vista simple pensada para exponer: cada clase muestra una breve descripción
+y solo los nombres de sus atributos y operaciones, y VL-02 agrupa los paquetes por capa con el color de su
+módulo. Con **Referencias** cada clase muestra sus códigos ESP; con **Detalle técnico** el diagrama vuelve
+a su forma completa, con tipos, firmas y la disposición original. SEC-01 usa una letra más grande para que
+las capturas se lean bien.
+
 La trazabilidad enlaza cada elemento con los requisitos de los que sale: la educción de su módulo si
 es general (un componente, un paquete, una fila de ACD-03), o la especificación y su ilación si es
 específico (un estado de GUI-03, una transición de EST-01). Un elemento sin trazabilidad propia muestra la
