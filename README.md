@@ -80,6 +80,9 @@ npm run dev
   - Las etiquetas de las flechas también se arrastran; «Devolver la etiqueta a su sitio» deshace el movimiento.
   - Para crear una relación, arrastra el punto morado del borde derecho de un elemento y suéltalo sobre otro.
     También se crea desde el panel, con «Nueva relación desde este elemento».
+  - **Color**: por omisión cada elemento hereda el color de su módulo en AG-N2 según su trazabilidad
+    (si toca más de dos módulos queda sin color). En el panel se fija otro de la paleta, gris para actores
+    y equipo, «sin color» o uno libre; «A» vuelve al automático. ACD-03 conserva sus propios colores.
   - Un elemento se puede duplicar (con o sin sus relaciones) o eliminar. En una relación se cambian el tipo,
     los extremos, el sentido y el punto exacto del lado por el que sale o llega.
   - En el panel **Edición** se cambian textos, la capa de cada elemento, el trazado de las flechas y
