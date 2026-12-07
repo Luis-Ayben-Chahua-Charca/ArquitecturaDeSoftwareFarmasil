@@ -101,7 +101,10 @@
           "clase": "dueno",
           "texto": "CRUD"
         }
-      }
+      },
+      "traza": [
+        "EDU-0013"
+      ]
     },
     {
       "modulo": "VEN",
@@ -136,7 +139,10 @@
           "texto": "R V",
           "textoRef": "R H1"
         }
-      }
+      },
+      "traza": [
+        "EDU-0001"
+      ]
     },
     {
       "modulo": "INV",
@@ -155,7 +161,10 @@
           "texto": "R V",
           "textoRef": "R H2"
         }
-      }
+      },
+      "traza": [
+        "EDU-0002"
+      ]
     },
     {
       "modulo": "DOC",
@@ -169,7 +178,10 @@
           "clase": "dueno",
           "texto": "CRU"
         }
-      }
+      },
+      "traza": [
+        "EDU-0003"
+      ]
     },
     {
       "modulo": "ALV",
@@ -199,7 +211,10 @@
           "clase": "dueno",
           "texto": "CRUD"
         }
-      }
+      },
+      "traza": [
+        "EDU-0004"
+      ]
     },
     {
       "modulo": "ALV·EV",
@@ -214,7 +229,11 @@
           "clase": "dueno",
           "texto": "R U"
         }
-      }
+      },
+      "traza": [
+        "EDU-0004",
+        "RNF-0010"
+      ]
     },
     {
       "modulo": "PAG",
@@ -224,7 +243,10 @@
           "clase": "dueno",
           "texto": "CRUD"
         }
-      }
+      },
+      "traza": [
+        "EDU-0009"
+      ]
     },
     {
       "modulo": "REP",
@@ -242,7 +264,10 @@
           "clase": "dueno",
           "texto": "CRUD"
         }
-      }
+      },
+      "traza": [
+        "EDU-0010"
+      ]
     },
     {
       "modulo": "DEV",
@@ -268,7 +293,10 @@
           "clase": "dueno",
           "texto": "CRUD"
         }
-      }
+      },
+      "traza": [
+        "EDU-0011"
+      ]
     },
     {
       "modulo": "RES",
@@ -282,7 +310,10 @@
           "clase": "dueno",
           "texto": "CRU"
         }
-      }
+      },
+      "traza": [
+        "EDU-0012"
+      ]
     },
     {
       "modulo": "PRV",
@@ -297,7 +328,10 @@
           "texto": "R V",
           "textoRef": "R H4"
         }
-      }
+      },
+      "traza": [
+        "EDU-0014"
+      ]
     },
     {
       "modulo": "LOT",
@@ -334,7 +368,10 @@
           "texto": "R V",
           "textoRef": "R H3"
         }
-      }
+      },
+      "traza": [
+        "EDU-0015"
+      ]
     },
     {
       "modulo": "REA",
@@ -348,7 +385,10 @@
           "clase": "dueno",
           "texto": "CRUD"
         }
-      }
+      },
+      "traza": [
+        "EDU-0016"
+      ]
     },
     {
       "modulo": "REA·GL",
@@ -368,7 +408,11 @@
           "clase": "dueno",
           "texto": "C"
         }
-      }
+      },
+      "traza": [
+        "EDU-0016",
+        "RNF-0010"
+      ]
     },
     {
       "modulo": "COT",
@@ -390,7 +434,10 @@
           "clase": "dueno",
           "texto": "CRUD"
         }
-      }
+      },
+      "traza": [
+        "EDU-0017"
+      ]
     }
   ],
   "colores": [
@@ -432,5 +479,8 @@
       "texto": "No se dibuja la resolución del nombre del autor en ESP-0021 y ESP-0023, que es transversal como la sesión.",
       "textoRef": "No se dibuja la resolución del nombre del autor en ESP-0021 y ESP-0023, que es transversal como la sesión (DEC-059)."
     }
+  ],
+  "traza": [
+    "RNF-0009"
   ]
 }

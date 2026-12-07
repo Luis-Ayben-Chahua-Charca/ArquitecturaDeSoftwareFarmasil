@@ -31,7 +31,10 @@
       "tam": {
         "w": 272,
         "h": 158
-      }
+      },
+      "traza": [
+        "EDU-0009"
+      ]
     },
     {
       "id": "MetodoPago",
@@ -65,7 +68,10 @@
       "tam": {
         "w": 292,
         "h": 191
-      }
+      },
+      "traza": [
+        "EDU-0014"
+      ]
     },
     {
       "id": "Proveedor",
@@ -101,7 +107,10 @@
       "tam": {
         "w": 362,
         "h": 252
-      }
+      },
+      "traza": [
+        "EDU-0002"
+      ]
     },
     {
       "id": "Producto",
@@ -152,7 +161,10 @@
       "tam": {
         "w": 311,
         "h": 351
-      }
+      },
+      "traza": [
+        "EDU-0015"
+      ]
     },
     {
       "id": "Lote",
@@ -209,7 +221,10 @@
       "tam": {
         "w": 714,
         "h": 236
-      }
+      },
+      "traza": [
+        "EDU-0001"
+      ]
     },
     {
       "id": "Venta",
@@ -284,7 +299,10 @@
       "tam": {
         "w": 292,
         "h": 219
-      }
+      },
+      "traza": [
+        "EDU-0012"
+      ]
     },
     {
       "id": "RestriccionVenta",
@@ -325,7 +343,10 @@
       "tam": {
         "w": 356,
         "h": 252
-      }
+      },
+      "traza": [
+        "EDU-0003"
+      ]
     },
     {
       "id": "ComprobanteTributario",
@@ -368,7 +389,10 @@
       "tam": {
         "w": 246,
         "h": 257
-      }
+      },
+      "traza": [
+        "EDU-0010"
+      ]
     },
     {
       "id": "ReporteVentas",
@@ -416,7 +440,10 @@
       "tam": {
         "w": 585,
         "h": 285
-      }
+      },
+      "traza": [
+        "EDU-0011"
+      ]
     },
     {
       "id": "OrdenDevolucion",
@@ -481,7 +508,10 @@
       "tam": {
         "w": 375,
         "h": 445
-      }
+      },
+      "traza": [
+        "EDU-0004"
+      ]
     },
     {
       "id": "ReglaAlertaVencimiento",
@@ -557,7 +587,10 @@
       "tam": {
         "w": 362,
         "h": 219
-      }
+      },
+      "traza": [
+        "EDU-0016"
+      ]
     },
     {
       "id": "ItemReabastecimiento",
@@ -598,7 +631,10 @@
       "tam": {
         "w": 408,
         "h": 219
-      }
+      },
+      "traza": [
+        "EDU-0017"
+      ]
     },
     {
       "id": "CotizacionProveedor",

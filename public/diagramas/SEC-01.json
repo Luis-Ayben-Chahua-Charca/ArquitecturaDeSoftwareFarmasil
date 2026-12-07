@@ -8,93 +8,468 @@
   "porQue": "Muestra cómo colaboran Ventas, Lotes, Restricciones y Métodos de pago, a través de sus interfaces, para registrar una venta de varias líneas en una sola transacción.",
   "esencial": "Los mensajes, los fragmentos loop/alt y la nota final (Ventas no consulta Inventario).",
   "cabecera": [],
-  "capas": { "notas": true, "referencias": false, "detalle": false },
+  "capas": {
+    "notas": true,
+    "referencias": false,
+    "detalle": false
+  },
   "autonumerar": true,
   "participantes": [
-    { "id": "U", "tipo": "actor", "etiqueta": "Usuario" },
-    { "id": "V", "tipo": "participante", "etiqueta": "Ventas" },
-    { "id": "L", "tipo": "participante", "etiqueta": "Lotes" },
-    { "id": "I", "tipo": "participante", "etiqueta": "Inventario" },
-    { "id": "R", "tipo": "participante", "etiqueta": "Restricciones" },
-    { "id": "M", "tipo": "participante", "etiqueta": "Metodos de pago" },
-    { "id": "D", "tipo": "basedatos", "etiqueta": "DB_FARMASIL" }
+    {
+      "id": "U",
+      "tipo": "actor",
+      "etiqueta": "Usuario"
+    },
+    {
+      "id": "V",
+      "tipo": "participante",
+      "etiqueta": "Ventas",
+      "traza": [
+        "EDU-0001",
+        "ESP-0001"
+      ]
+    },
+    {
+      "id": "L",
+      "tipo": "participante",
+      "etiqueta": "Lotes",
+      "traza": [
+        "EDU-0015"
+      ]
+    },
+    {
+      "id": "I",
+      "tipo": "participante",
+      "etiqueta": "Inventario",
+      "traza": [
+        "EDU-0002"
+      ]
+    },
+    {
+      "id": "R",
+      "tipo": "participante",
+      "etiqueta": "Restricciones",
+      "traza": [
+        "EDU-0012"
+      ]
+    },
+    {
+      "id": "M",
+      "tipo": "participante",
+      "etiqueta": "Metodos de pago",
+      "traza": [
+        "EDU-0009"
+      ]
+    },
+    {
+      "id": "D",
+      "tipo": "basedatos",
+      "etiqueta": "DB_FARMASIL",
+      "traza": [
+        "RNF-0009"
+      ]
+    }
   ],
   "elementos": [
-    { "id": "m1", "tipo": "mensaje", "de": "U", "a": "V", "etiqueta": "abrirVentas()" },
-    { "id": "m2", "tipo": "mensaje", "de": "V", "a": "D", "etiqueta": "validar sesion, rol y conexion" },
-    { "id": "m3", "tipo": "mensaje", "de": "V", "a": "M", "etiqueta": "metodosActivos()" },
-    { "id": "m4", "tipo": "mensaje", "de": "M", "a": "D", "etiqueta": "lee los métodos activos", "literal": "SELECT estado Activo" },
-    { "id": "m5", "tipo": "mensaje", "de": "D", "a": "M", "respuesta": true, "etiqueta": "metodos" },
-    { "id": "m6", "tipo": "mensaje", "de": "M", "a": "V", "respuesta": true, "etiqueta": "metodos" },
-    { "id": "m7", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "formulario con detalle vacio" },
-    { "id": "f1", "tipo": "fragmento", "clase": "loop", "operandos": [
-      { "guarda": "mientras agregue productos", "elementos": [
-        { "id": "m8", "tipo": "mensaje", "de": "U", "a": "V", "etiqueta": "seleccionarProducto(producto)" },
-        { "id": "m9", "tipo": "mensaje", "de": "V", "a": "L", "etiqueta": "sugerirFEFO(producto)" },
-        { "id": "m10", "tipo": "mensaje", "de": "L", "a": "D", "etiqueta": "lee las remesas disponibles\npor fecha de vencimiento", "literal": "SELECT lotes Disponible, stock > 0\nORDER BY fecha_vencimiento" },
-        { "id": "m11", "tipo": "mensaje", "de": "D", "a": "L", "respuesta": true, "etiqueta": "lotes" },
-        { "id": "m12", "tipo": "mensaje", "de": "L", "a": "I", "etiqueta": "datosProducto(producto)" },
-        { "id": "m13", "tipo": "mensaje", "de": "I", "a": "L", "respuesta": true, "etiqueta": "nombre, precio_venta" },
-        { "id": "m14", "tipo": "mensaje", "de": "L", "a": "V", "respuesta": true, "etiqueta": "remesa sugerida\n(con nombre y precio_venta)" },
-        { "id": "m15", "tipo": "mensaje", "de": "U", "a": "V", "etiqueta": "agregarProducto(lote, cantidad)" },
-        { "id": "f2", "tipo": "fragmento", "clase": "alt", "operandos": [
-          { "guarda": "cantidad invalida o mayor al stock", "elementos": [
-            { "id": "m16", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "error de validacion" }
-          ] },
-          { "guarda": "lote no Disponible", "elementos": [
-            { "id": "m17", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "\"remesa con alerta activa,\nno puede venderse\"" }
-          ] },
-          { "guarda": "lote valido", "elementos": [
-            { "id": "m18", "tipo": "mensaje", "de": "V", "a": "R", "etiqueta": "consultarRestriccion(producto)" },
-            { "id": "m19", "tipo": "mensaje", "de": "R", "a": "D", "etiqueta": "lee la restricción activa", "literal": "SELECT restriccion Activo" },
-            { "id": "m20", "tipo": "mensaje", "de": "D", "a": "R", "respuesta": true, "etiqueta": "restriccion" },
-            { "id": "m21", "tipo": "mensaje", "de": "R", "a": "V", "respuesta": true, "etiqueta": "tipo_restriccion" },
-            { "id": "f3", "tipo": "fragmento", "clase": "alt", "operandos": [
-              { "guarda": "Bloqueante", "elementos": [
-                { "id": "m22", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "motivo_advertencia,\nlinea rechazada" }
-              ] },
-              { "guarda": "Informativa o sin restriccion", "elementos": [
-                { "id": "m23", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "linea agregada con precio_venta,\nmonto total actualizado" }
-              ] }
-            ] }
-          ] }
-        ] }
-      ] }
-    ] },
-    { "id": "m24", "tipo": "mensaje", "de": "U", "a": "V", "etiqueta": "crearVenta(metodoPago)" },
-    { "id": "f4", "tipo": "fragmento", "clase": "alt", "operandos": [
-      { "guarda": "detalle vacio o metodo no valido", "elementos": [
-        { "id": "m25", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "error de validacion" }
-      ] },
-      { "guarda": "datos validos", "elementos": [
-        { "id": "m26", "tipo": "mensaje", "de": "V", "a": "D", "etiqueta": "inicia la transacción", "literal": "BEGIN TRANSACTION" },
-        { "id": "m27", "tipo": "mensaje", "de": "V", "a": "D", "etiqueta": "registra la cabecera de la venta", "literal": "INSERT TBL_REGISTRO_VENTAS" },
-        { "id": "m28", "tipo": "mensaje", "de": "D", "a": "V", "respuesta": true, "etiqueta": "idVenta" },
-        { "id": "f5", "tipo": "fragmento", "clase": "loop", "operandos": [
-          { "guarda": "cada linea del detalle", "elementos": [
-            { "id": "m29", "tipo": "mensaje", "de": "V", "a": "D", "etiqueta": "registra la línea de detalle", "literal": "INSERT TBL_DETALLE_VENTAS" },
-            { "id": "m30", "tipo": "mensaje", "de": "V", "a": "L", "etiqueta": "descontar(lote, cantidad)" },
-            { "id": "m31", "tipo": "mensaje", "de": "L", "a": "D", "etiqueta": "descuenta el stock de la remesa", "literal": "UPDATE TBL_LOTES stock_actual" },
-            { "id": "f6", "tipo": "fragmento", "clase": "opt", "operandos": [
-              { "guarda": "stock_actual = 0", "elementos": [
-                { "id": "m32", "tipo": "mensaje", "de": "L", "a": "D", "etiqueta": "marca la remesa como agotada", "literal": "UPDATE estado_lote Agotado" }
-              ] }
-            ] }
-          ] }
-        ] },
-        { "id": "f7", "tipo": "fragmento", "clase": "alt", "operandos": [
-          { "guarda": "sin error", "elementos": [
-            { "id": "m33", "tipo": "mensaje", "de": "V", "a": "D", "etiqueta": "confirma la transacción", "literal": "COMMIT" },
-            { "id": "m34", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "\"Venta registrada correctamente\"" }
-          ] },
-          { "guarda": "error en la transaccion", "elementos": [
-            { "id": "m35", "tipo": "mensaje", "de": "V", "a": "D", "etiqueta": "revierte la transacción", "literal": "ROLLBACK" },
-            { "id": "m36", "tipo": "mensaje", "de": "V", "a": "U", "respuesta": true, "etiqueta": "error, venta no registrada" }
-          ] }
-        ] }
-      ] }
-    ] },
-    { "id": "n1", "tipo": "nota", "sobre": ["V", "I"],
-      "etiqueta": "Ventas no consulta a Inventario: el nombre y el precio\nllegan con la remesa sugerida por Lotes (Ventas -> Lotes -> Inventario)." }
+    {
+      "id": "m1",
+      "tipo": "mensaje",
+      "de": "U",
+      "a": "V",
+      "etiqueta": "abrirVentas()"
+    },
+    {
+      "id": "m2",
+      "tipo": "mensaje",
+      "de": "V",
+      "a": "D",
+      "etiqueta": "validar sesion, rol y conexion"
+    },
+    {
+      "id": "m3",
+      "tipo": "mensaje",
+      "de": "V",
+      "a": "M",
+      "etiqueta": "metodosActivos()"
+    },
+    {
+      "id": "m4",
+      "tipo": "mensaje",
+      "de": "M",
+      "a": "D",
+      "etiqueta": "lee los métodos activos",
+      "literal": "SELECT estado Activo"
+    },
+    {
+      "id": "m5",
+      "tipo": "mensaje",
+      "de": "D",
+      "a": "M",
+      "respuesta": true,
+      "etiqueta": "metodos"
+    },
+    {
+      "id": "m6",
+      "tipo": "mensaje",
+      "de": "M",
+      "a": "V",
+      "respuesta": true,
+      "etiqueta": "metodos"
+    },
+    {
+      "id": "m7",
+      "tipo": "mensaje",
+      "de": "V",
+      "a": "U",
+      "respuesta": true,
+      "etiqueta": "formulario con detalle vacio"
+    },
+    {
+      "id": "f1",
+      "tipo": "fragmento",
+      "clase": "loop",
+      "operandos": [
+        {
+          "guarda": "mientras agregue productos",
+          "elementos": [
+            {
+              "id": "m8",
+              "tipo": "mensaje",
+              "de": "U",
+              "a": "V",
+              "etiqueta": "seleccionarProducto(producto)"
+            },
+            {
+              "id": "m9",
+              "tipo": "mensaje",
+              "de": "V",
+              "a": "L",
+              "etiqueta": "sugerirFEFO(producto)"
+            },
+            {
+              "id": "m10",
+              "tipo": "mensaje",
+              "de": "L",
+              "a": "D",
+              "etiqueta": "lee las remesas disponibles\npor fecha de vencimiento",
+              "literal": "SELECT lotes Disponible, stock > 0\nORDER BY fecha_vencimiento"
+            },
+            {
+              "id": "m11",
+              "tipo": "mensaje",
+              "de": "D",
+              "a": "L",
+              "respuesta": true,
+              "etiqueta": "lotes"
+            },
+            {
+              "id": "m12",
+              "tipo": "mensaje",
+              "de": "L",
+              "a": "I",
+              "etiqueta": "datosProducto(producto)"
+            },
+            {
+              "id": "m13",
+              "tipo": "mensaje",
+              "de": "I",
+              "a": "L",
+              "respuesta": true,
+              "etiqueta": "nombre, precio_venta"
+            },
+            {
+              "id": "m14",
+              "tipo": "mensaje",
+              "de": "L",
+              "a": "V",
+              "respuesta": true,
+              "etiqueta": "remesa sugerida\n(con nombre y precio_venta)"
+            },
+            {
+              "id": "m15",
+              "tipo": "mensaje",
+              "de": "U",
+              "a": "V",
+              "etiqueta": "agregarProducto(lote, cantidad)"
+            },
+            {
+              "id": "f2",
+              "tipo": "fragmento",
+              "clase": "alt",
+              "operandos": [
+                {
+                  "guarda": "cantidad invalida o mayor al stock",
+                  "elementos": [
+                    {
+                      "id": "m16",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "U",
+                      "respuesta": true,
+                      "etiqueta": "error de validacion"
+                    }
+                  ]
+                },
+                {
+                  "guarda": "lote no Disponible",
+                  "elementos": [
+                    {
+                      "id": "m17",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "U",
+                      "respuesta": true,
+                      "etiqueta": "\"remesa con alerta activa,\nno puede venderse\""
+                    }
+                  ]
+                },
+                {
+                  "guarda": "lote valido",
+                  "elementos": [
+                    {
+                      "id": "m18",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "R",
+                      "etiqueta": "consultarRestriccion(producto)"
+                    },
+                    {
+                      "id": "m19",
+                      "tipo": "mensaje",
+                      "de": "R",
+                      "a": "D",
+                      "etiqueta": "lee la restricción activa",
+                      "literal": "SELECT restriccion Activo"
+                    },
+                    {
+                      "id": "m20",
+                      "tipo": "mensaje",
+                      "de": "D",
+                      "a": "R",
+                      "respuesta": true,
+                      "etiqueta": "restriccion"
+                    },
+                    {
+                      "id": "m21",
+                      "tipo": "mensaje",
+                      "de": "R",
+                      "a": "V",
+                      "respuesta": true,
+                      "etiqueta": "tipo_restriccion"
+                    },
+                    {
+                      "id": "f3",
+                      "tipo": "fragmento",
+                      "clase": "alt",
+                      "operandos": [
+                        {
+                          "guarda": "Bloqueante",
+                          "elementos": [
+                            {
+                              "id": "m22",
+                              "tipo": "mensaje",
+                              "de": "V",
+                              "a": "U",
+                              "respuesta": true,
+                              "etiqueta": "motivo_advertencia,\nlinea rechazada"
+                            }
+                          ]
+                        },
+                        {
+                          "guarda": "Informativa o sin restriccion",
+                          "elementos": [
+                            {
+                              "id": "m23",
+                              "tipo": "mensaje",
+                              "de": "V",
+                              "a": "U",
+                              "respuesta": true,
+                              "etiqueta": "linea agregada con precio_venta,\nmonto total actualizado"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m24",
+      "tipo": "mensaje",
+      "de": "U",
+      "a": "V",
+      "etiqueta": "crearVenta(metodoPago)"
+    },
+    {
+      "id": "f4",
+      "tipo": "fragmento",
+      "clase": "alt",
+      "operandos": [
+        {
+          "guarda": "detalle vacio o metodo no valido",
+          "elementos": [
+            {
+              "id": "m25",
+              "tipo": "mensaje",
+              "de": "V",
+              "a": "U",
+              "respuesta": true,
+              "etiqueta": "error de validacion"
+            }
+          ]
+        },
+        {
+          "guarda": "datos validos",
+          "elementos": [
+            {
+              "id": "m26",
+              "tipo": "mensaje",
+              "de": "V",
+              "a": "D",
+              "etiqueta": "inicia la transacción",
+              "literal": "BEGIN TRANSACTION"
+            },
+            {
+              "id": "m27",
+              "tipo": "mensaje",
+              "de": "V",
+              "a": "D",
+              "etiqueta": "registra la cabecera de la venta",
+              "literal": "INSERT TBL_REGISTRO_VENTAS"
+            },
+            {
+              "id": "m28",
+              "tipo": "mensaje",
+              "de": "D",
+              "a": "V",
+              "respuesta": true,
+              "etiqueta": "idVenta"
+            },
+            {
+              "id": "f5",
+              "tipo": "fragmento",
+              "clase": "loop",
+              "operandos": [
+                {
+                  "guarda": "cada linea del detalle",
+                  "elementos": [
+                    {
+                      "id": "m29",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "D",
+                      "etiqueta": "registra la línea de detalle",
+                      "literal": "INSERT TBL_DETALLE_VENTAS"
+                    },
+                    {
+                      "id": "m30",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "L",
+                      "etiqueta": "descontar(lote, cantidad)"
+                    },
+                    {
+                      "id": "m31",
+                      "tipo": "mensaje",
+                      "de": "L",
+                      "a": "D",
+                      "etiqueta": "descuenta el stock de la remesa",
+                      "literal": "UPDATE TBL_LOTES stock_actual"
+                    },
+                    {
+                      "id": "f6",
+                      "tipo": "fragmento",
+                      "clase": "opt",
+                      "operandos": [
+                        {
+                          "guarda": "stock_actual = 0",
+                          "elementos": [
+                            {
+                              "id": "m32",
+                              "tipo": "mensaje",
+                              "de": "L",
+                              "a": "D",
+                              "etiqueta": "marca la remesa como agotada",
+                              "literal": "UPDATE estado_lote Agotado"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f7",
+              "tipo": "fragmento",
+              "clase": "alt",
+              "operandos": [
+                {
+                  "guarda": "sin error",
+                  "elementos": [
+                    {
+                      "id": "m33",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "D",
+                      "etiqueta": "confirma la transacción",
+                      "literal": "COMMIT"
+                    },
+                    {
+                      "id": "m34",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "U",
+                      "respuesta": true,
+                      "etiqueta": "\"Venta registrada correctamente\""
+                    }
+                  ]
+                },
+                {
+                  "guarda": "error en la transaccion",
+                  "elementos": [
+                    {
+                      "id": "m35",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "D",
+                      "etiqueta": "revierte la transacción",
+                      "literal": "ROLLBACK"
+                    },
+                    {
+                      "id": "m36",
+                      "tipo": "mensaje",
+                      "de": "V",
+                      "a": "U",
+                      "respuesta": true,
+                      "etiqueta": "error, venta no registrada"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "tipo": "nota",
+      "sobre": [
+        "V",
+        "I"
+      ],
+      "etiqueta": "Ventas no consulta a Inventario: el nombre y el precio\nllegan con la remesa sugerida por Lotes (Ventas -> Lotes -> Inventario)."
+    }
+  ],
+  "traza": [
+    "ESP-0001",
+    "RNF-0005"
   ]
 }
