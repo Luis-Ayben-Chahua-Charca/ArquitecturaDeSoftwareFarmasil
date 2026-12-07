@@ -1,18 +1,18 @@
 // Orden del informe y del menú (lista definitiva del Redactor, 06/12/2026; ver seleccion-diagramas.md).
 // "listo" marca los diagramas que ya tienen su JSON en public/diagramas/.
 export const CATALOGO = [
-  { codigo: 'AG-N2', titulo: 'Arquitectura genérica de componentes, nivel 2', entregable: 'Arquitectura genérica', listo: false },
-  { codigo: 'EST-01', titulo: 'Estados de la remesa', entregable: 'Comportamiento', listo: false },
+  { codigo: 'AG-N2', titulo: 'Arquitectura genérica de componentes, nivel 2', entregable: 'Arquitectura genérica', listo: true },
+  { codigo: 'EST-01', titulo: 'Estados de la remesa', entregable: 'Comportamiento', listo: true },
   { codigo: 'SEC-01', titulo: 'Secuencia del registro de venta', entregable: 'Comportamiento', listo: true },
-  { codigo: 'VL-02', titulo: 'Modelo de dominio', entregable: 'Vista lógica', listo: false },
+  { codigo: 'VL-02', titulo: 'Modelo de dominio', entregable: 'Vista lógica', listo: true },
   { codigo: 'VL-04', titulo: 'Patrón MVVM aplicado a Ventas', entregable: 'Vista lógica', listo: true },
   { codigo: 'VP-01', titulo: 'Registro de venta', entregable: 'Vista de procesos', listo: true },
-  { codigo: 'VP-B', titulo: 'Baja condicional', entregable: 'Vista de procesos', listo: false },
-  { codigo: 'VF-01', titulo: 'Despliegue', entregable: 'Vista física', listo: false },
-  { codigo: 'ACD-01', titulo: 'Repositorio DB_FARMASIL y sus agentes', entregable: 'Arquitectura centrada en datos', listo: false },
-  { codigo: 'ACD-03', titulo: 'Matriz de acceso de los módulos al repositorio', entregable: 'Arquitectura centrada en datos', listo: false },
-  { codigo: 'GUI-01', titulo: 'Navegación global y acceso por rol', entregable: 'Arquitectura de GUIs', listo: false },
-  { codigo: 'GUI-03', titulo: 'Diálogo común de mantenimiento', entregable: 'Arquitectura de GUIs', listo: false },
+  { codigo: 'VP-B', titulo: 'Baja condicional', entregable: 'Vista de procesos', listo: true },
+  { codigo: 'VF-01', titulo: 'Despliegue', entregable: 'Vista física', listo: true },
+  { codigo: 'ACD-01', titulo: 'Repositorio DB_FARMASIL y sus agentes', entregable: 'Arquitectura centrada en datos', listo: true },
+  { codigo: 'ACD-03', titulo: 'Matriz de acceso de los módulos al repositorio', entregable: 'Arquitectura centrada en datos', listo: true },
+  { codigo: 'GUI-01', titulo: 'Navegación global y acceso por rol', entregable: 'Arquitectura de GUIs', listo: true },
+  { codigo: 'GUI-03', titulo: 'Diálogo común de mantenimiento', entregable: 'Arquitectura de GUIs', listo: true },
 ];
 
 export const CAPAS = {
