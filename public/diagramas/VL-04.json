@@ -82,7 +82,7 @@
         "y": 363
       },
       "tam": {
-        "w": 1633,
+        "w": 1211,
         "h": 603
       }
     },
@@ -105,7 +105,7 @@
         "h": 622
       },
       "pos": {
-        "x": 444,
+        "x": 22,
         "y": 46
       },
       "tam": {
@@ -131,7 +131,7 @@
         "h": 208
       },
       "pos": {
-        "x": 724,
+        "x": 302,
         "y": 387
       },
       "tam": {
@@ -157,7 +157,7 @@
         "h": 142
       },
       "pos": {
-        "x": 1260,
+        "x": 838,
         "y": 387
       },
       "tam": {
@@ -183,7 +183,7 @@
         "h": 142
       },
       "pos": {
-        "x": 1044,
+        "x": 622,
         "y": 387
       },
       "tam": {
@@ -210,7 +210,7 @@
         "h": 146
       },
       "pos": {
-        "x": 444,
+        "x": 22,
         "y": 387
       },
       "tam": {
@@ -721,15 +721,14 @@
       "id": "n-servicio",
       "tipo": "nota",
       "capa": "notas",
-      "padre": "g-modelo",
       "etiqueta": "Ventas solo usa las interfaces de los paquetes de los que depende\n(PAG, RES, LOT). El precio y el nombre del medicamento llegan en\nRemesaVendibleDto a través de ILotes (LOT → INV), sin dependencia\ndirecta Ventas → Inventario.\nISesion entrega un SesionUsuario (IdUsuario, NombreUsuario, Rol), sin\nel hash de la contraseña. ILotes completa: matriz de interfaces, 5 bis.",
       "posDetalle": {
-        "x": 190,
-        "y": 46
+        "x": 1011,
+        "y": 1282
       },
       "pos": {
-        "x": 22,
-        "y": 60
+        "x": 1261,
+        "y": 363
       }
     }
   ],
