@@ -225,7 +225,7 @@ export default function App() {
           {!error && !datos && <div className="aviso">Cargando…</div>}
           {datos && (
             <Visor
-              key={`${datos.codigo}-${recarga}-${expo}`}
+              key={`${datos.codigo}-${recarga}-${expo}-${datos.vistaSimple && capas.detalle ? 'detalle' : 'simple'}`}
               datos={datos}
               capas={capas}
               edicion={EDICION}

@@ -61,9 +61,20 @@ function estiloColor(el, aclarar = false) {
   return { background: fondo, minWidth: el.ancho };
 }
 
+// Vista simple (VL-02 y VL-04 sin Detalle técnico): de cada miembro queda solo el nombre, sin
+// visibilidad, tipos ni parámetros; las firmas completas aparecen al encender Detalle técnico.
+function nombreMiembro(linea) {
+  const t = linea.replace(/^[+\-#~]\s*/, '').trim();
+  const m = t.match(/^([^\s(:]+)\s*(\()?/);
+  if (!m) return t;
+  return m[2] ? `${m[1]}()` : m[1];
+}
+
 export function NodoClase({ data }) {
   const el = data.el;
-  const secciones = (el.secciones || []).filter((s) => (!s.capa || data.capas[s.capa]) && (!s.oculto || data.edicion));
+  const secciones = (el.secciones || []).filter((s) => (!s.capa || data.capas[s.capa]) && (!s.oculto || data.edicion))
+    .map((s) => (data.simple && !s.capa ? { ...s, lineas: [s.lineas.map(nombreMiembro).join(', ')], lista: true } : s))
+    .filter((s) => s.lineas.some((l) => l));
   return (
     <div className={clases('n-clase', data, `v-${el.variante || 'clase'}`)} style={estiloColor(el)}>
       <Anclas />
@@ -74,8 +85,9 @@ export function NodoClase({ data }) {
           <div className="n-clase-nombre">{el.etiqueta}</div>
         </div>
       </div>
+      {el.descripcion && <div className="n-clase-desc">{el.descripcion}</div>}
       {secciones.map((s, i) => (
-        <div key={i} className={`n-clase-sec ${s.oculto ? 'oculto' : ''}`}>
+        <div key={i} className={`n-clase-sec ${s.lista ? 'lista' : ''} ${s.capa ? `sec-${s.capa}` : ''} ${s.oculto ? 'oculto' : ''}`}>
           {s.lineas.map((l, j) => <div key={j}>{l}</div>)}
         </div>
       ))}

@@ -2,9 +2,11 @@ import { useEffect, useMemo } from 'react';
 import { Background, Controls, ReactFlow, ReactFlowProvider, useReactFlow } from '@xyflow/react';
 import { anchoTexto, colorDe, esVisible } from './comun.js';
 
-const FUENTE_NEGRITA = 'bold 12px "Segoe UI", Arial, sans-serif';
-const LINEA = 15;
-const ALTO_CAB = 46;
+// Letra algo mayor que en los grafos: el diagrama es largo y al ajustarlo a la pantalla se achica mucho.
+const FUENTE_SQ = '14.5px "Segoe UI", Arial, sans-serif';
+const FUENTE_NEGRITA = 'bold 14.5px "Segoe UI", Arial, sans-serif';
+const LINEA = 18;
+const ALTO_CAB = 52;
 const Y_CAB = 12;
 
 function textoMensaje(m, capas) {
@@ -30,14 +32,14 @@ export function disponerSecuencia(datos, capas, edicion) {
   const prefijo = (m) => (datos.autonumerar ? `${numero.get(m.id)}  ` : '');
 
   // Columnas: cada mensaje exige que sus extremos estén al menos tan separados como su etiqueta.
-  const anchoCab = partes.map((p) => Math.max(92, anchoTexto(p.etiqueta, FUENTE_NEGRITA) + 30));
+  const anchoCab = partes.map((p) => Math.max(100, anchoTexto(p.etiqueta, FUENTE_NEGRITA) + 32));
   const c = [anchoCab[0] / 2 + 40];
   for (let i = 1; i < partes.length; i++) c[i] = c[i - 1] + (anchoCab[i - 1] + anchoCab[i]) / 2 + 34;
   const reqs = planos
     .map((m) => {
       const a = idx[m.de];
       const b = idx[m.a];
-      return { lo: Math.min(a, b), hi: Math.max(a, b), w: anchoTexto(prefijo(m) + textoMensaje(m, capas)) + 44 };
+      return { lo: Math.min(a, b), hi: Math.max(a, b), w: anchoTexto(prefijo(m) + textoMensaje(m, capas), FUENTE_SQ) + 44 };
     })
     .filter((r) => r.hi > r.lo)
     .sort((p, q) => (p.hi - p.lo) - (q.hi - q.lo));
@@ -75,7 +77,7 @@ export function disponerSecuencia(datos, capas, edicion) {
         const lineas = el.etiqueta.split('\n');
         const cols = el.sobre.map((p) => idx[p]);
         const xa = c[Math.min(...cols)] - 40;
-        const ancho = Math.max(c[Math.max(...cols)] + 40 - xa, anchoTexto(el.etiqueta) + 26);
+        const ancho = Math.max(c[Math.max(...cols)] + 40 - xa, anchoTexto(el.etiqueta, FUENTE_SQ) + 26);
         y += 6;
         notas.push({ el, x: xa, y, w: ancho, h: lineas.length * LINEA + 14, lineas });
         y += lineas.length * LINEA + 14 + 14;
@@ -176,10 +178,10 @@ function Lamina({ data }) {
       {g.fragmentos.map((f) => (
         <g key={f.el.id} className={`sq-frag ${f.el.oculto ? 'oculto' : ''} ${esSel(f.el.id) ? 'sel' : ''}`} onClick={clic('fragmento', f.el.id)}>
           <rect x={f.x} y={f.top} width={f.w} height={f.bottom - f.top} className="sq-frag-marco" />
-          <path d={`M${f.x} ${f.top} h${anchoTexto(f.el.clase, 'bold 12px Arial') + 22} v12 l-8 8 H${f.x} Z`} className="sq-frag-tab" />
-          <text x={f.x + 7} y={f.top + 14} className="sq-frag-clase">{f.el.clase}</text>
+          <path d={`M${f.x} ${f.top} h${anchoTexto(f.el.clase, FUENTE_NEGRITA) + 22} v15 l-8 8 H${f.x} Z`} className="sq-frag-tab" />
+          <text x={f.x + 7} y={f.top + 17} className="sq-frag-clase">{f.el.clase}</text>
           {f.ops[0]?.guarda && (
-            <text x={f.x + anchoTexto(f.el.clase, 'bold 12px Arial') + 32} y={f.top + 14} className="sq-guarda">[{f.ops[0].guarda}]</text>
+            <text x={f.x + anchoTexto(f.el.clase, FUENTE_NEGRITA) + 32} y={f.top + 17} className="sq-guarda">[{f.ops[0].guarda}]</text>
           )}
           {f.ops.slice(1).map((op, i) => (
             <g key={i}>

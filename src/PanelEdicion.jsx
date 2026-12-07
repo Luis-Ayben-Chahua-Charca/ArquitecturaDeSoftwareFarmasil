@@ -216,7 +216,7 @@ function EditorGrafo({ datos, seleccion, cambiarDatos, alSeleccionar }) {
   if (!n) return null;
   const cambiar = (campos) => cambiarDatos((d) => ({ ...d, nodos: d.nodos.map((x) => (x.id === n.id ? limpiar({ ...x, ...campos }) : x)) }));
   const conTexto = !['inicio', 'fin', 'union', 'barra'].includes(n.tipo) && !n.partes;
-  const conDescripcion = ['estado', 'componente', 'artefacto', 'rectangulo', 'cilindro', 'grupo', 'actor'].includes(n.tipo);
+  const conDescripcion = ['estado', 'componente', 'artefacto', 'rectangulo', 'cilindro', 'grupo', 'actor', 'clase'].includes(n.tipo);
   return (
     <>
       <h4>{n.tipo === 'clase' ? 'Clase' : n.tipo === 'grupo' ? 'Agrupación' : n.tipo[0].toUpperCase() + n.tipo.slice(1)}</h4>
