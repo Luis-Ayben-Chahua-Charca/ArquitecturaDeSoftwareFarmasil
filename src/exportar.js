@@ -45,6 +45,9 @@ function fijarEstilosSvg(raiz) {
 
 // Guarda el diagrama completo como PNG, con las capas que estén encendidas.
 export async function exportarPng(lienzo, nombre) {
+  // Una lámina ya dibujada trae su propio PNG en alta resolución.
+  const lamina = lienzo.querySelector('[data-png]');
+  if (lamina) { descargar(lamina.dataset.png, nombre); return; }
   const filtro = (el) => !el.classList?.contains('react-flow__handle');
   const vista = lienzo.querySelector('.react-flow__viewport');
   if (vista) {

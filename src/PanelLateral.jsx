@@ -174,6 +174,7 @@ export default function PanelLateral({ datos, seleccion, edicion, expo, pestana,
           <>
             <p className="entregable">{datos.entregable}</p>
             <h3>{datos.codigo} · {datos.titulo}</h3>
+            {datos.leyenda && <p className="leyenda-figura">{datos.leyenda}</p>}
             {expo && <PuntosExposicion codigo={datos.codigo} />}
             <h5>Por qué entra</h5>
             <p>{datos.porQue}</p>

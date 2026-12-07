@@ -4,6 +4,7 @@ import { EDICION } from './visor/comun.js';
 import VisorGrafo from './visor/VisorGrafo.jsx';
 import VisorSecuencia from './visor/VisorSecuencia.jsx';
 import VisorTabla from './visor/VisorTabla.jsx';
+import VisorImagen from './visor/VisorImagen.jsx';
 import PanelLateral from './PanelLateral.jsx';
 import { EXPO, ORDEN_EXPOSICION } from './expo.js';
 import { exportarPng } from './exportar.js';
@@ -184,7 +185,7 @@ export default function App() {
   }, [expo]);
 
   const entrada = useMemo(() => CATALOGO.find((d) => d.codigo === codigo), [codigo]);
-  const Visor = { secuencia: VisorSecuencia, tabla: VisorTabla }[datos?.tipo] || VisorGrafo;
+  const Visor = { secuencia: VisorSecuencia, tabla: VisorTabla, imagen: VisorImagen }[datos?.tipo] || VisorGrafo;
 
   return (
     <div className={`app ${panelAbierto ? 'con-panel' : ''} ${menuAbierto ? 'menu-abierto' : ''}`}>
@@ -214,7 +215,7 @@ export default function App() {
             <span className="entregable">{entrada?.entregable}</span>
           </div>
           <div className="controles">
-            {Object.entries(CAPAS).map(([k, c]) => (
+            {Object.entries(CAPAS).filter(([k]) => !datos || k in datos.capas).map(([k, c]) => (
               <label key={k} className={`interruptor ${capas[k] ? 'on' : ''}`} title={c.ayuda}>
                 <input type="checkbox" checked={!!capas[k]} onChange={(e) => setCapas((v) => ({ ...v, [k]: e.target.checked }))} />
                 {c.nombre}
