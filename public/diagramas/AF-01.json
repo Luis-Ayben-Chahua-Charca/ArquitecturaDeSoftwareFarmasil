@@ -1,0 +1,33 @@
+{
+  "codigo": "AF-01",
+  "titulo": "Arquitectura final integrada",
+  "tipo": "imagen",
+  "entregable": "Arquitectura final",
+  "version": "V04.00",
+  "fuente": "Informe V04.00, Fig. 13 (generada con generar_AF-01.py)",
+  "archivoFuente": "AF-01.py",
+  "imagen": "laminas/AF-01.svg",
+  "png": "laminas/AF-01.png",
+  "leyenda": "Fig. 13. Arquitectura final integrada de FARMASIL_APP: cuatro capas lógicas en un único equipo, con los requisitos funcionales (morado), los componentes técnicos (verde) y los RNF que atiende cada capa.",
+  "porQue": "Reúne los doce diagramas en una sola vista de síntesis, construida desde los riesgos: los riesgos del registro ponen en juego los diez RNF, y cada educción da origen a un módulo. Muestra dónde se atiende cada RNF.",
+  "esencial": "Cuatro capas lógicas en un solo equipo: Presentación (WPF), Modelo (13 módulos en 5 niveles y tres servicios transversales), Persistencia (ADO.NET) y Datos y respaldo (SQL Server Express), más el almacenamiento externo. Los 10 RNF tienen un componente asignado: 8 cubiertos y 2 con decisiones abiertas sobre el respaldo.",
+  "cabecera": [
+    "No reemplaza a las Figs. 1 a 12: cada capa remite al diagrama que la detalla.",
+    "No es un diagrama de despliegue: como todo corre en un solo equipo, las fronteras entre capas no son puertos ni cortafuegos, sino el mecanismo por el que una capa usa a la siguiente."
+  ],
+  "capas": {},
+  "traza": [
+    "RNF-0001",
+    "RNF-0002",
+    "RNF-0003",
+    "RNF-0004",
+    "RNF-0005",
+    "RNF-0006",
+    "RNF-0007",
+    "RNF-0008",
+    "RNF-0009",
+    "RNF-0010"
+  ],
+  "ancho": 1500,
+  "alto": 1856
+}

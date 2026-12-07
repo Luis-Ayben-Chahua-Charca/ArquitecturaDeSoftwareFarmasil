@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1856" viewBox="0 0 1500 1856">
+<defs><marker id="flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a37"/></marker><marker id="flechagris" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5b6470"/></marker></defs>
+<rect width="1500" height="1856" fill="#ffffff"/>
+<text x="30" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1f2a37" text-anchor="start" >ARQUITECTURA FINAL · FARMASIL_APP · Sistema de gestión de inventarios y ventas</text>
+<text x="30" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#5b6470" text-anchor="start" >Vista integrada de síntesis: 13 RF (EDU) + 10 RNF + riesgos generales (RG) y de ilación (ILA-R) · capas lógicas dentro de un único equipo · no reemplaza a las Figs. 1 a 12</text>
+<rect x="40" y="88" width="1420" height="74" rx="10" fill="#ffffff" stroke="#8a929c" stroke-width="1.4"/>
+<text x="58" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2a37" text-anchor="start" >Usuarios · una persona a la vez, una sola sesión activa</text>
+<text x="1442" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="end" >RNF-0003</text>
+<text x="58" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2a37" text-anchor="start" >Dueña de la farmacia → rol «Administrador»: accede a los 13 módulos, según la Matriz de Permisos.</text>
+<text x="760" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2a37" text-anchor="start" >Técnica en farmacia → rol «Tecnico»: mostrador; los módulos de la dueña se le muestran deshabilitados.</text>
+<line x1="750.0" y1="162" x2="750.0" y2="198" stroke="#1f2a37" stroke-width="1.6" marker-end="url(#flecha)"/>
+<rect x="699.8" y="171.0" width="36.2" height="22" rx="5" fill="#fbe9e7" stroke="#b04a3c" stroke-width="1.2"/>
+<text x="717.9" y="186.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b04a3c" text-anchor="middle" >E/S</text>
+<text x="764.0" y="187.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#8c1d1d" text-anchor="start" >teclado y pantalla del equipo</text>
+<rect x="20" y="206" width="1460" height="1314" rx="14" fill="#eef0f2" stroke="#2f8a5b" stroke-width="2.2"/>
+<text x="40" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#1d5c3b" text-anchor="start" >Nodo único «device» · PC de la farmacia · Windows 11 · Intel Core i5-12500 · 16 GB RAM · 1 TB · opera sin internet · paquete autocontenido .NET 10 win-x64</text>
+<text x="1470" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="end" >RNF-0001 · RNF-0007 · RNF-0008</text>
+<rect x="40" y="250" width="1420" height="150" rx="10" fill="#f5f6f7" stroke="#8a929c" stroke-width="1.6"/>
+<text x="58" y="277" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2a37" text-anchor="start" >Capa 1 · Presentación · WPF: Vista (XAML) y VistaModelo · hilo de interfaz</text>
+<text x="1442" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="end" >RNF-0002 · RNF-0005 · RNF-0006</text>
+<rect x="83.0" y="294" width="320" height="92" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="243.0" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Ventana principal</text>
+<text x="243.0" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Menú persistente y una sola pantalla por</text>
+<text x="243.0" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >módulo; cambiar de módulo no abre ventanas</text>
+<text x="243.0" y="359" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >(GUI-01).</text>
+<rect x="421.0" y="294" width="320" height="92" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="581.0" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Acceso por rol en la interfaz</text>
+<text x="581.0" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Opciones visibles pero deshabilitadas, con el</text>
+<text x="581.0" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >motivo; la decisión final se toma en el Modelo.</text>
+<rect x="759.0" y="294" width="320" height="92" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="919.0" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Diálogo común de mantenimiento</text>
+<text x="919.0" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Seis módulos con los mismos estados y botones:</text>
+<text x="919.0" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >lo aprendido en uno sirve en todos (GUI-03).</text>
+<rect x="1097.0" y="294" width="320" height="92" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="1257.0" y="313" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Validación y avisos</text>
+<text x="1257.0" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Formato de fechas, cantidades y montos por</text>
+<text x="1257.0" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >campo; aviso de remesas por vencer al iniciar.</text>
+<line x1="750.0" y1="400" x2="750.0" y2="440" stroke="#1f2a37" stroke-width="1.6" marker-end="url(#flecha)"/>
+<rect x="692.4" y="411.0" width="43.6" height="22" rx="5" fill="#fbe9e7" stroke="#b04a3c" stroke-width="1.2"/>
+<text x="714.2" y="426.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b04a3c" text-anchor="middle" >MVVM</text>
+<text x="764.0" y="427.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#8c1d1d" text-anchor="start" >enlace de datos y comandos</text>
+<rect x="40" y="444" width="1420" height="692" rx="10" fill="#f5f6f7" stroke="#8a929c" stroke-width="1.6"/>
+<text x="58" y="471" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2a37" text-anchor="start" >Capa 2 · Modelo · servicios de los 13 módulos · C# / .NET 10 · inyección de dependencias por interfaz</text>
+<text x="1442" y="469" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="end" >RNF-0003 · RNF-0005 · RNF-0006 · RNF-0010</text>
+<text x="66" y="535.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#5b6470" text-anchor="start" >Nivel 4 · terminales</text>
+<rect x="191.0" y="488" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="341.0" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Documentación tributaria</text>
+<text x="341.0" y="523" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0003</text>
+<text x="341.0" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Comprobante de cada venta</text>
+<text x="341.0" y="553" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Ventas</text>
+<rect x="507.0" y="488" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="657.0" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Reportes de ventas</text>
+<text x="657.0" y="523" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0010</text>
+<text x="657.0" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Consolidado por periodo</text>
+<text x="657.0" y="553" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Ventas</text>
+<rect x="823.0" y="488" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="973.0" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Alertas de vencimiento</text>
+<text x="973.0" y="523" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0004</text>
+<text x="973.0" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Remesas por vencer y retiros</text>
+<text x="973.0" y="553" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Lotes · Devoluciones</text>
+<rect x="1139.0" y="488" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="1289.0" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Comparación de precios</text>
+<text x="1289.0" y="523" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0017</text>
+<text x="1289.0" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Cotizaciones por ítem</text>
+<text x="1289.0" y="553" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Inventario · Proveedores · Reabastecimiento</text>
+<text x="66" y="631.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#5b6470" text-anchor="start" >Nivel 3 · operación</text>
+<rect x="349.0" y="584" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="499.0" y="603" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Ventas</text>
+<text x="499.0" y="619" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0001</text>
+<text x="499.0" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Venta de varias líneas en una transacción</text>
+<text x="499.0" y="649" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Lotes · Métodos de pago · Restricciones</text>
+<rect x="665.0" y="584" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="815.0" y="603" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Devoluciones a proveedores</text>
+<text x="815.0" y="619" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0011</text>
+<text x="815.0" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Órdenes de devolución y su detalle</text>
+<text x="815.0" y="649" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Lotes · Proveedores</text>
+<rect x="981.0" y="584" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="1131.0" y="603" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Reabastecimiento</text>
+<text x="1131.0" y="619" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0016</text>
+<text x="1131.0" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Lista manual y automática</text>
+<text x="1131.0" y="649" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Inventario · Lotes</text>
+<text x="66" y="727.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#5b6470" text-anchor="start" >Nivel 2 · remesas y reglas</text>
+<rect x="507.0" y="680" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="657.0" y="699" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Lotes</text>
+<text x="657.0" y="715" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0015</text>
+<text x="657.0" y="730" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Remesas, stock y condición única de</text>
+<text x="657.0" y="745" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >vendibilidad (FEFO)</text>
+<text x="657.0" y="760" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Inventario · Proveedores</text>
+<rect x="823.0" y="680" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="973.0" y="699" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Restricciones de venta</text>
+<text x="973.0" y="715" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0012</text>
+<text x="973.0" y="730" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Reglas de venta por medicamento</text>
+<text x="973.0" y="745" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Inventario</text>
+<text x="66" y="823.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#5b6470" text-anchor="start" >Nivel 1 · catálogo</text>
+<rect x="665.0" y="776" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="815.0" y="795" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Inventario</text>
+<text x="815.0" y="811" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0002</text>
+<text x="815.0" y="826" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Medicamentos; el stock no es suyo sino de</text>
+<text x="815.0" y="841" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >cada remesa</text>
+<text x="815.0" y="856" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">usa: Proveedores</text>
+<text x="66" y="919.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#5b6470" text-anchor="start" >Nivel 0 · base</text>
+<rect x="349.0" y="872" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="499.0" y="891" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Métodos de pago</text>
+<text x="499.0" y="907" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0009</text>
+<text x="499.0" y="922" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Medios de pago aceptados</text>
+<text x="499.0" y="937" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">no usa a ningún módulo</text>
+<rect x="665.0" y="872" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="815.0" y="891" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Proveedores</text>
+<text x="815.0" y="907" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0014</text>
+<text x="815.0" y="922" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Datos y RUC del proveedor</text>
+<text x="815.0" y="937" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">no usa a ningún módulo</text>
+<rect x="981.0" y="872" width="300" height="86" rx="7" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.6"/>
+<text x="1131.0" y="891" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#3b2f80" text-anchor="middle" >Usuarios · transversal</text>
+<text x="1131.0" y="907" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#3b2f80" text-anchor="middle" >EDU-0013</text>
+<text x="1131.0" y="922" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Cuentas y roles; aporta la sesión (ISesion)</text>
+<text x="1131.0" y="937" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5b6470" text-anchor="middle" font-style="italic">no usa a ningún módulo</text>
+<line x1="54" y1="496" x2="54" y2="954" stroke="#5b6470" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#flechagris)"/>
+<rect x="60" y="972" width="1380" height="112" rx="8" fill="#fffaf0" stroke="#a07a2c" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="750.0" y="993" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#6b4f12" text-anchor="middle" >Servicios transversales · nacen de RNF-0006, RNF-0009 y RNF-0010 y de los riesgos RG-001, RG-006, RG-007 y RG-011</text>
+<text x="80.0" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#6b4f12" text-anchor="start" >Sesión y autorización (ISesion)</text>
+<text x="80.0" y="1036" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >Contraseña con hash PBKDF2 y sal; el servicio verifica el rol</text>
+<text x="80.0" y="1052" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >antes de cada operación; el id del usuario queda en cada venta,</text>
+<text x="80.0" y="1068" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >devolución y cotización.</text>
+<text x="526.6666666666667" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#6b4f12" text-anchor="start" >Transacción por operación</text>
+<text x="526.6666666666667" y="1036" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >Cabecera, líneas y stock se confirman juntos o no se confirma</text>
+<text x="526.6666666666667" y="1052" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >nada; baja condicional: borrado físico y, si la base lo</text>
+<text x="526.6666666666667" y="1068" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >rechaza, baja lógica.</text>
+<text x="973.3333333333334" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#6b4f12" text-anchor="start" >Procesos programados · hilo de fondo</text>
+<text x="973.3333333333334" y="1036" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >Evaluación de vencimientos al iniciar y cada 24 h; lista de</text>
+<text x="973.3333333333334" y="1052" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >reabastecimiento cada 15 días. Es la única ejecución</text>
+<text x="973.3333333333334" y="1068" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >concurrente del sistema.</text>
+<text x="60" y="1106" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#5b6470" text-anchor="start" >Regla de dependencias: cada módulo invoca solo a los que figuran en «usa», y siempre por su interfaz (18 dependencias, Fig. 1); la flecha punteada indica que cada nivel usa solo niveles inferiores.</text>
+<text x="60" y="1124" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#5b6470" text-anchor="start" >Un usuario a la vez: no hay bloqueos entre sesiones; Usuarios aporta la sesión y la autoría, pero ningún módulo le consulta reglas de negocio.</text>
+<line x1="750.0" y1="1136" x2="750.0" y2="1176" stroke="#1f2a37" stroke-width="1.6" marker-end="url(#flecha)"/>
+<rect x="633.2" y="1147.0" width="102.80000000000001" height="22" rx="5" fill="#fbe9e7" stroke="#b04a3c" stroke-width="1.2"/>
+<text x="684.6" y="1162.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b04a3c" text-anchor="middle" >IRepositorio</text>
+<text x="764.0" y="1163.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#8c1d1d" text-anchor="start" >interfaces de repositorio y unidad de trabajo</text>
+<rect x="40" y="1180" width="1420" height="140" rx="10" fill="#f5f6f7" stroke="#8a929c" stroke-width="1.6"/>
+<text x="58" y="1207" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2a37" text-anchor="start" >Capa 3 · Persistencia · ADO.NET (Microsoft.Data.SqlClient)</text>
+<text x="1442" y="1205" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="end" >RNF-0005 · RNF-0009</text>
+<rect x="85.0" y="1224" width="430" height="80" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="300.0" y="1243" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Repositorios por módulo</text>
+<text x="300.0" y="1259" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >SQL parametrizado; cada módulo escribe solo en sus propias tablas</text>
+<text x="300.0" y="1274" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >(Fig. 10).</text>
+<rect x="535.0" y="1224" width="430" height="80" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="750.0" y="1243" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Unidad de trabajo</text>
+<text x="750.0" y="1259" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Transacción explícita; en la baja condicional, XACT_ABORT OFF y</text>
+<text x="750.0" y="1274" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >punto de guardado (Fig. 7).</text>
+<rect x="985.0" y="1224" width="430" height="80" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="1200.0" y="1243" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Lecturas de verificación</text>
+<text x="1200.0" y="1259" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Solo lectura de tablas ajenas, en una lista cerrada, para</text>
+<text x="1200.0" y="1274" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >verificar una precondición.</text>
+<line x1="750.0" y1="1320" x2="750.0" y2="1360" stroke="#1f2a37" stroke-width="1.6" marker-end="url(#flecha)"/>
+<rect x="685.0" y="1331.0" width="51.0" height="22" rx="5" fill="#fbe9e7" stroke="#b04a3c" stroke-width="1.2"/>
+<text x="710.5" y="1346.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b04a3c" text-anchor="middle" >local</text>
+<text x="764.0" y="1347.0" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#8c1d1d" text-anchor="start" >memoria compartida · sin puerto de red</text>
+<rect x="40" y="1364" width="1420" height="140" rx="10" fill="#f5f6f7" stroke="#8a929c" stroke-width="1.6"/>
+<text x="58" y="1391" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1f2a37" text-anchor="start" >Capa 4 · Datos y respaldo · SQL Server 2025 Express (servicio de Windows)</text>
+<text x="1442" y="1389" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="end" >RNF-0004 · RNF-0009</text>
+<rect x="170.0" y="1408" width="560" height="80" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="450.0" y="1427" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >DB_FARMASIL</text>
+<text x="450.0" y="1443" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >16 tablas · vistas de stock físico y vendible (de Lotes) · claves foráneas, CHECK y</text>
+<text x="450.0" y="1458" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >unicidad filtrada.</text>
+<rect x="770.0" y="1408" width="560" height="80" rx="7" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.6"/>
+<text x="1050.0" y="1427" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Programador de tareas de Windows</text>
+<text x="1050.0" y="1443" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >Script T-SQL: BACKUP DATABASE y RESTORE VERIFYONLY; la edición Express no incluye el</text>
+<text x="1050.0" y="1458" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="middle" >agente de tareas.</text>
+<line x1="1050.0" y1="1488" x2="1050.0" y2="1560" stroke="#1f2a37" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+<text x="1062.0" y="1542" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="start" >archivo .bak</text>
+<rect x="710.0" y="1564" width="700" height="70" rx="8" fill="#ffffff" stroke="#2f8a5b" stroke-width="1.8"/>
+<text x="1060.0" y="1586" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d5c3b" text-anchor="middle" >Almacenamiento de respaldo externo al equipo «device»</text>
+<text x="1060.0" y="1606" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="middle" >DB_FARMASIL.bak · restauración en un equipo nuevo en 15 días o menos</text>
+<text x="1060.0" y="1624" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#5b6470" text-anchor="middle" >Frecuencia, destino y aviso de falla: decisiones abiertas (Tabla V)</text>
+<text x="698.0" y="1604" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="end" >RNF-0004 · RNF-0009</text>
+<rect x="20" y="1656" width="1460" height="150" rx="10" fill="#ffffff" stroke="#8a929c" stroke-width="1.4"/>
+<text x="40" y="1682" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2a37" text-anchor="start" >Cobertura de los RNF · dónde se atiende cada uno</text>
+<text x="1460" y="1682" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#5b6470" text-anchor="end" >● cubierto   ◐ cubierto, con decisiones abiertas</text>
+<rect x="40.0" y="1696" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="52.0" y="1715" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0001 · Sin internet</text>
+<text x="52.0" y="1733" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >Nodo · C4</text>
+<rect x="326.4" y="1696" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="338.4" y="1715" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0002 · Uso sin capacitación</text>
+<text x="338.4" y="1733" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >C1</text>
+<rect x="612.8" y="1696" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="624.8" y="1715" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0003 · Un usuario por vez</text>
+<text x="624.8" y="1733" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >Usuarios · C2</text>
+<rect x="899.1999999999999" y="1696" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="911.1999999999999" y="1715" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >◐ RNF-0004 · Recuperación ≤ 15 días</text>
+<text x="911.1999999999999" y="1733" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >C4 · externo</text>
+<rect x="1185.6" y="1696" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="1197.6" y="1715" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0005 · Venta ≤ 4 s</text>
+<text x="1197.6" y="1733" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >C1 a C4</text>
+<rect x="40.0" y="1750" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="52.0" y="1769" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0006 · Acceso y credenciales</text>
+<text x="52.0" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >C1 · C2 · C4</text>
+<rect x="326.4" y="1750" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="338.4" y="1769" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0007 · Equipo objetivo</text>
+<text x="338.4" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >Nodo</text>
+<rect x="612.8" y="1750" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="624.8" y="1769" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0008 · Stack</text>
+<text x="624.8" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >Nodo · C1 a C4</text>
+<rect x="899.1999999999999" y="1750" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="911.1999999999999" y="1769" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >◐ RNF-0009 · Integridad y respaldo</text>
+<text x="911.1999999999999" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >C2 · C3 · C4</text>
+<rect x="1185.6" y="1750" width="274.4" height="46" rx="6" fill="#fdf3f2" stroke="#d9a39b" stroke-width="1.1"/>
+<text x="1197.6" y="1769" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8c1d1d" text-anchor="start" >● RNF-0010 · Procesos programados</text>
+<text x="1197.6" y="1787" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1f2a37" text-anchor="start" >C2 (hilo de fondo)</text>
+<rect x="30" y="1819" width="18" height="16" rx="3" fill="#efecfa" stroke="#6a5ab3" stroke-width="1.4"/>
+<text x="56" y="1832" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >Requisito funcional (módulo de una educción EDU)</text>
+<rect x="400" y="1819" width="18" height="16" rx="3" fill="#e8f4ee" stroke="#2f8a5b" stroke-width="1.4"/>
+<text x="426" y="1832" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >Componente técnico o nodo</text>
+<rect x="640" y="1819" width="18" height="16" rx="3" fill="#fffaf0" stroke="#a07a2c" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="666" y="1832" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >Servicio transversal</text>
+<text x="840" y="1832" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8c1d1d" text-anchor="start" >RNF-xxxx</text>
+<text x="910" y="1832" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1f2a37" text-anchor="start" >RNF que atiende la capa o el nodo</text>
+<text x="1180" y="1832" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#5b6470" text-anchor="start" >C1 a C4: capas 1 a 4</text>
+</svg>
