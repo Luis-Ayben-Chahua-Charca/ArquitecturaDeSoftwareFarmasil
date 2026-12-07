@@ -1,0 +1,80 @@
+# Arquitectura de software — FARMASIL_APP
+
+Portal web interactivo con la **arquitectura final** de FARMASIL_APP, el sistema de gestión de una farmacia
+(ventas, inventario por remesas, documentación tributaria, alertas de vencimiento y nueve módulos más),
+desarrollado en WPF (.NET 10) con SQL Server Express.
+
+**Portal:** <https://luis-ayben-chahua-charca.github.io/ArquitecturaDeSoftwareFarmasil/>
+
+## Qué contiene
+
+### Diagramas de la arquitectura final
+
+Doce diagramas, en el orden del informe. Cada uno tiene su propia dirección (`…/#/<código>`).
+
+| Entregable | Código | Diagrama |
+| --- | --- | --- |
+| Arquitectura genérica | AG-N2 | Arquitectura genérica de componentes, nivel 2 |
+| Comportamiento | EST-01 | Estados de la remesa |
+| Comportamiento | SEC-01 | Secuencia del registro de venta |
+| Vista lógica | VL-02 | Modelo de dominio |
+| Vista lógica | VL-04 | Patrón MVVM aplicado a Ventas |
+| Vista de procesos | VP-01 | Registro de venta |
+| Vista de procesos | VP-B | Baja condicional |
+| Vista física | VF-01 | Despliegue |
+| Arquitectura centrada en datos | ACD-01 | Repositorio DB_FARMASIL y sus agentes |
+| Arquitectura centrada en datos | ACD-03 | Matriz de acceso de los módulos al repositorio |
+| Arquitectura de GUIs | GUI-01 | Navegación global y acceso por rol |
+| Arquitectura de GUIs | GUI-03 | Diálogo común de mantenimiento |
+
+En cada diagrama se puede:
+
+- acercar, alejar, desplazar y verlo en pantalla completa;
+- encender o apagar capas: **Notas**, **Referencias** (códigos ESP, RNF y DEC) y **Detalle técnico**
+  (identificadores de controles y SQL literal);
+- hacer clic en un elemento para ver su detalle y sus relaciones en el panel lateral;
+- leer por qué entra en la arquitectura final y consultar su fuente PlantUML.
+
+El criterio de selección está en [seleccion-diagramas.md](seleccion-diagramas.md).
+
+### Requisitos, riesgos y trazabilidad
+
+En [docs/requisitos/](docs/requisitos/):
+
+- [Educciones](docs/requisitos/01-educciones.md) (13, una por módulo)
+- [Ilaciones](docs/requisitos/02-ilaciones.md) (52)
+- [Especificaciones](docs/requisitos/03-especificaciones.md) (52)
+- [Requisitos no funcionales](docs/requisitos/08-requisitos-no-funcionales.md) (10)
+- [Gestión de riesgos](docs/requisitos/10-gestion-riesgos.md)
+- [Matriz de trazabilidad](docs/requisitos/04-trazabilidad.md)
+
+## Uso local
+
+Requiere Node.js 22 o posterior.
+
+```powershell
+npm install
+npm run dev
+```
+
+- Vista pública: <http://localhost:5173/#/VL-04>
+- **Modo edición** (solo en local): <http://localhost:5173/?edit=true#/VL-04>
+  - Arrastra los nodos; al seleccionar grupos, carriles o barras se redimensionan desde sus bordes.
+  - En el panel **Edición** se cambian textos, la capa de cada elemento, el trazado de las flechas y
+    «Ocultar en la versión publicada», que lo quita del sitio sin borrarlo.
+  - **Guardar** escribe `public/diagramas/<código>.json`. El sitio publicado no tiene modo edición.
+
+## Estructura
+
+| Ruta | Contenido |
+| --- | --- |
+| `public/diagramas/*.json` | Un archivo por diagrama: elementos, relaciones, capas y posiciones |
+| `public/fuentes/*.puml` | Fuente PlantUML de cada diagrama (pestaña «Fuente» del portal) |
+| `src/catalogo.js` | Orden del menú y estado de cada diagrama |
+| `src/visor/` | Visores: grafo y actividad (React Flow + ELK) y secuencia (SVG) |
+| `docs/requisitos/` | Educciones, ilaciones, especificaciones, RNF, riesgos y trazabilidad |
+
+## Publicación
+
+Cada `push` a `main` ejecuta [.github/workflows/pages.yml](.github/workflows/pages.yml), que construye el sitio
+y lo publica en GitHub Pages (*Settings → Pages → Source: GitHub Actions*).
