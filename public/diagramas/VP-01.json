@@ -1,0 +1,870 @@
+{
+  "codigo": "VP-01",
+  "titulo": "Registro de venta",
+  "tipo": "actividad",
+  "entregable": "Vista de procesos",
+  "version": "v01.00",
+  "fuente": "docs/diagramas/plaintext-VistaProcesos/VP-01_Venta.puml",
+  "porQue": "Delimita por capas qué ocurre en la interfaz, el modelo y la persistencia, y marca la región transaccional: cabecera, líneas y descuento de stock se confirman juntos.",
+  "esencial": "Las particiones (carriles) y la región transaccional.",
+  "cabecera": [
+    "Vista de procesos FARMASIL_APP — VP-01_Venta (v01.00). Registro de venta (ESP-0001).",
+    "Convenciones: DEC-025 (particiones de VL-04, nivel de arquitectura, PlantUML + PNG).",
+    "Vista y Controlador (VistaModelo) comparten partición porque se ejecutan en el mismo hilo de UI de WPF."
+  ],
+  "capas": {
+    "notas": true,
+    "referencias": false,
+    "detalle": false
+  },
+  "carriles": [
+    {
+      "id": "actor",
+      "etiqueta": "Actor",
+      "pos": {
+        "x": 0,
+        "y": 0
+      },
+      "tam": {
+        "w": 606,
+        "h": 2423
+      }
+    },
+    {
+      "id": "ui",
+      "etiqueta": "Vista y Controlador (hilo de UI)",
+      "pos": {
+        "x": 606,
+        "y": 0
+      },
+      "tam": {
+        "w": 737,
+        "h": 2423
+      }
+    },
+    {
+      "id": "modelo",
+      "etiqueta": "Modelo",
+      "pos": {
+        "x": 1343,
+        "y": 0
+      },
+      "tam": {
+        "w": 299,
+        "h": 2423
+      }
+    },
+    {
+      "id": "pers",
+      "etiqueta": "Persistencia",
+      "pos": {
+        "x": 1642,
+        "y": 0
+      },
+      "tam": {
+        "w": 742,
+        "h": 2423
+      }
+    }
+  ],
+  "nodos": [
+    {
+      "id": "inicio",
+      "tipo": "inicio",
+      "carril": "actor",
+      "pos": {
+        "x": 293,
+        "y": 70
+      }
+    },
+    {
+      "id": "a1",
+      "tipo": "accion",
+      "carril": "actor",
+      "etiqueta": "Abrir el registro de venta",
+      "pos": {
+        "x": 218,
+        "y": 124
+      }
+    },
+    {
+      "id": "a2",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Mostrar la fecha y hora del sistema",
+      "pos": {
+        "x": 862,
+        "y": 194
+      }
+    },
+    {
+      "id": "a3",
+      "tipo": "accion",
+      "carril": "modelo",
+      "etiqueta": "Obtener los medicamentos vendibles\ny los métodos de pago activos",
+      "pos": {
+        "x": 1373,
+        "y": 264
+      }
+    },
+    {
+      "id": "a4",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Leer el catálogo de venta",
+      "pos": {
+        "x": 1927,
+        "y": 351
+      }
+    },
+    {
+      "id": "r1",
+      "tipo": "union",
+      "carril": "actor",
+      "pos": {
+        "x": 292,
+        "y": 421
+      }
+    },
+    {
+      "id": "a5",
+      "tipo": "accion",
+      "carril": "actor",
+      "etiqueta": "Seleccionar el medicamento",
+      "detalle": "VEN-CMB-PRODUCTO-VENTA",
+      "pos": {
+        "x": 209,
+        "y": 477
+      }
+    },
+    {
+      "id": "a6",
+      "tipo": "accion",
+      "carril": "modelo",
+      "etiqueta": "Sugerir la remesa por FEFO",
+      "pos": {
+        "x": 1401,
+        "y": 547
+      }
+    },
+    {
+      "id": "a7",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Leer las remesas disponibles",
+      "pos": {
+        "x": 1918,
+        "y": 617
+      }
+    },
+    {
+      "id": "a8",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Proponer la remesa que vence primero,\ncon su precio",
+      "pos": {
+        "x": 849,
+        "y": 687
+      }
+    },
+    {
+      "id": "a9",
+      "tipo": "accion",
+      "carril": "actor",
+      "etiqueta": "Confirmar la remesa y la cantidad",
+      "detalle": "VEN-BTN-AGREGAR-PRODUCTO",
+      "pos": {
+        "x": 194,
+        "y": 774
+      }
+    },
+    {
+      "id": "a10",
+      "tipo": "accion",
+      "carril": "modelo",
+      "etiqueta": "Validar la línea y consultar\nla restricción de venta",
+      "pos": {
+        "x": 1404,
+        "y": 844
+      }
+    },
+    {
+      "id": "d1",
+      "tipo": "decision",
+      "carril": "modelo",
+      "etiqueta": "¿La línea puede venderse?",
+      "pos": {
+        "x": 1393,
+        "y": 931
+      }
+    },
+    {
+      "id": "a11",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Rechazar la línea con su motivo",
+      "pos": {
+        "x": 732,
+        "y": 1010
+      }
+    },
+    {
+      "id": "a12",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Agregar la línea, mostrar la advertencia\ninformativa si existe y recalcular el total",
+      "pos": {
+        "x": 967,
+        "y": 1001
+      }
+    },
+    {
+      "id": "d2",
+      "tipo": "decision",
+      "carril": "actor",
+      "etiqueta": "¿Agrega otro medicamento?",
+      "pos": {
+        "x": 198,
+        "y": 1088
+      }
+    },
+    {
+      "id": "a13",
+      "tipo": "accion",
+      "carril": "actor",
+      "etiqueta": "Elegir el método de pago y confirmar",
+      "detalle": "VEN-BTN-CREAR-VENTA",
+      "pos": {
+        "x": 183,
+        "y": 1158
+      }
+    },
+    {
+      "id": "d3",
+      "tipo": "decision",
+      "carril": "ui",
+      "etiqueta": "¿Detalle y método de pago completos?",
+      "pos": {
+        "x": 841,
+        "y": 1228
+      }
+    },
+    {
+      "id": "a14",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Señalar el dato faltante",
+      "pos": {
+        "x": 800,
+        "y": 1298
+      }
+    },
+    {
+      "id": "fin1",
+      "tipo": "fin",
+      "carril": "ui",
+      "pos": {
+        "x": 845,
+        "y": 1384
+      }
+    },
+    {
+      "id": "f1",
+      "tipo": "barra",
+      "carril": "ui",
+      "pos": {
+        "x": 925,
+        "y": 1312
+      },
+      "tam": {
+        "w": 618,
+        "h": 8
+      }
+    },
+    {
+      "id": "a15",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Mostrar el progreso y mantener\nla ventana disponible",
+      "pos": {
+        "x": 895,
+        "y": 1368
+      }
+    },
+    {
+      "id": "a16",
+      "tipo": "accion",
+      "carril": "modelo",
+      "etiqueta": "Verificar el rol del usuario",
+      "pos": {
+        "x": 1406,
+        "y": 1368
+      }
+    },
+    {
+      "id": "a17",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Iniciar la transacción",
+      "pos": {
+        "x": 1940,
+        "y": 1455
+      }
+    },
+    {
+      "id": "a18",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Registrar la cabecera de la venta\ncon el usuario de la sesión",
+      "pos": {
+        "x": 1907,
+        "y": 1525
+      }
+    },
+    {
+      "id": "r2",
+      "tipo": "union",
+      "carril": "pers",
+      "pos": {
+        "x": 2002,
+        "y": 1612
+      }
+    },
+    {
+      "id": "a19",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Registrar la línea de detalle",
+      "pos": {
+        "x": 1922,
+        "y": 1668
+      }
+    },
+    {
+      "id": "a20",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Descontar el stock de la remesa",
+      "pos": {
+        "x": 1909,
+        "y": 1738
+      }
+    },
+    {
+      "id": "d4",
+      "tipo": "decision",
+      "carril": "pers",
+      "etiqueta": "¿La remesa quedó en cero?",
+      "pos": {
+        "x": 1911,
+        "y": 1808
+      }
+    },
+    {
+      "id": "a21",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Marcar la remesa como agotada",
+      "pos": {
+        "x": 1907,
+        "y": 1878
+      }
+    },
+    {
+      "id": "d5",
+      "tipo": "decision",
+      "carril": "pers",
+      "etiqueta": "¿Quedan líneas?",
+      "pos": {
+        "x": 1940,
+        "y": 1948
+      }
+    },
+    {
+      "id": "d6",
+      "tipo": "decision",
+      "carril": "pers",
+      "etiqueta": "¿Todo se registró sin error?",
+      "pos": {
+        "x": 1912,
+        "y": 2018
+      }
+    },
+    {
+      "id": "a22",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Confirmar la transacción",
+      "pos": {
+        "x": 1838,
+        "y": 2088
+      }
+    },
+    {
+      "id": "a23",
+      "tipo": "accion",
+      "carril": "pers",
+      "etiqueta": "Revertir la transacción",
+      "pos": {
+        "x": 2034,
+        "y": 2088
+      }
+    },
+    {
+      "id": "f2",
+      "tipo": "barra",
+      "carril": "ui",
+      "pos": {
+        "x": 925,
+        "y": 2158
+      },
+      "tam": {
+        "w": 1237,
+        "h": 8
+      }
+    },
+    {
+      "id": "d7",
+      "tipo": "decision",
+      "carril": "ui",
+      "etiqueta": "¿Venta confirmada?",
+      "pos": {
+        "x": 893,
+        "y": 2200
+      }
+    },
+    {
+      "id": "a24",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Mostrar la venta registrada\nen el historial",
+      "pos": {
+        "x": 754,
+        "y": 2270
+      }
+    },
+    {
+      "id": "a25",
+      "tipo": "accion",
+      "carril": "ui",
+      "etiqueta": "Informar que la venta no se registró\ny conservar el detalle capturado",
+      "pos": {
+        "x": 964,
+        "y": 2270
+      }
+    },
+    {
+      "id": "fin2",
+      "tipo": "fin",
+      "carril": "ui",
+      "pos": {
+        "x": 964,
+        "y": 2357
+      }
+    },
+    {
+      "id": "rt",
+      "tipo": "grupo",
+      "estilo": "region",
+      "etiqueta": "Región transaccional",
+      "miembros": [
+        "a17",
+        "a18",
+        "r2",
+        "a19",
+        "a20",
+        "d4",
+        "a21",
+        "d5",
+        "d6",
+        "a22",
+        "a23"
+      ],
+      "pos": {
+        "x": 1818,
+        "y": 1421
+      },
+      "tam": {
+        "w": 391,
+        "h": 719
+      }
+    },
+    {
+      "id": "n1",
+      "tipo": "nota",
+      "carril": "actor",
+      "capa": "notas",
+      "junto": "inicio",
+      "etiqueta": "Dueña de la farmacia «Administrador» o\nTécnica farmacéutica «Tecnico», con\nsesión activa (VP-00).",
+      "pos": {
+        "x": 337,
+        "y": 45
+      }
+    },
+    {
+      "id": "n2",
+      "tipo": "nota",
+      "carril": "ui",
+      "capa": "notas",
+      "junto": "a15",
+      "etiqueta": "RNF-0005: la venta completa\ntarda 4 s como máximo desde\nVEN-BTN-CREAR-VENTA.",
+      "pos": {
+        "x": 1128,
+        "y": 1360
+      }
+    },
+    {
+      "id": "n3",
+      "tipo": "nota",
+      "carril": "pers",
+      "junto": "a18",
+      "etiqueta": "Región transaccional: todo lo que\nse registra desde aquí se confirma\no se revierte como una unidad.\nSin esperas del usuario dentro.",
+      "pos": {
+        "x": 2143,
+        "y": 1508
+      }
+    },
+    {
+      "id": "n4",
+      "tipo": "nota",
+      "carril": "pers",
+      "capa": "notas",
+      "junto": "d5",
+      "etiqueta": "Las remesas se actualizan en orden de\nidentificador; los procesos programados\nsolo leen remesas: no hay espera circular.",
+      "pos": {
+        "x": 2110,
+        "y": 1931
+      }
+    },
+    {
+      "id": "n5",
+      "tipo": "nota",
+      "capa": "referencias",
+      "estilo": "leyenda",
+      "etiqueta": "Trazabilidad\nESP-0001 · RNF-0005 · RNF-0006 (cond. 2 y 3) · RNF-0009\nVL-04: VentaView, VentaViewModel, VentaServicio (IVentas),\nILotes, IRestricciones, IPagos, ISesion,\nVentaRepositorio, UnidadDeTrabajo\nTablas: TBL_REGISTRO_VENTAS, TBL_DETALLE_VENTAS, TBL_LOTES,\nTBL_PRODUCTOS, TBL_RESTRICCIONES_VENTA, TBL_METODOS_PAGO",
+      "pos": {
+        "x": 2424,
+        "y": 70
+      }
+    }
+  ],
+  "aristas": [
+    {
+      "id": "e1",
+      "origen": "inicio",
+      "destino": "a1",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e2",
+      "origen": "a1",
+      "destino": "a2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e3",
+      "origen": "a2",
+      "destino": "a3",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e4",
+      "origen": "a3",
+      "destino": "a4",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e5",
+      "origen": "a4",
+      "destino": "r1",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e6",
+      "origen": "r1",
+      "destino": "a5",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e7",
+      "origen": "a5",
+      "destino": "a6",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e8",
+      "origen": "a6",
+      "destino": "a7",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e9",
+      "origen": "a7",
+      "destino": "a8",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e10",
+      "origen": "a8",
+      "destino": "a9",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e11",
+      "origen": "a9",
+      "destino": "a10",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e12",
+      "origen": "a10",
+      "destino": "d1",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e13",
+      "origen": "d1",
+      "destino": "a11",
+      "tipo": "flujo",
+      "etiqueta": "no: cantidad inválida,\nremesa no disponible o\nrestricción bloqueante"
+    },
+    {
+      "id": "e14",
+      "origen": "d1",
+      "destino": "a12",
+      "tipo": "flujo",
+      "etiqueta": "sí"
+    },
+    {
+      "id": "e15",
+      "origen": "a11",
+      "destino": "d2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e16",
+      "origen": "a12",
+      "destino": "d2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e17",
+      "origen": "d2",
+      "destino": "r1",
+      "tipo": "flujo",
+      "etiqueta": "sí",
+      "retorno": true,
+      "ladoOrigen": "left",
+      "ladoDestino": "left"
+    },
+    {
+      "id": "e18",
+      "origen": "d2",
+      "destino": "a13",
+      "tipo": "flujo",
+      "etiqueta": "no"
+    },
+    {
+      "id": "e19",
+      "origen": "a13",
+      "destino": "d3",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e20",
+      "origen": "d3",
+      "destino": "a14",
+      "tipo": "flujo",
+      "etiqueta": "no"
+    },
+    {
+      "id": "e21",
+      "origen": "a14",
+      "destino": "fin1",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e22",
+      "origen": "d3",
+      "destino": "f1",
+      "tipo": "flujo",
+      "etiqueta": "sí"
+    },
+    {
+      "id": "e23",
+      "origen": "f1",
+      "destino": "a15",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e24",
+      "origen": "f1",
+      "destino": "a16",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e25",
+      "origen": "a16",
+      "destino": "a17",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e26",
+      "origen": "a17",
+      "destino": "a18",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e27",
+      "origen": "a18",
+      "destino": "r2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e28",
+      "origen": "r2",
+      "destino": "a19",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e29",
+      "origen": "a19",
+      "destino": "a20",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e30",
+      "origen": "a20",
+      "destino": "d4",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e31",
+      "origen": "d4",
+      "destino": "a21",
+      "tipo": "flujo",
+      "etiqueta": "sí"
+    },
+    {
+      "id": "e32",
+      "origen": "d4",
+      "destino": "d5",
+      "tipo": "flujo",
+      "etiqueta": "no"
+    },
+    {
+      "id": "e33",
+      "origen": "a21",
+      "destino": "d5",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e34",
+      "origen": "d5",
+      "destino": "r2",
+      "tipo": "flujo",
+      "etiqueta": "sí",
+      "retorno": true,
+      "ladoOrigen": "left",
+      "ladoDestino": "left"
+    },
+    {
+      "id": "e35",
+      "origen": "d5",
+      "destino": "d6",
+      "tipo": "flujo",
+      "etiqueta": "no"
+    },
+    {
+      "id": "e36",
+      "origen": "d6",
+      "destino": "a22",
+      "tipo": "flujo",
+      "etiqueta": "sí"
+    },
+    {
+      "id": "e37",
+      "origen": "d6",
+      "destino": "a23",
+      "tipo": "flujo",
+      "etiqueta": "no"
+    },
+    {
+      "id": "e38",
+      "origen": "a15",
+      "destino": "f2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e39",
+      "origen": "a22",
+      "destino": "f2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e40",
+      "origen": "a23",
+      "destino": "f2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e41",
+      "origen": "f2",
+      "destino": "d7",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e42",
+      "origen": "d7",
+      "destino": "a24",
+      "tipo": "flujo",
+      "etiqueta": "sí"
+    },
+    {
+      "id": "e43",
+      "origen": "d7",
+      "destino": "a25",
+      "tipo": "flujo",
+      "etiqueta": "no"
+    },
+    {
+      "id": "e44",
+      "origen": "a24",
+      "destino": "fin2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "e45",
+      "origen": "a25",
+      "destino": "fin2",
+      "tipo": "flujo"
+    },
+    {
+      "id": "en1",
+      "origen": "n1",
+      "destino": "inicio",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "en2",
+      "origen": "n2",
+      "destino": "a15",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "en3",
+      "origen": "n3",
+      "destino": "a18",
+      "tipo": "nota"
+    },
+    {
+      "id": "en4",
+      "origen": "n4",
+      "destino": "d5",
+      "tipo": "nota",
+      "capa": "notas"
+    }
+  ]
+}

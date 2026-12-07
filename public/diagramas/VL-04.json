@@ -1,0 +1,639 @@
+{
+  "codigo": "VL-04",
+  "titulo": "Patrón MVVM aplicado a Ventas",
+  "tipo": "grafo",
+  "entregable": "Vista lógica",
+  "version": "v01.00",
+  "fuente": "docs/diagramas/plaintext-VistaLogica/VL-04_MVC_Ventas.puml",
+  "porQue": "Es la plantilla de implementación de cada pantalla (Vista, VistaModelo, Modelo, Persistencia): responde dónde se escribe cada parte del código.",
+  "esencial": "Las cuatro capas; ILotes, IPagos, IRestricciones e ISesion; la unidad de trabajo; la nota «La Vista no conoce el Modelo».",
+  "cabecera": [
+    "Vista lógica FARMASIL_APP — Ejemplo Modelo-Vista-Controlador aplicado al módulo Ventas (ESP-0001), realizado en WPF con la variante MVVM (RNF-0008) (v01.00).",
+    "La VistaModelo cumple el rol de Controlador del patrón MVC."
+  ],
+  "capas": {
+    "notas": true,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "g-vista",
+      "tipo": "grupo",
+      "estilo": "capa",
+      "etiqueta": "Vista",
+      "estereotipo": "layer",
+      "pos": {
+        "x": -192,
+        "y": 292
+      },
+      "tam": {
+        "w": 238,
+        "h": 187
+      }
+    },
+    {
+      "id": "g-ctrl",
+      "tipo": "grupo",
+      "estilo": "capa",
+      "etiqueta": "Controlador (VistaModelo)",
+      "estereotipo": "layer",
+      "pos": {
+        "x": -193,
+        "y": 994
+      },
+      "tam": {
+        "w": 773,
+        "h": 699
+      }
+    },
+    {
+      "id": "g-modelo",
+      "tipo": "grupo",
+      "estilo": "capa",
+      "etiqueta": "Modelo",
+      "estereotipo": "layer",
+      "pos": {
+        "x": 855,
+        "y": 1354
+      },
+      "tam": {
+        "w": 1634,
+        "h": 1180
+      }
+    },
+    {
+      "id": "g-ven",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Ventas (VEN)",
+      "padre": "g-modelo",
+      "pos": {
+        "x": 77,
+        "y": 193
+      },
+      "tam": {
+        "w": 548,
+        "h": 622
+      }
+    },
+    {
+      "id": "g-lot",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Lotes (LOT)",
+      "padre": "g-modelo",
+      "pos": {
+        "x": 309,
+        "y": 885
+      },
+      "tam": {
+        "w": 453,
+        "h": 208
+      }
+    },
+    {
+      "id": "g-res",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "RestriccionesVenta (RES)",
+      "padre": "g-modelo",
+      "pos": {
+        "x": 1133,
+        "y": 885
+      },
+      "tam": {
+        "w": 479,
+        "h": 142
+      }
+    },
+    {
+      "id": "g-pag",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "MetodosPago (PAG)",
+      "padre": "g-modelo",
+      "pos": {
+        "x": 782,
+        "y": 885
+      },
+      "tam": {
+        "w": 330,
+        "h": 142
+      }
+    },
+    {
+      "id": "g-seg",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Seguridad (transversal)",
+      "padre": "g-modelo",
+      "pos": {
+        "x": 22,
+        "y": 885
+      },
+      "tam": {
+        "w": 266,
+        "h": 146
+      }
+    },
+    {
+      "id": "g-pers",
+      "tipo": "grupo",
+      "estilo": "capa",
+      "etiqueta": "Persistencia",
+      "estereotipo": "layer",
+      "pos": {
+        "x": -31,
+        "y": 2208
+      },
+      "tam": {
+        "w": 416,
+        "h": 241
+      }
+    },
+    {
+      "id": "VentaView",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "VentaView",
+      "estereotipo": "view, XAML",
+      "padre": "g-vista",
+      "secciones": [
+        {
+          "capa": "detalle",
+          "lineas": [
+            "VEN-LBL-FECHA-VENTA",
+            "VEN-SRH-PRODUCTO",
+            "VEN-CMB-FILTRO-ACCION-TERAPEUTICA",
+            "VEN-PNL-CATALOGO",
+            "VEN-BTN-SELECCIONAR-PRODUCTO",
+            "VEN-CMB-LOTE-VENTA",
+            "VEN-LBL-FECHA-VENCIMIENTO",
+            "VEN-NUM-CANTIDAD-VENTA",
+            "VEN-BTN-AGREGAR-PRODUCTO",
+            "VEN-BTN-QUITAR-PRODUCTO",
+            "VEN-TBL-DETALLE-VENTA",
+            "VEN-CMB-METODO-PAGO",
+            "VEN-LBL-MONTO-TOTAL",
+            "VEN-LBL-ADVERTENCIAS",
+            "VEN-BTN-CREAR-VENTA"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 59,
+        "y": 119
+      }
+    },
+    {
+      "id": "ViewModelBase",
+      "tipo": "clase",
+      "variante": "abstracta",
+      "etiqueta": "ViewModelBase",
+      "padre": "g-ctrl",
+      "secciones": [
+        {
+          "lineas": [
+            "+ PropertyChanged : event",
+            "# notificar(propiedad : string) : void"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 496,
+        "y": 47
+      }
+    },
+    {
+      "id": "VentaViewModel",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "VentaViewModel",
+      "estereotipo": "viewmodel",
+      "padre": "g-ctrl",
+      "secciones": [
+        {
+          "lineas": [
+            "+ Medicamentos : ObservableCollection<MedicamentoVendibleDto>",
+            "+ RemesasSugeridas : ObservableCollection<RemesaVendibleDto>",
+            "+ MetodosPago : ObservableCollection<MetodoPagoDto>",
+            "+ Lineas : ObservableCollection<LineaVentaDto>",
+            "+ MontoTotal : decimal",
+            "+ Mensaje : string"
+          ]
+        },
+        {
+          "lineas": [
+            "+ AgregarLineaCommand : ICommand",
+            "+ QuitarLineaCommand : ICommand",
+            "+ CrearVentaCommand : ICommand",
+            "- seleccionarMedicamento(id : int) : void"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 313,
+        "y": 213
+      }
+    },
+    {
+      "id": "ICommand",
+      "tipo": "clase",
+      "variante": "interfaz",
+      "etiqueta": "ICommand",
+      "estereotipo": ".NET",
+      "padre": "g-ctrl",
+      "pos": {
+        "x": 22,
+        "y": 397
+      }
+    },
+    {
+      "id": "IVentas",
+      "tipo": "clase",
+      "variante": "interfaz",
+      "etiqueta": "IVentas",
+      "estereotipo": "provista",
+      "padre": "g-ven",
+      "secciones": [
+        {
+          "lineas": [
+            "+ consultarVentas(filtro) : IList<Venta>"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 136
+      }
+    },
+    {
+      "id": "VentaServicio",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "VentaServicio",
+      "estereotipo": "service",
+      "padre": "g-ven",
+      "secciones": [
+        {
+          "lineas": [
+            "+ medicamentosVendibles() : IList<MedicamentoVendibleDto>",
+            "+ remesasSugeridas(idProducto : int) : IList<RemesaVendibleDto>",
+            "+ metodosPagoActivos() : IList<MetodoPagoDto>",
+            "+ validarLinea(idLote : int, cantidad : int) : ResultadoLinea",
+            "+ crearVenta(lineas, idMetodoPago : int) : int",
+            "+ consultarVentas(filtro) : IList<Venta>"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 98,
+        "y": 230
+      }
+    },
+    {
+      "id": "IVentaRepositorio",
+      "tipo": "clase",
+      "variante": "interfaz",
+      "etiqueta": "IVentaRepositorio",
+      "padre": "g-ven",
+      "secciones": [
+        {
+          "lineas": [
+            "+ agregar(v : Venta) : void",
+            "+ obtener(id : int) : Venta"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 267,
+        "y": 456
+      }
+    },
+    {
+      "id": "Venta",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "Venta",
+      "estereotipo": "entity",
+      "padre": "g-ven",
+      "pos": {
+        "x": 127,
+        "y": 472
+      }
+    },
+    {
+      "id": "DetalleVenta",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "DetalleVenta",
+      "estereotipo": "entity",
+      "padre": "g-ven",
+      "pos": {
+        "x": 123,
+        "y": 554
+      }
+    },
+    {
+      "id": "ILotes",
+      "tipo": "clase",
+      "variante": "interfaz",
+      "etiqueta": "ILotes",
+      "estereotipo": "provista",
+      "padre": "g-lot",
+      "secciones": [
+        {
+          "lineas": [
+            "+ medicamentosVendibles() : IList<MedicamentoVendibleDto>",
+            "+ sugerirFEFO(idProducto : int) : IList<RemesaVendibleDto>",
+            "+ datosRemesas(idsLote : IList<int>) : IList<DatosRemesaDto>",
+            "+ descontar(idLote : int, cantidad : int) : void",
+            "+ restituir(idLote : int, cantidad : int) : void"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "IRestricciones",
+      "tipo": "clase",
+      "variante": "interfaz",
+      "etiqueta": "IRestricciones",
+      "estereotipo": "provista",
+      "padre": "g-res",
+      "secciones": [
+        {
+          "lineas": [
+            "+ restriccionesActivas(idProducto : int) : IList<RestriccionDto>"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "IPagos",
+      "tipo": "clase",
+      "variante": "interfaz",
+      "etiqueta": "IPagos",
+      "estereotipo": "provista",
+      "padre": "g-pag",
+      "secciones": [
+        {
+          "lineas": [
+            "+ metodosActivos() : IList<MetodoPagoDto>"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "ISesion",
+      "tipo": "clase",
+      "variante": "interfaz",
+      "etiqueta": "ISesion",
+      "padre": "g-seg",
+      "secciones": [
+        {
+          "lineas": [
+            "+ UsuarioActual : SesionUsuario",
+            "+ exigirRol(rol : Rol) : void"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "VentaRepositorio",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "VentaRepositorio",
+      "estereotipo": "data mapper",
+      "padre": "g-pers",
+      "secciones": [
+        {
+          "lineas": [
+            "+ agregar(v : Venta) : void",
+            "+ obtener(id : int) : Venta"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 198,
+        "y": 55
+      }
+    },
+    {
+      "id": "UnidadDeTrabajo",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "UnidadDeTrabajo",
+      "estereotipo": "unit of work",
+      "padre": "g-pers",
+      "secciones": [
+        {
+          "lineas": [
+            "+ iniciar() : void",
+            "+ confirmar() : void",
+            "+ revertir() : void"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "DB_FARMASIL",
+      "tipo": "clase",
+      "variante": "basedatos",
+      "etiqueta": "DB_FARMASIL",
+      "estereotipo": "database, SQL Server Express",
+      "padre": "g-pers",
+      "pos": {
+        "x": 33,
+        "y": 173
+      }
+    },
+    {
+      "id": "n-vista",
+      "tipo": "nota",
+      "padre": "g-vista",
+      "etiqueta": "La Vista no conoce el Modelo:\nsolo se enlaza a la VistaModelo.",
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "n-iventas",
+      "tipo": "nota",
+      "capa": "notas",
+      "padre": "g-ven",
+      "etiqueta": "Interfaz provista a\nDocumentacionTributaria\ny ReportesVentas",
+      "pos": {
+        "x": 83,
+        "y": 46
+      }
+    },
+    {
+      "id": "n-servicio",
+      "tipo": "nota",
+      "capa": "notas",
+      "padre": "g-modelo",
+      "etiqueta": "Ventas solo usa las interfaces de los paquetes de los que depende\n(PAG, RES, LOT). El precio y el nombre del medicamento llegan en\nRemesaVendibleDto a través de ILotes (LOT → INV), sin dependencia\ndirecta Ventas → Inventario.\nISesion entrega un SesionUsuario (IdUsuario, NombreUsuario, Rol), sin\nel hash de la contraseña. ILotes completa: matriz de interfaces, 5 bis.",
+      "pos": {
+        "x": 190,
+        "y": 46
+      }
+    }
+  ],
+  "aristas": [
+    {
+      "id": "e1",
+      "origen": "VentaView",
+      "destino": "VentaViewModel",
+      "tipo": "dependencia",
+      "etiqueta": "DataContext\n(enlace de datos)"
+    },
+    {
+      "id": "e2",
+      "origen": "VentaView",
+      "destino": "ICommand",
+      "tipo": "dependencia",
+      "etiqueta": "enlaza botones"
+    },
+    {
+      "id": "e3",
+      "origen": "VentaViewModel",
+      "destino": "ViewModelBase",
+      "tipo": "herencia"
+    },
+    {
+      "id": "e4",
+      "origen": "VentaViewModel",
+      "destino": "ICommand",
+      "tipo": "asociacion"
+    },
+    {
+      "id": "e5",
+      "origen": "VentaViewModel",
+      "destino": "VentaServicio",
+      "tipo": "dependencia",
+      "etiqueta": "invoca operaciones\ndel modelo"
+    },
+    {
+      "id": "e6",
+      "origen": "VentaServicio",
+      "destino": "IVentas",
+      "tipo": "realizacion"
+    },
+    {
+      "id": "e7",
+      "origen": "VentaServicio",
+      "destino": "ILotes",
+      "tipo": "dependencia",
+      "etiqueta": "FEFO y descuento"
+    },
+    {
+      "id": "e8",
+      "origen": "VentaServicio",
+      "destino": "IRestricciones",
+      "tipo": "dependencia",
+      "etiqueta": "Bloqueante / Informativa"
+    },
+    {
+      "id": "e9",
+      "origen": "VentaServicio",
+      "destino": "IPagos",
+      "tipo": "dependencia",
+      "etiqueta": "métodos activos"
+    },
+    {
+      "id": "e10",
+      "origen": "VentaServicio",
+      "destino": "ISesion",
+      "tipo": "dependencia",
+      "etiqueta": "autoría"
+    },
+    {
+      "id": "e11",
+      "origen": "VentaServicio",
+      "destino": "IVentaRepositorio",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "e12",
+      "origen": "VentaServicio",
+      "destino": "UnidadDeTrabajo",
+      "tipo": "dependencia",
+      "etiqueta": "transacción única"
+    },
+    {
+      "id": "e13",
+      "origen": "VentaServicio",
+      "destino": "Venta",
+      "tipo": "dependencia",
+      "etiqueta": "crea"
+    },
+    {
+      "id": "e14",
+      "origen": "Venta",
+      "destino": "DetalleVenta",
+      "tipo": "composicion",
+      "etqOrigen": "1",
+      "etqDestino": "1..*"
+    },
+    {
+      "id": "e15",
+      "origen": "VentaRepositorio",
+      "destino": "IVentaRepositorio",
+      "tipo": "realizacion"
+    },
+    {
+      "id": "e16",
+      "origen": "VentaRepositorio",
+      "destino": "DB_FARMASIL",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "e17",
+      "origen": "UnidadDeTrabajo",
+      "destino": "DB_FARMASIL",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "en1",
+      "origen": "n-vista",
+      "destino": "VentaView",
+      "tipo": "nota"
+    },
+    {
+      "id": "en2",
+      "origen": "n-iventas",
+      "destino": "IVentas",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "en3",
+      "origen": "n-servicio",
+      "destino": "VentaServicio",
+      "tipo": "nota",
+      "capa": "notas"
+    }
+  ]
+}
