@@ -383,8 +383,8 @@
       "descripcion": "script T-SQL (sqlcmd)\nProgramador de tareas",
       "color": "#F5F5F5",
       "pos": {
-        "x": 1360,
-        "y": 820
+        "x": 1384,
+        "y": 872
       },
       "traza": [
         "RNF-0004",

@@ -109,7 +109,7 @@
         "y": 46
       },
       "tam": {
-        "w": 1167,
+        "w": 1182,
         "h": 311
       }
     },
@@ -393,8 +393,8 @@
       },
       "descripcion": "Lo que Ventas ofrece a otros módulos",
       "pos": {
-        "x": 201,
-        "y": 113
+        "x": 150,
+        "y": 47
       }
     },
     {
@@ -428,8 +428,8 @@
       },
       "descripcion": "Reglas de la venta; usa a los otros módulos por sus interfaces",
       "pos": {
-        "x": 431,
-        "y": 147
+        "x": 375,
+        "y": 119
       }
     },
     {
@@ -475,8 +475,8 @@
       },
       "descripcion": "Cabecera de la venta",
       "pos": {
-        "x": 810,
-        "y": 90
+        "x": 660,
+        "y": 24
       }
     },
     {
@@ -492,8 +492,8 @@
       },
       "descripcion": "Línea de la venta",
       "pos": {
-        "x": 1017,
-        "y": 90
+        "x": 873,
+        "y": 24
       }
     },
     {
@@ -727,8 +727,8 @@
         "y": 1282
       },
       "pos": {
-        "x": 1261,
-        "y": 363
+        "x": -442,
+        "y": 587
       }
     }
   ],
