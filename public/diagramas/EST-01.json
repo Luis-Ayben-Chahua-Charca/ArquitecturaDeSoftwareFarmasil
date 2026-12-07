@@ -1,0 +1,270 @@
+{
+  "codigo": "EST-01",
+  "titulo": "Estados de la remesa",
+  "tipo": "grafo",
+  "entregable": "Comportamiento",
+  "version": "v03.00",
+  "fuente": "docs/diagramas/plaintext-Comportamiento/EST-01_Lote.puml",
+  "porQue": "Concentra la regla más delicada: cuándo una remesa puede venderse. Cada transición tiene su operación y su guarda.",
+  "esencial": "Los tres estados (Disponible, Bloqueado por devolución, Agotado), las transiciones T1 a T8 con su operación y su guarda.",
+  "cabecera": [
+    "Diagrama de estados de la remesa (lote) de FARMASIL_APP (v03.00).",
+    "Cada transición se rotula «Tn operación() [guarda]». Con la capa «Referencias» se ven las especificaciones (ESP) de cada transición y las decisiones (DEC) de las notas."
+  ],
+  "capas": {
+    "notas": false,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "inicio",
+      "tipo": "inicio",
+      "pos": {
+        "x": 460,
+        "y": 30
+      }
+    },
+    {
+      "id": "disponible",
+      "tipo": "estado",
+      "etiqueta": "Disponible",
+      "ancho": 560,
+      "pos": {
+        "x": 190,
+        "y": 130
+      }
+    },
+    {
+      "id": "bloqueado",
+      "tipo": "estado",
+      "etiqueta": "Bloqueado por devolución",
+      "pos": {
+        "x": 980,
+        "y": 400
+      }
+    },
+    {
+      "id": "agotado",
+      "tipo": "estado",
+      "etiqueta": "Agotado",
+      "ancho": 560,
+      "pos": {
+        "x": 190,
+        "y": 680
+      }
+    },
+    {
+      "id": "fin",
+      "tipo": "fin",
+      "pos": {
+        "x": 1300,
+        "y": 138
+      }
+    },
+    {
+      "id": "n-bloq",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "No seleccionable en venta\n(rechazo de línea).\nLos cambios de stock_actual\nno alteran este estado.",
+      "referencia": "ESP-0001 · ESP-0043 v03.00 · DEC-010",
+      "pos": {
+        "x": 1240,
+        "y": 470
+      }
+    },
+    {
+      "id": "n-agot",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "T4 y T6 no restituyen una\nremesa vencida a la venta.",
+      "referencia": "ESP-0016 · ESP-0043 v03.00 · DEC-008",
+      "pos": {
+        "x": -150,
+        "y": 672
+      }
+    },
+    {
+      "id": "n-disp",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "Regla única del estado:\nDisponible implica stock > 0\n(CHECK en el motor). Todo cambio\nde stock actualiza el estado en\nla misma sentencia\n(ACTUALIZAR_STOCK_LOTE).",
+      "referencia": "DEC-034",
+      "pos": {
+        "x": -190,
+        "y": 90
+      }
+    }
+  ],
+  "aristas": [
+    {
+      "id": "t1",
+      "origen": "inicio",
+      "destino": "disponible",
+      "tipo": "transicion",
+      "etiqueta": "T1 registrarRemesa()",
+      "referencia": "ESP-0041"
+    },
+    {
+      "id": "t2",
+      "origen": "disponible",
+      "destino": "agotado",
+      "tipo": "transicion",
+      "etiqueta": "T2 confirmarVenta() o corregirVenta()\n[stock_actual = 0]",
+      "referencia": "ESP-0001, ESP-0003",
+      "etqDesp": {
+        "x": 0,
+        "y": -120
+      }
+    },
+    {
+      "id": "t5a",
+      "origen": "disponible",
+      "destino": "agotado",
+      "tipo": "transicion",
+      "etiqueta": "T5 darDeBaja()\n[con movimientos]",
+      "referencia": "ESP-0044"
+    },
+    {
+      "id": "t8",
+      "origen": "disponible",
+      "destino": "agotado",
+      "tipo": "transicion",
+      "etiqueta": "T8 completarDevolucion()\n[stock_actual = 0]",
+      "referencia": "ESP-0027",
+      "etqDesp": {
+        "x": 0,
+        "y": 120
+      }
+    },
+    {
+      "id": "t6",
+      "origen": "agotado",
+      "destino": "disponible",
+      "tipo": "transicion",
+      "etiqueta": "T6 recuperarExistencias()\n[stock > 0, no vencida]",
+      "referencia": "ESP-0003, ESP-0004, ESP-0043",
+      "ladoOrigen": "left",
+      "ladoDestino": "left",
+      "etqDesp": {
+        "x": 72,
+        "y": 0
+      }
+    },
+    {
+      "id": "t3",
+      "origen": "disponible",
+      "destino": "bloqueado",
+      "tipo": "transicion",
+      "etiqueta": "T3 registrarAlerta()",
+      "referencia": "ESP-0014",
+      "ladoOrigen": "right",
+      "ladoDestino": "top",
+      "etqDesp": {
+        "x": 80,
+        "y": 83
+      }
+    },
+    {
+      "id": "t4a",
+      "origen": "bloqueado",
+      "destino": "disponible",
+      "tipo": "transicion",
+      "etiqueta": "T4 eliminarAlerta()\n[sin devolución Pendiente, no vencida,\nsin otro retiro, stock > 0]",
+      "referencia": "ESP-0016",
+      "ladoOrigen": "left",
+      "ladoDestino": "right"
+    },
+    {
+      "id": "t4b",
+      "origen": "bloqueado",
+      "destino": "agotado",
+      "tipo": "transicion",
+      "etiqueta": "T4 eliminarAlerta()\n[sin devolución Pendiente, no vencida,\nsin otro retiro, stock = 0]",
+      "referencia": "ESP-0016",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "right",
+      "etqDesp": {
+        "x": 35,
+        "y": -131
+      }
+    },
+    {
+      "id": "t4c",
+      "origen": "bloqueado",
+      "destino": "bloqueado",
+      "tipo": "transicion",
+      "etiqueta": "T4 eliminarAlerta()\n[queda otro retiro vigente]",
+      "referencia": "ESP-0016",
+      "ladoOrigen": "right"
+    },
+    {
+      "id": "t5b",
+      "origen": "bloqueado",
+      "destino": "agotado",
+      "tipo": "transicion",
+      "etiqueta": "T5 darDeBaja()\n[con movimientos]",
+      "referencia": "ESP-0044",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "right",
+      "etqDesp": {
+        "x": 223,
+        "y": -143
+      }
+    },
+    {
+      "id": "t5c",
+      "origen": "agotado",
+      "destino": "agotado",
+      "tipo": "transicion",
+      "etiqueta": "T5 darDeBaja()\n[con movimientos]",
+      "referencia": "ESP-0044",
+      "ladoOrigen": "bottom"
+    },
+    {
+      "id": "t7a",
+      "origen": "disponible",
+      "destino": "fin",
+      "tipo": "transicion",
+      "etiqueta": "T7 darDeBaja()\n[sin movimientos]",
+      "referencia": "ESP-0044",
+      "ladoOrigen": "right",
+      "ladoDestino": "left",
+      "etqDesp": {
+        "x": 0,
+        "y": -22
+      }
+    },
+    {
+      "id": "t7b",
+      "origen": "bloqueado",
+      "destino": "fin",
+      "tipo": "transicion",
+      "etiqueta": "T7 darDeBaja()\n[sin movimientos]",
+      "referencia": "ESP-0044",
+      "ladoOrigen": "top",
+      "ladoDestino": "bottom"
+    },
+    {
+      "id": "nn1",
+      "origen": "n-bloq",
+      "destino": "bloqueado",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn2",
+      "origen": "n-agot",
+      "destino": "agotado",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn3",
+      "origen": "n-disp",
+      "destino": "disponible",
+      "tipo": "nota",
+      "capa": "notas"
+    }
+  ]
+}

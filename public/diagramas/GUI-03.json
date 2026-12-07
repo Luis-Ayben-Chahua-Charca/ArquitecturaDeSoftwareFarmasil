@@ -1,0 +1,254 @@
+{
+  "codigo": "GUI-03",
+  "titulo": "Diálogo común de mantenimiento",
+  "tipo": "grafo",
+  "entregable": "Arquitectura de GUIs",
+  "version": "v01.01",
+  "fuente": "docs/diagramas/plaintext-GUIS/GUI-03_DialogoMantenimiento.puml",
+  "porQue": "Los seis módulos de mantenimiento comparten esta máquina de estados, que define los estados que representa la VistaModelo.",
+  "esencial": "Una sola pantalla (ART-MKP-<MOD>-0001) con cinco estados de interacción: consulta, alta, ficha, edición y modal de baja; la leyenda de roles.",
+  "cabecera": [
+    "GUI-03 Diálogo común dentro de una pantalla de mantenimiento (v01.01, 04/12/2026).",
+    "Máquina de estados de referencia de la GUI para USR, PRV, INV, LOT, PAG y RES. No reemplaza las guardas de cada ESP."
+  ],
+  "capas": {
+    "notas": true,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "pantalla",
+      "tipo": "grupo",
+      "estilo": "estado",
+      "etiqueta": "ART-MKP-<MOD>-0001",
+      "descripcion": "Una pantalla, varios estados de interacción",
+      "pos": {
+        "x": 0,
+        "y": 0
+      },
+      "tam": {
+        "w": 1220,
+        "h": 780
+      }
+    },
+    {
+      "id": "inicio",
+      "tipo": "inicio",
+      "padre": "pantalla",
+      "pos": {
+        "x": 250,
+        "y": 186
+      }
+    },
+    {
+      "id": "consulta",
+      "tipo": "estado",
+      "padre": "pantalla",
+      "etiqueta": "Consulta",
+      "descripcion": "Filtros y resultados",
+      "pos": {
+        "x": 440,
+        "y": 170
+      }
+    },
+    {
+      "id": "alta",
+      "tipo": "estado",
+      "padre": "pantalla",
+      "etiqueta": "Alta en preparación",
+      "descripcion": "Formulario de captura",
+      "pos": {
+        "x": 90,
+        "y": 400
+      }
+    },
+    {
+      "id": "ficha",
+      "tipo": "estado",
+      "padre": "pantalla",
+      "etiqueta": "Registro seleccionado",
+      "descripcion": "Ficha cargada",
+      "pos": {
+        "x": 660,
+        "y": 400
+      }
+    },
+    {
+      "id": "edicion",
+      "tipo": "estado",
+      "padre": "pantalla",
+      "etiqueta": "Edición",
+      "descripcion": "Cambios sin confirmar",
+      "pos": {
+        "x": 400,
+        "y": 620
+      }
+    },
+    {
+      "id": "modal",
+      "tipo": "estado",
+      "padre": "pantalla",
+      "etiqueta": "Confirmación de baja",
+      "descripcion": "Modal de la misma pantalla",
+      "pos": {
+        "x": 900,
+        "y": 620
+      },
+      "color": "#F0F0F0"
+    },
+    {
+      "id": "leyenda",
+      "tipo": "nota",
+      "estilo": "leyenda",
+      "pos": {
+        "x": 0,
+        "y": 820
+      },
+      "partes": [
+        {
+          "texto": "A = Administrador. Altas, modificaciones y bajas de estos seis módulos son de A.\nT solo consulta INV, LOT, PAG y RES. USR y PRV están deshabilitados para T."
+        },
+        {
+          "capa": "detalle",
+          "texto": "Eventos: <MOD>-BTN-CREAR/LEER/ACTUALIZAR/ELIMINAR-<ENTIDAD>;\nGuardar: <MOD>-BTN-CONFIRMAR-ACTUALIZACION.\nModal: <MOD>-MDL-CONFIRMAR-ELIMINACION; Sí/No: <MOD>-BTN-CONFIRMAR-SI/NO.\nLos patrones anteriores se sustituyen por los ID exactos de la guía."
+        },
+        {
+          "texto": "USR: cuenta propia y último administrador. LOT: proveedor, stock y devoluciones.\nRES: baja por desactivación. PRV/PAG/INV: sus guardas y mensajes de la ESP.\nÉxito muestra mensaje y actualiza el listado; rechazo no modifica datos.\nNo se agrega un botón Cancelar edición. Éxito termina la operación, no cierra el módulo."
+        }
+      ]
+    }
+  ],
+  "aristas": [
+    {
+      "id": "t1",
+      "origen": "inicio",
+      "destino": "consulta",
+      "tipo": "transicion",
+      "etiqueta": "abrir módulo [rol autorizado]",
+      "ladoOrigen": "right",
+      "ladoDestino": "left"
+    },
+    {
+      "id": "t2",
+      "origen": "consulta",
+      "destino": "consulta",
+      "tipo": "transicion",
+      "etiqueta": "consultar / resultados",
+      "ladoOrigen": "top"
+    },
+    {
+      "id": "t3",
+      "origen": "consulta",
+      "destino": "alta",
+      "tipo": "transicion",
+      "etiqueta": "preparar alta [A]",
+      "ladoOrigen": "left",
+      "ladoDestino": "top",
+      "etqDesp": {
+        "x": -116,
+        "y": 90
+      }
+    },
+    {
+      "id": "t4",
+      "origen": "alta",
+      "destino": "consulta",
+      "tipo": "transicion",
+      "etiqueta": "crear [válido] / éxito",
+      "ladoOrigen": "right",
+      "ladoDestino": "bottom"
+    },
+    {
+      "id": "t5",
+      "origen": "alta",
+      "destino": "alta",
+      "tipo": "transicion",
+      "etiqueta": "crear [rechazo] / corregir",
+      "ladoOrigen": "left"
+    },
+    {
+      "id": "t6",
+      "origen": "consulta",
+      "destino": "ficha",
+      "tipo": "transicion",
+      "etiqueta": "seleccionar / cargar ficha",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "t7",
+      "origen": "ficha",
+      "destino": "edicion",
+      "tipo": "transicion",
+      "etiqueta": "actualizar [A]",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "t8",
+      "origen": "edicion",
+      "destino": "consulta",
+      "tipo": "transicion",
+      "etiqueta": "guardar [éxito]",
+      "ladoOrigen": "top",
+      "ladoDestino": "bottom",
+      "etqDesp": {
+        "x": 0,
+        "y": 80
+      }
+    },
+    {
+      "id": "t9",
+      "origen": "edicion",
+      "destino": "edicion",
+      "tipo": "transicion",
+      "etiqueta": "guardar [rechazo] / corregir",
+      "ladoOrigen": "bottom"
+    },
+    {
+      "id": "t10",
+      "origen": "ficha",
+      "destino": "modal",
+      "tipo": "transicion",
+      "etiqueta": "baja [A y guardas previas]",
+      "ladoOrigen": "right",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "t11",
+      "origen": "ficha",
+      "destino": "ficha",
+      "tipo": "transicion",
+      "etiqueta": "guarda rechazada / motivo",
+      "ladoOrigen": "left"
+    },
+    {
+      "id": "t12",
+      "origen": "modal",
+      "destino": "ficha",
+      "tipo": "transicion",
+      "etiqueta": "No / cerrar modal",
+      "ladoOrigen": "left",
+      "ladoDestino": "bottom"
+    },
+    {
+      "id": "t13",
+      "origen": "modal",
+      "destino": "consulta",
+      "tipo": "transicion",
+      "etiqueta": "Sí [éxito]",
+      "ladoOrigen": "right",
+      "ladoDestino": "right"
+    },
+    {
+      "id": "t14",
+      "origen": "modal",
+      "destino": "ficha",
+      "tipo": "transicion",
+      "etiqueta": "Sí [rechazo] / motivo",
+      "ladoOrigen": "top",
+      "ladoDestino": "right"
+    }
+  ]
+}

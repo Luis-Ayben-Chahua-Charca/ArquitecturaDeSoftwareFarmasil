@@ -1,0 +1,497 @@
+{
+  "codigo": "AG-N2",
+  "titulo": "Arquitectura genérica de componentes, nivel 2",
+  "tipo": "grafo",
+  "entregable": "Arquitectura genérica",
+  "version": "v2.00",
+  "fuente": "docs/arquitectura/Insumo_Matriz_Interfaces_ArquitecturaGenerica_v2.md (matriz 13×13) y ArquitecturaGenerica_Nivel2.png",
+  "archivoFuente": "AG-N2-matriz.md",
+  "porQue": "Fija los 13 módulos, sus interfaces y las 18 dependencias permitidas. Es lo primero que lee quien implementa un módulo.",
+  "esencial": "Los 13 componentes, las 8 interfaces que alguien consume (círculo junto a su proveedor) y las 18 dependencias de negocio; Usuarios como aspecto transversal que valida roles.",
+  "cabecera": [
+    "Arquitectura genérica de FARMASIL_APP, nivel 2: 13 componentes con sus interfaces (matriz de dependencias v2.00).",
+    "Reconstruida desde la matriz 13×13: el PNG anterior todavía mostraba IMetodosPago e IAlertasVencimiento, que la matriz ya no tiene. Documentación, Alertas, Reportes y Comparación de precios no ofrecen interfaz porque nadie las consume.",
+    "Usuarios es transversal (RNF-0006): VEN, REP, DEV y COT usan ISesion solo para la autoría y el rol; esas cuatro aristas se ven con la capa «Detalle técnico»."
+  ],
+  "capas": {
+    "notas": true,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "app",
+      "tipo": "grupo",
+      "estilo": "rectangulo",
+      "etiqueta": "Farmasil App",
+      "pos": {
+        "x": 0,
+        "y": 0
+      },
+      "tam": {
+        "w": 1640,
+        "h": 900
+      }
+    },
+    {
+      "id": "PRV",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Proveedores (PRV)",
+      "color": "#BFE6F8",
+      "pos": {
+        "x": 40,
+        "y": 90
+      }
+    },
+    {
+      "id": "PAG",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Métodos de Pago (PAG)",
+      "color": "#BFE6F8",
+      "pos": {
+        "x": 560,
+        "y": 50
+      }
+    },
+    {
+      "id": "COT",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Comparación de precios (COT)",
+      "color": "#F7E08A",
+      "pos": {
+        "x": 230,
+        "y": 250
+      }
+    },
+    {
+      "id": "INV",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Inventario (INV)",
+      "color": "#F7E08A",
+      "pos": {
+        "x": 600,
+        "y": 250
+      }
+    },
+    {
+      "id": "RES",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Restricciones de venta (RES)",
+      "color": "#F2B3BC",
+      "pos": {
+        "x": 900,
+        "y": 250
+      }
+    },
+    {
+      "id": "DOC",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Documentación tributaria (DOC)",
+      "color": "#CACAF8",
+      "pos": {
+        "x": 1360,
+        "y": 170
+      }
+    },
+    {
+      "id": "VEN",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Ventas (VEN)",
+      "color": "#C6E5AE",
+      "pos": {
+        "x": 1180,
+        "y": 400
+      }
+    },
+    {
+      "id": "REA",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Reabastecimiento (REA)",
+      "color": "#F7E08A",
+      "pos": {
+        "x": 250,
+        "y": 540
+      }
+    },
+    {
+      "id": "ALV",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Alertas de vencimiento (ALV)",
+      "color": "#F2B3BC",
+      "pos": {
+        "x": 900,
+        "y": 560
+      }
+    },
+    {
+      "id": "LOT",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Lotes (LOT)",
+      "color": "#F7E08A",
+      "pos": {
+        "x": 600,
+        "y": 680
+      }
+    },
+    {
+      "id": "REP",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Reportes de ventas (REP)",
+      "color": "#CACAF8",
+      "pos": {
+        "x": 1380,
+        "y": 640
+      }
+    },
+    {
+      "id": "DEV",
+      "tipo": "componente",
+      "padre": "app",
+      "estereotipo": "component",
+      "etiqueta": "Devoluciones (DEV)",
+      "color": "#C6E5AE",
+      "pos": {
+        "x": 940,
+        "y": 790
+      }
+    },
+    {
+      "id": "IProveedores",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "IProveedores",
+      "pos": {
+        "x": 300,
+        "y": 150
+      }
+    },
+    {
+      "id": "IPagos",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "IPagos",
+      "pos": {
+        "x": 900,
+        "y": 62
+      }
+    },
+    {
+      "id": "IInventario",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "IInventario",
+      "pos": {
+        "x": 665,
+        "y": 400
+      }
+    },
+    {
+      "id": "IRestricciones",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "IRestricciones",
+      "pos": {
+        "x": 1060,
+        "y": 400
+      }
+    },
+    {
+      "id": "ILotes",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "ILotes",
+      "pos": {
+        "x": 800,
+        "y": 600
+      }
+    },
+    {
+      "id": "IVentas",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "IVentas",
+      "pos": {
+        "x": 1470,
+        "y": 420
+      }
+    },
+    {
+      "id": "IDevoluciones",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "IDevoluciones",
+      "pos": {
+        "x": 1000,
+        "y": 700
+      }
+    },
+    {
+      "id": "IReabastecimiento",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "IReabastecimiento",
+      "pos": {
+        "x": 300,
+        "y": 420
+      }
+    },
+    {
+      "id": "USR",
+      "tipo": "componente",
+      "estereotipo": "component",
+      "etiqueta": "Usuarios (USR)",
+      "descripcion": "aspecto transversal",
+      "color": "#FBCB9C",
+      "pos": {
+        "x": 720,
+        "y": 1040
+      }
+    },
+    {
+      "id": "ISesion",
+      "tipo": "interfaz",
+      "padre": "app",
+      "etiqueta": "ISesion",
+      "pos": {
+        "x": 900,
+        "y": 1046
+      }
+    },
+    {
+      "id": "leyenda",
+      "tipo": "nota",
+      "estilo": "leyenda",
+      "capa": "notas",
+      "pos": {
+        "x": 1700,
+        "y": 20
+      },
+      "etiqueta": "Colores por capa de dependencia\nAzul: catálogo base (PAG, PRV)\nAmarillo: inventario físico y abastecimiento\n   (INV, LOT, REA, COT)\nRojo: control de la venta y de los vencimientos\n   (RES, ALV)\nVerde: operación sobre remesas (VEN, DEV)\nMorado: salidas derivadas de las ventas\n   (DOC, REP)\nNaranja: aspecto transversal (USR)\n\nCírculo: interfaz que ofrece el componente\nunido a él. Flecha discontinua: el componente\nde origen usa esa interfaz."
+    }
+  ],
+  "aristas": [
+    {
+      "id": "p1",
+      "origen": "PRV",
+      "destino": "IProveedores",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p2",
+      "origen": "PAG",
+      "destino": "IPagos",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p3",
+      "origen": "INV",
+      "destino": "IInventario",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p4",
+      "origen": "RES",
+      "destino": "IRestricciones",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p5",
+      "origen": "LOT",
+      "destino": "ILotes",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p6",
+      "origen": "VEN",
+      "destino": "IVentas",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p7",
+      "origen": "DEV",
+      "destino": "IDevoluciones",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p8",
+      "origen": "REA",
+      "destino": "IReabastecimiento",
+      "tipo": "enlace"
+    },
+    {
+      "id": "p9",
+      "origen": "USR",
+      "destino": "ISesion",
+      "tipo": "enlace"
+    },
+    {
+      "id": "u10",
+      "origen": "VEN",
+      "destino": "IPagos",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u11",
+      "origen": "VEN",
+      "destino": "IRestricciones",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u12",
+      "origen": "VEN",
+      "destino": "ILotes",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u13",
+      "origen": "INV",
+      "destino": "IProveedores",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u14",
+      "origen": "DOC",
+      "destino": "IVentas",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u15",
+      "origen": "ALV",
+      "destino": "IDevoluciones",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u16",
+      "origen": "ALV",
+      "destino": "ILotes",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u17",
+      "origen": "REP",
+      "destino": "IVentas",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u18",
+      "origen": "DEV",
+      "destino": "IProveedores",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u19",
+      "origen": "DEV",
+      "destino": "ILotes",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u20",
+      "origen": "RES",
+      "destino": "IInventario",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u21",
+      "origen": "LOT",
+      "destino": "IInventario",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u22",
+      "origen": "LOT",
+      "destino": "IProveedores",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u23",
+      "origen": "REA",
+      "destino": "IInventario",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u24",
+      "origen": "REA",
+      "destino": "ILotes",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u25",
+      "origen": "COT",
+      "destino": "IInventario",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u26",
+      "origen": "COT",
+      "destino": "IProveedores",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u27",
+      "origen": "COT",
+      "destino": "IReabastecimiento",
+      "tipo": "dependencia"
+    },
+    {
+      "id": "u28",
+      "origen": "app",
+      "destino": "ISesion",
+      "tipo": "dependencia",
+      "etiqueta": "«valida roles»"
+    },
+    {
+      "id": "u29",
+      "origen": "VEN",
+      "destino": "ISesion",
+      "tipo": "dependencia",
+      "capa": "detalle",
+      "etiqueta": "autoría"
+    },
+    {
+      "id": "u30",
+      "origen": "REP",
+      "destino": "ISesion",
+      "tipo": "dependencia",
+      "capa": "detalle",
+      "etiqueta": "autoría"
+    },
+    {
+      "id": "u31",
+      "origen": "DEV",
+      "destino": "ISesion",
+      "tipo": "dependencia",
+      "capa": "detalle",
+      "etiqueta": "autoría"
+    },
+    {
+      "id": "u32",
+      "origen": "COT",
+      "destino": "ISesion",
+      "tipo": "dependencia",
+      "capa": "detalle",
+      "etiqueta": "autoría"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "codigo": "GUI-01",
+  "titulo": "Navegación global y acceso por rol",
+  "tipo": "grafo",
+  "entregable": "Arquitectura de GUIs",
+  "version": "v01.01",
+  "fuente": "docs/diagramas/plaintext-GUIS/GUI-01_NavegacionGlobalRoles.puml",
+  "porQue": "Ingreso, ventana principal y los dos grupos de destinos, con el código de cada pantalla.",
+  "esencial": "El inicio de sesión, la ventana principal y los dos grupos de destinos (comunes a A y T, exclusivos de A); cada destino lleva el código de su pantalla.",
+  "cabecera": [
+    "GUI-01 Navegación global y acceso por rol (v01.01, 04/12/2026).",
+    "Convención propia de navegación: cajas = destinos; grupos = opciones del menú. Las flechas hacia un grupo resumen la apertura de uno de sus destinos; no son llamadas entre servicios.",
+    "Los mockups de cada pantalla están en el repositorio del proyecto; aquí solo se cita su código."
+  ],
+  "capas": {
+    "notas": false,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "A",
+      "tipo": "actor",
+      "etiqueta": "Dueña",
+      "descripcion": "Administrador (A)",
+      "pos": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "T",
+      "tipo": "actor",
+      "etiqueta": "Técnica",
+      "descripcion": "Tecnico (T)",
+      "pos": {
+        "x": 880,
+        "y": 0
+      }
+    },
+    {
+      "id": "ING",
+      "tipo": "rectangulo",
+      "etiqueta": "Inicio de sesión",
+      "detalle": "USR-FRM-INICIO-SESION",
+      "color": "#FFF8DC",
+      "pos": {
+        "x": 700,
+        "y": 190
+      }
+    },
+    {
+      "id": "MAIN",
+      "tipo": "rectangulo",
+      "etiqueta": "Ventana principal WPF",
+      "descripcion": "Menú de módulos y contenido activo",
+      "pos": {
+        "x": 665,
+        "y": 380
+      }
+    },
+    {
+      "id": "COMUN",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Destinos disponibles para A y T",
+      "pos": {
+        "x": 0,
+        "y": 580
+      },
+      "tam": {
+        "w": 860,
+        "h": 250
+      }
+    },
+    {
+      "id": "VEN",
+      "tipo": "rectangulo",
+      "padre": "COMUN",
+      "etiqueta": "Ventas (VEN)",
+      "descripcion": "ART-MKP-VEN-0001",
+      "pos": {
+        "x": 30,
+        "y": 60
+      }
+    },
+    {
+      "id": "INV",
+      "tipo": "rectangulo",
+      "padre": "COMUN",
+      "etiqueta": "Inventario (INV)",
+      "descripcion": "ART-MKP-INV-0001",
+      "pos": {
+        "x": 235,
+        "y": 60
+      }
+    },
+    {
+      "id": "DOC",
+      "tipo": "rectangulo",
+      "padre": "COMUN",
+      "etiqueta": "Comprobantes (DOC)",
+      "descripcion": "ART-MKP-DOC-0001",
+      "pos": {
+        "x": 440,
+        "y": 60
+      }
+    },
+    {
+      "id": "ALV",
+      "tipo": "rectangulo",
+      "padre": "COMUN",
+      "etiqueta": "Alertas (ALV)",
+      "descripcion": "ART-MKP-ALV-0001",
+      "pos": {
+        "x": 645,
+        "y": 60
+      }
+    },
+    {
+      "id": "PAG",
+      "tipo": "rectangulo",
+      "padre": "COMUN",
+      "etiqueta": "Métodos de Pago (PAG)",
+      "descripcion": "ART-MKP-PAG-0001",
+      "pos": {
+        "x": 30,
+        "y": 150
+      }
+    },
+    {
+      "id": "RES",
+      "tipo": "rectangulo",
+      "padre": "COMUN",
+      "etiqueta": "Restricciones (RES)",
+      "descripcion": "ART-MKP-RES-0001",
+      "pos": {
+        "x": 235,
+        "y": 150
+      }
+    },
+    {
+      "id": "LOT",
+      "tipo": "rectangulo",
+      "padre": "COMUN",
+      "etiqueta": "Lotes (LOT)",
+      "descripcion": "ART-MKP-LOT-0001",
+      "pos": {
+        "x": 440,
+        "y": 150
+      }
+    },
+    {
+      "id": "ADMIN",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Destinos exclusivos de A",
+      "pos": {
+        "x": 920,
+        "y": 580
+      },
+      "tam": {
+        "w": 660,
+        "h": 250
+      }
+    },
+    {
+      "id": "REP",
+      "tipo": "rectangulo",
+      "padre": "ADMIN",
+      "etiqueta": "Reportes (REP)",
+      "descripcion": "ART-MKP-REP-0001",
+      "pos": {
+        "x": 30,
+        "y": 60
+      },
+      "color": "#F0F0F0"
+    },
+    {
+      "id": "DEV",
+      "tipo": "rectangulo",
+      "padre": "ADMIN",
+      "etiqueta": "Devoluciones (DEV)",
+      "descripcion": "ART-MKP-DEV-0001",
+      "pos": {
+        "x": 240,
+        "y": 60
+      },
+      "color": "#F0F0F0"
+    },
+    {
+      "id": "USR",
+      "tipo": "rectangulo",
+      "padre": "ADMIN",
+      "etiqueta": "Usuarios (USR)",
+      "descripcion": "ART-MKP-USR-0001",
+      "pos": {
+        "x": 450,
+        "y": 60
+      },
+      "color": "#F0F0F0"
+    },
+    {
+      "id": "PRV",
+      "tipo": "rectangulo",
+      "padre": "ADMIN",
+      "etiqueta": "Proveedores (PRV)",
+      "descripcion": "ART-MKP-PRV-0001",
+      "pos": {
+        "x": 30,
+        "y": 150
+      },
+      "color": "#F0F0F0"
+    },
+    {
+      "id": "REA",
+      "tipo": "rectangulo",
+      "padre": "ADMIN",
+      "etiqueta": "Reabastecimiento (REA)",
+      "descripcion": "ART-MKP-REA-0001",
+      "pos": {
+        "x": 240,
+        "y": 150
+      },
+      "color": "#F0F0F0"
+    },
+    {
+      "id": "COT",
+      "tipo": "rectangulo",
+      "padre": "ADMIN",
+      "etiqueta": "Cotizaciones (COT)",
+      "descripcion": "ART-MKP-COT-0001",
+      "pos": {
+        "x": 450,
+        "y": 150
+      },
+      "color": "#F0F0F0"
+    },
+    {
+      "id": "leyenda",
+      "tipo": "nota",
+      "estilo": "leyenda",
+      "pos": {
+        "x": 0,
+        "y": 880
+      },
+      "partes": [
+        {
+          "texto": "T: crear/consultar VEN y DOC; consultar/registrar ALV; solo consultar INV, PAG, RES y LOT.\nREP, DEV, USR, PRV, REA y COT permanecen visibles pero deshabilitados para T."
+        },
+        {
+          "capa": "notas",
+          "texto": "Cada destino es una pantalla 0001; sus operaciones no crean pantallas 0002-0004.\nUSR-BTN-CERRAR-SESION cierra la sesión y vuelve al ingreso.\nSin sesión no hay menú.\nEl cambio de módulo mantiene la ventana principal y sustituye su contenido."
+        }
+      ]
+    }
+  ],
+  "aristas": [
+    {
+      "id": "e1",
+      "origen": "A",
+      "destino": "ING",
+      "tipo": "asociacion"
+    },
+    {
+      "id": "e2",
+      "origen": "T",
+      "destino": "ING",
+      "tipo": "asociacion"
+    },
+    {
+      "id": "e3",
+      "origen": "ING",
+      "destino": "MAIN",
+      "tipo": "asociacion",
+      "etiqueta": "credenciales válidas y cuenta activa\n/ establecer sesión y rol",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "e4",
+      "origen": "ING",
+      "destino": "ING",
+      "tipo": "asociacion",
+      "etiqueta": "acceso rechazado\n/ mostrar mensaje",
+      "ladoOrigen": "right"
+    },
+    {
+      "id": "e5",
+      "origen": "MAIN",
+      "destino": "ING",
+      "tipo": "asociacion",
+      "etiqueta": "cerrar sesión\n/ borrar sesión y vaciar menú",
+      "ladoOrigen": "left",
+      "ladoDestino": "left",
+      "etqDesp": {
+        "x": -81,
+        "y": 0
+      }
+    },
+    {
+      "id": "e6",
+      "origen": "MAIN",
+      "destino": "COMUN",
+      "tipo": "asociacion",
+      "etiqueta": "seleccionar destino\n[sesión activa, A o T]",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "e7",
+      "origen": "MAIN",
+      "destino": "ADMIN",
+      "tipo": "asociacion",
+      "etiqueta": "seleccionar destino\n[sesión activa, A]",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    }
+  ]
+}

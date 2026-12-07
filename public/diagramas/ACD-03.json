@@ -1,0 +1,436 @@
+{
+  "codigo": "ACD-03",
+  "titulo": "Matriz de acceso de los módulos al repositorio",
+  "tipo": "tabla",
+  "entregable": "Arquitectura centrada en datos",
+  "version": "v01.00",
+  "fuente": "docs/diagramas/plaintext-CentradaDatos/ACD-03_MatrizAccesoRepositorio.puml",
+  "porQue": "Decide qué consultas puede contener el repositorio de cada módulo: como dueño, a través de una interfaz o como lectura de verificación.",
+  "esencial": "Quién es dueño de cada tabla (el único que la escribe), qué datos ajenos se obtienen por la interfaz del dueño y las pocas lecturas de verificación permitidas.",
+  "cabecera": [
+    "Arquitectura centrada en datos FARMASIL_APP — ACD-03 Matriz de acceso de los módulos al repositorio DB_FARMASIL (nivel 2, v01.00).",
+    "Acceso de cada módulo a cada tabla o vista, extraído de la precondición y el procedimiento de las 52 especificaciones y de RNF-0010 v04.00. C crear, R leer, U actualizar, D eliminar.",
+    "No se incluye la lectura de TBL_USUARIOS por la sesión (transversal, RNF-0006) ni el respaldo, que lee la base completa.",
+    "Con la capa «Referencias», las lecturas de verificación muestran su número de la lista cerrada H1 a H5."
+  ],
+  "capas": {
+    "notas": false,
+    "referencias": false,
+    "detalle": false
+  },
+  "columnas": [
+    {
+      "clave": "USU",
+      "nombre": "TBL_USUARIOS"
+    },
+    {
+      "clave": "PRV",
+      "nombre": "TBL_PROVEEDORES"
+    },
+    {
+      "clave": "MPG",
+      "nombre": "TBL_METODOS_PAGO"
+    },
+    {
+      "clave": "PRO",
+      "nombre": "TBL_PRODUCTOS"
+    },
+    {
+      "clave": "RST",
+      "nombre": "TBL_RESTRICCIONES_VENTA"
+    },
+    {
+      "clave": "LOT",
+      "nombre": "TBL_LOTES"
+    },
+    {
+      "clave": "VSF",
+      "nombre": "VW_STOCK_FISICO"
+    },
+    {
+      "clave": "VSV",
+      "nombre": "VW_STOCK_VENDIBLE"
+    },
+    {
+      "clave": "RVE",
+      "nombre": "TBL_REGISTRO_VENTAS"
+    },
+    {
+      "clave": "DVE",
+      "nombre": "TBL_DETALLE_VENTAS"
+    },
+    {
+      "clave": "CMP",
+      "nombre": "TBL_COMPROBANTES_TRIBUTARIOS"
+    },
+    {
+      "clave": "RPT",
+      "nombre": "TBL_REPORTES_VENTAS"
+    },
+    {
+      "clave": "ODV",
+      "nombre": "TBL_ORDENES_DEVOLUCION"
+    },
+    {
+      "clave": "DDV",
+      "nombre": "TBL_DETALLE_DEVOLUCION"
+    },
+    {
+      "clave": "ALE",
+      "nombre": "TBL_ALERTAS_VENCIMIENTO"
+    },
+    {
+      "clave": "RET",
+      "nombre": "TBL_PRODUCTOS_RETIRADOS"
+    },
+    {
+      "clave": "LRE",
+      "nombre": "TBL_LISTA_REABASTECIMIENTO"
+    },
+    {
+      "clave": "COT",
+      "nombre": "TBL_COTIZACIONES_PROVEEDOR"
+    }
+  ],
+  "filas": [
+    {
+      "modulo": "USR",
+      "nombre": "Usuarios",
+      "celdas": {
+        "USU": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        }
+      }
+    },
+    {
+      "modulo": "VEN",
+      "nombre": "Ventas",
+      "celdas": {
+        "MPG": {
+          "clase": "interfaz",
+          "texto": "R IPagos"
+        },
+        "PRO": {
+          "clase": "interfaz",
+          "texto": "R ILotes"
+        },
+        "RST": {
+          "clase": "interfaz",
+          "texto": "R IRestr."
+        },
+        "LOT": {
+          "clase": "interfaz",
+          "texto": "R U ILotes"
+        },
+        "RVE": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        },
+        "DVE": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        },
+        "CMP": {
+          "clase": "verif",
+          "texto": "R V",
+          "textoRef": "R H1"
+        }
+      }
+    },
+    {
+      "modulo": "INV",
+      "nombre": "Inventario",
+      "celdas": {
+        "PRV": {
+          "clase": "interfaz",
+          "texto": "R IProv."
+        },
+        "PRO": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        },
+        "VSF": {
+          "clase": "verif",
+          "texto": "R V",
+          "textoRef": "R H2"
+        }
+      }
+    },
+    {
+      "modulo": "DOC",
+      "nombre": "Documentación Tributaria",
+      "celdas": {
+        "RVE": {
+          "clase": "interfaz",
+          "texto": "R IVentas"
+        },
+        "CMP": {
+          "clase": "dueno",
+          "texto": "CRU"
+        }
+      }
+    },
+    {
+      "modulo": "ALV",
+      "nombre": "Alertas de Vencimiento",
+      "celdas": {
+        "PRO": {
+          "clase": "interfaz",
+          "texto": "R ILotes"
+        },
+        "LOT": {
+          "clase": "interfaz",
+          "texto": "R U ILotes"
+        },
+        "ODV": {
+          "clase": "interfaz",
+          "texto": "R IDevol."
+        },
+        "DDV": {
+          "clase": "interfaz",
+          "texto": "R IDevol."
+        },
+        "ALE": {
+          "clase": "dueno",
+          "texto": "R"
+        },
+        "RET": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        }
+      }
+    },
+    {
+      "modulo": "ALV·EV",
+      "nombre": "proceso de evaluación de vencimientos",
+      "sub": true,
+      "celdas": {
+        "LOT": {
+          "clase": "interfaz",
+          "texto": "R ILotes"
+        },
+        "ALE": {
+          "clase": "dueno",
+          "texto": "R U"
+        }
+      }
+    },
+    {
+      "modulo": "PAG",
+      "nombre": "Métodos de Pago",
+      "celdas": {
+        "MPG": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        }
+      }
+    },
+    {
+      "modulo": "REP",
+      "nombre": "Reportes de Ventas",
+      "celdas": {
+        "RVE": {
+          "clase": "interfaz",
+          "texto": "R IVentas"
+        },
+        "DVE": {
+          "clase": "interfaz",
+          "texto": "R IVentas"
+        },
+        "RPT": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        }
+      }
+    },
+    {
+      "modulo": "DEV",
+      "nombre": "Devoluciones",
+      "celdas": {
+        "PRV": {
+          "clase": "interfaz",
+          "texto": "R IProv."
+        },
+        "PRO": {
+          "clase": "interfaz",
+          "texto": "R ILotes"
+        },
+        "LOT": {
+          "clase": "interfaz",
+          "texto": "R U ILotes"
+        },
+        "ODV": {
+          "clase": "dueno",
+          "texto": "CRU"
+        },
+        "DDV": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        }
+      }
+    },
+    {
+      "modulo": "RES",
+      "nombre": "Restricciones de Venta",
+      "celdas": {
+        "PRO": {
+          "clase": "interfaz",
+          "texto": "R IInvent."
+        },
+        "RST": {
+          "clase": "dueno",
+          "texto": "CRU"
+        }
+      }
+    },
+    {
+      "modulo": "PRV",
+      "nombre": "Proveedores",
+      "celdas": {
+        "PRV": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        },
+        "ODV": {
+          "clase": "verif",
+          "texto": "R V",
+          "textoRef": "R H4"
+        }
+      }
+    },
+    {
+      "modulo": "LOT",
+      "nombre": "Lotes",
+      "celdas": {
+        "PRV": {
+          "clase": "interfaz",
+          "texto": "R IProv."
+        },
+        "PRO": {
+          "clase": "verif",
+          "texto": "R IInvent. · R V",
+          "textoRef": "R IInvent. · R H5"
+        },
+        "LOT": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        },
+        "VSF": {
+          "clase": "dueno",
+          "texto": "dueño"
+        },
+        "VSV": {
+          "clase": "dueno",
+          "texto": "dueño"
+        },
+        "ODV": {
+          "clase": "verif",
+          "texto": "R V",
+          "textoRef": "R H3"
+        },
+        "DDV": {
+          "clase": "verif",
+          "texto": "R V",
+          "textoRef": "R H3"
+        }
+      }
+    },
+    {
+      "modulo": "REA",
+      "nombre": "Reabastecimiento",
+      "celdas": {
+        "PRO": {
+          "clase": "interfaz",
+          "texto": "R IInvent."
+        },
+        "LRE": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        }
+      }
+    },
+    {
+      "modulo": "REA·GL",
+      "nombre": "proceso de generación de la lista",
+      "sub": true,
+      "celdas": {
+        "PRO": {
+          "clase": "interfaz",
+          "texto": "R IInvent."
+        },
+        "VSV": {
+          "clase": "verif",
+          "texto": "R V",
+          "textoRef": "R H2"
+        },
+        "LRE": {
+          "clase": "dueno",
+          "texto": "C"
+        }
+      }
+    },
+    {
+      "modulo": "COT",
+      "nombre": "Comparación de Precios",
+      "celdas": {
+        "PRV": {
+          "clase": "interfaz",
+          "texto": "R IProv."
+        },
+        "PRO": {
+          "clase": "interfaz",
+          "texto": "R IInvent."
+        },
+        "LRE": {
+          "clase": "interfaz",
+          "texto": "R IReab."
+        },
+        "COT": {
+          "clase": "dueno",
+          "texto": "CRUD"
+        }
+      }
+    }
+  ],
+  "colores": [
+    {
+      "clase": "dueno",
+      "nombre": "dueño",
+      "muestra": "CRUD",
+      "texto": "el módulo dueño opera sobre sus propias tablas; es el único que las escribe",
+      "textoRef": "el módulo dueño opera sobre sus propias tablas; es el único que las escribe (DEC-055)"
+    },
+    {
+      "clase": "interfaz",
+      "nombre": "por la interfaz del dueño",
+      "muestra": "R / U Ixxx",
+      "texto": "el dato de otro módulo se obtiene o se cambia por la interfaz del dueño (arista de la arquitectura genérica)"
+    },
+    {
+      "clase": "verif",
+      "nombre": "lectura de verificación",
+      "muestra": "R V",
+      "muestraRef": "R Hn",
+      "texto": "lectura de verificación sobre una tabla o vista ajena, de solo lectura y sin invocar al dueño",
+      "textoRef": "lectura de verificación sobre una tabla o vista ajena, de solo lectura y sin invocar al dueño: lista cerrada H1 a H5 (DEC-055, DEC-056, DEC-087)"
+    }
+  ],
+  "notas": [
+    {
+      "texto": "Los procesos programados de RNF-0010 pertenecen a un módulo: la evaluación de vencimientos (EV) a Alertas de Vencimiento y la generación de la lista (GL) a Reabastecimiento."
+    },
+    {
+      "texto": "TBL_LOTES solo la escribe Lotes. Ventas, Devoluciones y Alertas le piden descontar, restituir o bloquear una remesa por ILotes, con una regla única para su estado.",
+      "textoRef": "TBL_LOTES solo la escribe Lotes. Ventas, Devoluciones y Alertas le piden descontar, restituir o bloquear una remesa por ILotes, con la regla única de DEC-034."
+    },
+    {
+      "texto": "Lotes lee TBL_PRODUCTOS en solo lectura desde su Persistencia, además de usar IInvent.",
+      "textoRef": "H5: Lotes lee TBL_PRODUCTOS en solo lectura desde su Persistencia (DEC-087). El número se reutilizó: la H5 anterior, de Devoluciones, se retiró con DEC-057."
+    },
+    {
+      "texto": "No se dibuja la resolución del nombre del autor en ESP-0021 y ESP-0023, que es transversal como la sesión.",
+      "textoRef": "No se dibuja la resolución del nombre del autor en ESP-0021 y ESP-0023, que es transversal como la sesión (DEC-059)."
+    }
+  ]
+}

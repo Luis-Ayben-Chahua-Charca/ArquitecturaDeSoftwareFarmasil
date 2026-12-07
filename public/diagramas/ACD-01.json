@@ -1,0 +1,539 @@
+{
+  "codigo": "ACD-01",
+  "titulo": "Repositorio DB_FARMASIL y sus agentes",
+  "tipo": "grafo",
+  "entregable": "Arquitectura centrada en datos",
+  "version": "v01.00",
+  "fuente": "docs/diagramas/plaintext-CentradaDatos/ACD-01_RepositorioAgentes.puml",
+  "porQue": "Explica el estilo dominante: un repositorio compartido más invocación explícita entre módulos.",
+  "esencial": "El repositorio DB_FARMASIL y sus cuatro clases de agentes (interactivos, Usuarios transversal, autónomos y respaldo), con los dos conectores: acceso al repositorio e invocación explícita entre módulos.",
+  "cabecera": [
+    "Arquitectura centrada en datos FARMASIL_APP — ACD-01 Repositorio y agentes (nivel 1, v01.00).",
+    "Estilo repositorio combinado con invocación explícita: los módulos comparten DB_FARMASIL y además se invocan por las 18 dependencias de la arquitectura genérica. Cada tabla la escribe solo su módulo dueño.",
+    "El detalle por tabla está en ACD-03. Con la capa «Referencias» se ven las decisiones y RNF que sustentan cada parte."
+  ],
+  "capas": {
+    "notas": true,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "ACT1",
+      "tipo": "actor",
+      "etiqueta": "Dueña de la farmacia",
+      "descripcion": "«Administrador»",
+      "pos": {
+        "x": 420,
+        "y": 0
+      }
+    },
+    {
+      "id": "ACT2",
+      "tipo": "actor",
+      "etiqueta": "Técnica farmacéutica",
+      "descripcion": "«Tecnico»",
+      "pos": {
+        "x": 760,
+        "y": 0
+      }
+    },
+    {
+      "id": "AI",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Agentes interactivos (los inicia el usuario desde la interfaz WPF)",
+      "pos": {
+        "x": 0,
+        "y": 150
+      },
+      "tam": {
+        "w": 1240,
+        "h": 450
+      }
+    },
+    {
+      "id": "G1",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "padre": "AI",
+      "etiqueta": "Catálogo base",
+      "pos": {
+        "x": 22,
+        "y": 50
+      },
+      "tam": {
+        "w": 370,
+        "h": 120
+      }
+    },
+    {
+      "id": "PAG",
+      "tipo": "componente",
+      "padre": "G1",
+      "etiqueta": "Métodos de Pago\n(PAG)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 20,
+        "y": 48
+      }
+    },
+    {
+      "id": "PRV",
+      "tipo": "componente",
+      "padre": "G1",
+      "etiqueta": "Proveedores\n(PRV)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 195,
+        "y": 48
+      }
+    },
+    {
+      "id": "G2",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "padre": "AI",
+      "etiqueta": "Inventario físico",
+      "pos": {
+        "x": 434,
+        "y": 50
+      },
+      "tam": {
+        "w": 370,
+        "h": 120
+      }
+    },
+    {
+      "id": "INV",
+      "tipo": "componente",
+      "padre": "G2",
+      "etiqueta": "Inventario\n(INV)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 20,
+        "y": 48
+      }
+    },
+    {
+      "id": "LOT",
+      "tipo": "componente",
+      "padre": "G2",
+      "etiqueta": "Lotes\n(LOT)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 195,
+        "y": 48
+      }
+    },
+    {
+      "id": "G3",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "padre": "AI",
+      "etiqueta": "Operación diaria",
+      "pos": {
+        "x": 846,
+        "y": 50
+      },
+      "tam": {
+        "w": 370,
+        "h": 120
+      }
+    },
+    {
+      "id": "VEN",
+      "tipo": "componente",
+      "padre": "G3",
+      "etiqueta": "Ventas\n(VEN)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 20,
+        "y": 48
+      }
+    },
+    {
+      "id": "RES",
+      "tipo": "componente",
+      "padre": "G3",
+      "etiqueta": "Restricciones\nde Venta (RES)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 195,
+        "y": 48
+      }
+    },
+    {
+      "id": "G4",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "padre": "AI",
+      "etiqueta": "Derivados de la operación",
+      "pos": {
+        "x": 22,
+        "y": 190
+      },
+      "tam": {
+        "w": 370,
+        "h": 120
+      }
+    },
+    {
+      "id": "DOC",
+      "tipo": "componente",
+      "padre": "G4",
+      "etiqueta": "Documentación\nTributaria (DOC)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 20,
+        "y": 48
+      }
+    },
+    {
+      "id": "REP",
+      "tipo": "componente",
+      "padre": "G4",
+      "etiqueta": "Reportes\nde Ventas (REP)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 195,
+        "y": 48
+      }
+    },
+    {
+      "id": "G5",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "padre": "AI",
+      "etiqueta": "Gestión de proveedores",
+      "pos": {
+        "x": 434,
+        "y": 190
+      },
+      "tam": {
+        "w": 370,
+        "h": 120
+      }
+    },
+    {
+      "id": "DEV",
+      "tipo": "componente",
+      "padre": "G5",
+      "etiqueta": "Devoluciones\n(DEV)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 20,
+        "y": 48
+      }
+    },
+    {
+      "id": "ALV",
+      "tipo": "componente",
+      "padre": "G5",
+      "etiqueta": "Alertas de\nVencimiento (ALV)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 195,
+        "y": 48
+      }
+    },
+    {
+      "id": "G6",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "padre": "AI",
+      "etiqueta": "Abastecimiento",
+      "pos": {
+        "x": 846,
+        "y": 190
+      },
+      "tam": {
+        "w": 370,
+        "h": 120
+      }
+    },
+    {
+      "id": "REA",
+      "tipo": "componente",
+      "padre": "G6",
+      "etiqueta": "Reabastecimiento\n(REA)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 20,
+        "y": 48
+      }
+    },
+    {
+      "id": "COT",
+      "tipo": "componente",
+      "padre": "G6",
+      "etiqueta": "Comparación de\nPrecios (COT)",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 195,
+        "y": 48
+      }
+    },
+    {
+      "id": "IFZ",
+      "tipo": "rectangulo",
+      "padre": "AI",
+      "etiqueta": "Invocación explícita entre módulos (18 dependencias de la arquitectura genérica)",
+      "descripcion": "IVentas · ILotes · IInventario · IProveedores · IPagos · IRestricciones · IDevoluciones · IReabastecimiento",
+      "color": "#F5F5F5",
+      "pos": {
+        "x": 22,
+        "y": 340
+      }
+    },
+    {
+      "id": "USR",
+      "tipo": "componente",
+      "etiqueta": "Usuarios (USR)",
+      "estereotipo": "agente transversal",
+      "descripcion": "sesión, rol y autoría",
+      "color": "#F5F5F5",
+      "pos": {
+        "x": 1360,
+        "y": 330
+      }
+    },
+    {
+      "id": "AA",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Agentes autónomos (hilo de fondo)",
+      "referencia": "RNF-0010",
+      "pos": {
+        "x": -120,
+        "y": 720
+      },
+      "tam": {
+        "w": 320,
+        "h": 330
+      }
+    },
+    {
+      "id": "EV",
+      "tipo": "componente",
+      "padre": "AA",
+      "etiqueta": "Evaluación de vencimientos",
+      "estereotipo": "proceso programado",
+      "descripcion": "módulo ALV, al iniciar y cada 24 h",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 30,
+        "y": 56
+      }
+    },
+    {
+      "id": "GL",
+      "tipo": "componente",
+      "padre": "AA",
+      "etiqueta": "Generación de la lista\nde reabastecimiento",
+      "estereotipo": "proceso programado",
+      "descripcion": "módulo REA, cada 15 días",
+      "color": "#EDECFB",
+      "pos": {
+        "x": 30,
+        "y": 190
+      }
+    },
+    {
+      "id": "BK",
+      "tipo": "componente",
+      "etiqueta": "Respaldo",
+      "estereotipo": "agente de mantenimiento",
+      "descripcion": "script T-SQL (sqlcmd)\nProgramador de tareas",
+      "color": "#F5F5F5",
+      "pos": {
+        "x": 1360,
+        "y": 820
+      }
+    },
+    {
+      "id": "DB",
+      "tipo": "grupo",
+      "estilo": "basedatos",
+      "estereotipo": "repositorio",
+      "etiqueta": "DB_FARMASIL",
+      "descripcion": "SQL Server 2025 Express\n16 tablas y 2 vistas",
+      "color": "#FFF8DC",
+      "pos": {
+        "x": 300,
+        "y": 720
+      },
+      "tam": {
+        "w": 960,
+        "h": 380
+      }
+    },
+    {
+      "id": "Z1",
+      "tipo": "rectangulo",
+      "padre": "DB",
+      "etiqueta": "Catálogos",
+      "descripcion": "USUARIOS · PROVEEDORES\nMETODOS_PAGO · PRODUCTOS\nRESTRICCIONES_VENTA",
+      "pos": {
+        "x": 30,
+        "y": 110
+      }
+    },
+    {
+      "id": "Z2",
+      "tipo": "rectangulo",
+      "padre": "DB",
+      "etiqueta": "Existencias (Lotes)",
+      "descripcion": "LOTES\nVW_STOCK_FISICO · VW_STOCK_VENDIBLE",
+      "pos": {
+        "x": 290,
+        "y": 110
+      },
+      "color": "#FFE4E1"
+    },
+    {
+      "id": "Z3",
+      "tipo": "rectangulo",
+      "padre": "DB",
+      "etiqueta": "Transacciones",
+      "descripcion": "REGISTRO_VENTAS · DETALLE_VENTAS\nCOMPROBANTES_TRIBUTARIOS\nORDENES_DEVOLUCION · DETALLE_DEVOLUCION",
+      "pos": {
+        "x": 590,
+        "y": 110
+      }
+    },
+    {
+      "id": "Z4",
+      "tipo": "rectangulo",
+      "padre": "DB",
+      "etiqueta": "Control y salidas",
+      "descripcion": "ALERTAS_VENCIMIENTO · PRODUCTOS_RETIRADOS\nREPORTES_VENTAS · LISTA_REABASTECIMIENTO\nCOTIZACIONES_PROVEEDOR",
+      "pos": {
+        "x": 30,
+        "y": 240
+      }
+    },
+    {
+      "id": "Z5",
+      "tipo": "rectangulo",
+      "padre": "DB",
+      "etiqueta": "Reglas del repositorio",
+      "descripcion": "PK · FK NO ACTION · CHECK\nUNIQUE · índices únicos filtrados",
+      "pos": {
+        "x": 420,
+        "y": 240
+      },
+      "color": "#F5F5F5"
+    },
+    {
+      "id": "N1",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "Repositorio pasivo y único: las 16 tablas viven\nen un solo nodo y operan sin internet.\nLo usa una persona a la vez; la única\nconcurrencia es la de los dos procesos\nprogramados, que el motor resuelve con\ntransacciones y restricciones UNIQUE.",
+      "referencia": "RNF-0007 · RNF-0001 · RNF-0003 · DEC-020",
+      "pos": {
+        "x": 1340,
+        "y": 1000
+      }
+    },
+    {
+      "id": "N2",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "Dos conectores conviven:\n- invocación explícita entre módulos por las\n  18 dependencias de la arquitectura genérica\n  (por ejemplo, Ventas pide a Lotes la remesa\n  FEFO y el descuento de stock con ILotes);\n- acceso al repositorio compartido: cada módulo\n  escribe solo sus tablas; un dato ajeno lo\n  obtiene por la interfaz del dueño, salvo las\n  lecturas de verificación.\nEl detalle por tabla está en ACD-03.",
+      "referencia": "H1-H4 · DEC-055",
+      "pos": {
+        "x": -420,
+        "y": 150
+      }
+    }
+  ],
+  "aristas": [
+    {
+      "id": "e1",
+      "origen": "ACT1",
+      "destino": "AI",
+      "tipo": "asociacion"
+    },
+    {
+      "id": "e2",
+      "origen": "ACT2",
+      "destino": "AI",
+      "tipo": "asociacion"
+    },
+    {
+      "id": "e3",
+      "origen": "ACT1",
+      "destino": "USR",
+      "tipo": "dependencia",
+      "etiqueta": "inicia sesión",
+      "ladoOrigen": "right",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "e4",
+      "origen": "ACT2",
+      "destino": "USR",
+      "tipo": "dependencia",
+      "etiqueta": "inicia sesión",
+      "ladoOrigen": "right",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "e5",
+      "origen": "USR",
+      "destino": "AI",
+      "tipo": "enlaceDiscontinuo",
+      "etiqueta": "sesión activa y\nautoría (id_usuario)",
+      "ladoOrigen": "left",
+      "ladoDestino": "right"
+    },
+    {
+      "id": "e6",
+      "origen": "AI",
+      "destino": "DB",
+      "tipo": "fuerte",
+      "etiqueta": "cada módulo escribe sus tablas;\nlee las ajenas por interfaz o\npara verificar",
+      "referencia": "H1-H4 · DEC-055",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "e7",
+      "origen": "USR",
+      "destino": "DB",
+      "tipo": "asociacion",
+      "etiqueta": "lee / escribe\nTBL_USUARIOS",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "e8",
+      "origen": "AA",
+      "destino": "DB",
+      "tipo": "fuerte",
+      "etiqueta": "lee / escribe",
+      "ladoOrigen": "right",
+      "ladoDestino": "left"
+    },
+    {
+      "id": "e9",
+      "origen": "BK",
+      "destino": "DB",
+      "tipo": "asociacion",
+      "etiqueta": "BACKUP DATABASE\n(lectura completa)",
+      "ladoOrigen": "left",
+      "ladoDestino": "right"
+    },
+    {
+      "id": "e10",
+      "origen": "EV",
+      "destino": "AI",
+      "tipo": "dependencia",
+      "etiqueta": "evento «aviso de vencimientos»\n(invocación implícita sin buffer)",
+      "referencia": "DEC-021",
+      "ladoOrigen": "top",
+      "ladoDestino": "bottom"
+    }
+  ]
+}

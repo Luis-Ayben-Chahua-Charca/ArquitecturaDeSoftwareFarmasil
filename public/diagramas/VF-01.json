@@ -1,0 +1,220 @@
+{
+  "codigo": "VF-01",
+  "titulo": "Despliegue",
+  "tipo": "grafo",
+  "entregable": "Vista física",
+  "version": "v01.00",
+  "fuente": "docs/diagramas/plaintext-VistaFisica/VF-01_Despliegue.puml",
+  "porQue": "Un solo equipo con la aplicación autocontenida, SQL Server Express como servicio y el respaldo fuera del equipo.",
+  "esencial": "El PC de la farmacia con tres entornos de ejecución (.NET 10, SQL Server Express y el Programador de tareas), la comunicación por memoria compartida y el respaldo en almacenamiento externo.",
+  "cabecera": [
+    "VF-01 Diagrama de despliegue de FarmasilApp (vista física, v01.00).",
+    "Con la capa «Referencias» se ven los RNF que justifican cada decisión; con «Detalle técnico», la configuración de red si se habilitara TCP/IP."
+  ],
+  "capas": {
+    "notas": true,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "pc",
+      "tipo": "grupo",
+      "estilo": "nodo",
+      "estereotipo": "device",
+      "etiqueta": "PC de la farmacia",
+      "descripcion": "Windows 11 | Intel Core i5-12500 | 16 GB RAM | 1 TB",
+      "pos": {
+        "x": 0,
+        "y": 0
+      },
+      "tam": {
+        "w": 1000,
+        "h": 580
+      }
+    },
+    {
+      "id": "rt",
+      "tipo": "grupo",
+      "estilo": "nodo",
+      "padre": "pc",
+      "estereotipo": "executionEnvironment",
+      "etiqueta": ".NET 10 (LTS) win-x64",
+      "descripcion": "incluido en el paquete (publicación autocontenida,\nsin recorte de ensamblados)",
+      "pos": {
+        "x": 24,
+        "y": 76
+      },
+      "tam": {
+        "w": 440,
+        "h": 470
+      }
+    },
+    {
+      "id": "app",
+      "tipo": "artefacto",
+      "padre": "rt",
+      "etiqueta": "FarmasilApp.exe",
+      "descripcion": "(proceso único WPF)",
+      "pos": {
+        "x": 120,
+        "y": 96
+      }
+    },
+    {
+      "id": "n-app",
+      "tipo": "nota",
+      "padre": "rt",
+      "capa": "notas",
+      "etiqueta": "Capas lógicas dentro del mismo proceso:\n- Presentación (Vistas y VistaModelos, MVVM)\n- Lógica de negocio (servicios de los 13 módulos)\n- Acceso a datos (repositorios y unidad de trabajo)\nHilo de fondo: procesos programados",
+      "referencia": "RNF-0010",
+      "pos": {
+        "x": 40,
+        "y": 250
+      }
+    },
+    {
+      "id": "dbe",
+      "tipo": "grupo",
+      "estilo": "nodo",
+      "padre": "pc",
+      "estereotipo": "executionEnvironment",
+      "etiqueta": "SQL Server 2025 Express",
+      "descripcion": "servicio de Windows, instancia SQLEXPRESS",
+      "pos": {
+        "x": 560,
+        "y": 76
+      },
+      "tam": {
+        "w": 400,
+        "h": 210
+      }
+    },
+    {
+      "id": "db",
+      "tipo": "cilindro",
+      "padre": "dbe",
+      "etiqueta": "DB_FARMASIL",
+      "descripcion": "(16 tablas)\n.mdf / .ldf",
+      "pos": {
+        "x": 135,
+        "y": 80
+      }
+    },
+    {
+      "id": "ts",
+      "tipo": "grupo",
+      "estilo": "nodo",
+      "padre": "pc",
+      "estereotipo": "executionEnvironment",
+      "etiqueta": "Programador de tareas de Windows",
+      "pos": {
+        "x": 560,
+        "y": 360
+      },
+      "tam": {
+        "w": 400,
+        "h": 186
+      }
+    },
+    {
+      "id": "bk",
+      "tipo": "artefacto",
+      "padre": "ts",
+      "etiqueta": "Script T-SQL de respaldo",
+      "descripcion": "(sqlcmd)",
+      "pos": {
+        "x": 110,
+        "y": 70
+      }
+    },
+    {
+      "id": "ext",
+      "tipo": "grupo",
+      "estilo": "nodo",
+      "estereotipo": "device",
+      "etiqueta": "Almacenamiento de respaldo",
+      "descripcion": "externo al equipo",
+      "referencia": "RNF-0004 · RNF-0009",
+      "pos": {
+        "x": 560,
+        "y": 680
+      },
+      "tam": {
+        "w": 400,
+        "h": 180
+      }
+    },
+    {
+      "id": "bak",
+      "tipo": "artefacto",
+      "padre": "ext",
+      "etiqueta": "DB_FARMASIL.bak",
+      "descripcion": "(copias periódicas)",
+      "pos": {
+        "x": 125,
+        "y": 80
+      }
+    },
+    {
+      "id": "n-pc",
+      "tipo": "nota",
+      "referencia": "RNF-0001 · RNF-0007",
+      "pos": {
+        "x": 1060,
+        "y": 30
+      },
+      "partes": [
+        {
+          "texto": "Sin servidores separados ni dependencia\nde internet para operar.\nUn solo equipo, un usuario a la vez."
+        },
+        {
+          "capa": "detalle",
+          "texto": "Si se habilitara TCP/IP: puerto dinámico de la\ninstancia con nombre; UDP 1434 (SQL Server Browser)."
+        }
+      ]
+    }
+  ],
+  "aristas": [
+    {
+      "id": "e1",
+      "origen": "app",
+      "destino": "db",
+      "tipo": "enlace",
+      "etiqueta": "«shared memory»\nsin puerto de red",
+      "ladoOrigen": "right",
+      "ladoDestino": "left"
+    },
+    {
+      "id": "e2",
+      "origen": "bk",
+      "destino": "db",
+      "tipo": "enlace",
+      "etiqueta": "«shared memory»",
+      "ladoOrigen": "top",
+      "ladoDestino": "bottom"
+    },
+    {
+      "id": "e3",
+      "origen": "bk",
+      "destino": "bak",
+      "tipo": "asociacion",
+      "etiqueta": "«archivo .bak»",
+      "ladoOrigen": "bottom",
+      "ladoDestino": "top"
+    },
+    {
+      "id": "nn1",
+      "origen": "n-app",
+      "destino": "app",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn2",
+      "origen": "n-pc",
+      "destino": "pc",
+      "tipo": "nota"
+    }
+  ]
+}

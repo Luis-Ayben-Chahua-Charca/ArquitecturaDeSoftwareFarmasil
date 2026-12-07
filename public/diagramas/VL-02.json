@@ -1,0 +1,898 @@
+{
+  "codigo": "VL-02",
+  "titulo": "Modelo de dominio",
+  "tipo": "grafo",
+  "direccion": "RIGHT",
+  "entregable": "Vista lógica",
+  "version": "v02.00",
+  "fuente": "docs/diagramas/plaintext-VistaLogica/VL-02_ModeloDominio.puml",
+  "porQue": "Separa el medicamento (Producto) de sus remesas (Lote) y muestra las entidades del dominio con el módulo dueño de cada una.",
+  "esencial": "Las 15 clases con sus atributos y operaciones, agrupadas por módulo; las dos composiciones cabecera-detalle y las asociaciones navegables con su multiplicidad.",
+  "cabecera": [
+    "Vista lógica FARMASIL_APP — Diagrama de clases del dominio (v02.00, 08/11/2026).",
+    "Navegabilidad: cada asociación se recorre solo en el sentido de la dependencia entre paquetes (el dependiente conoce al proveedor, nunca al revés).",
+    "Con la capa «Notas» se ven las responsabilidades de cada clase, las restricciones {…} y la nota de mecanismos comunes."
+  ],
+  "capas": {
+    "notas": false,
+    "referencias": false,
+    "detalle": false
+  },
+  "nodos": [
+    {
+      "id": "p1",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "MetodosPago (PAG)",
+      "pos": {
+        "x": 1230,
+        "y": 1124
+      },
+      "tam": {
+        "w": 272,
+        "h": 158
+      }
+    },
+    {
+      "id": "MetodoPago",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "MetodoPago",
+      "estereotipo": "entity, desactivable",
+      "padre": "p1",
+      "secciones": [
+        {
+          "lineas": [
+            "- idMetodoPago : int",
+            "- nombreMetodo : string {unique}"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p2",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Proveedores (PRV)",
+      "pos": {
+        "x": 2143,
+        "y": 527
+      },
+      "tam": {
+        "w": 292,
+        "h": 191
+      }
+    },
+    {
+      "id": "Proveedor",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "Proveedor",
+      "estereotipo": "entity, desactivable",
+      "padre": "p2",
+      "secciones": [
+        {
+          "lineas": [
+            "- idProveedor : int",
+            "- ruc : string {unique, 11 dígitos}",
+            "- razonSocial : string",
+            "- telefono : string [0..1]"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p3",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Inventario (INV)",
+      "pos": {
+        "x": 1707,
+        "y": 871
+      },
+      "tam": {
+        "w": 362,
+        "h": 252
+      }
+    },
+    {
+      "id": "Producto",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "Producto",
+      "estereotipo": "entity",
+      "padre": "p3",
+      "secciones": [
+        {
+          "lineas": [
+            "- idProducto : int",
+            "- nombre : string",
+            "- accionTerapeutica : string",
+            "- precioVenta : decimal",
+            "- estadoProducto : EstadoProducto = Disponible",
+            "- stockMinimo : int = 0"
+          ]
+        },
+        {
+          "lineas": [
+            "+ descontinuar() : void"
+          ]
+        },
+        {
+          "capa": "notas",
+          "lineas": [
+            "Responsabilidades:",
+            "Catálogo del medicamento; no",
+            "conoce sus remesas ni su stock"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p4",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Lotes (LOT)",
+      "pos": {
+        "x": 1267,
+        "y": 482
+      },
+      "tam": {
+        "w": 311,
+        "h": 351
+      }
+    },
+    {
+      "id": "Lote",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "Lote",
+      "estereotipo": "entity",
+      "padre": "p4",
+      "secciones": [
+        {
+          "lineas": [
+            "- idLote : int",
+            "- numeroLote : string",
+            "- fechaVencimiento : DateOnly",
+            "- stockActual : int",
+            "- estadoLote : EstadoLote = Disponible",
+            "- fechaIngreso : DateOnly"
+          ]
+        },
+        {
+          "lineas": [
+            "+ descontar(cantidad : int) : void",
+            "+ restituir(cantidad : int) : void",
+            "+ bloquear() : void",
+            "+ desbloquear(hoy : DateOnly) : void",
+            "+ darDeBajaLogica() : void",
+            "+ estaVencido(hoy : DateOnly) : bool",
+            "+ esVendible(hoy : DateOnly) : bool"
+          ]
+        },
+        {
+          "capa": "notas",
+          "lineas": [
+            "Responsabilidades:",
+            "Existencias reales y vencimiento de una",
+            "remesa; criterio FEFO (ESP-0001, 0041-0044)"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p5",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Ventas (VEN)",
+      "pos": {
+        "x": 442,
+        "y": 1025
+      },
+      "tam": {
+        "w": 714,
+        "h": 236
+      }
+    },
+    {
+      "id": "Venta",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "Venta",
+      "estereotipo": "entity, auditable",
+      "padre": "p5",
+      "secciones": [
+        {
+          "lineas": [
+            "- idVenta : int",
+            "- fechaHora : DateTime",
+            "- montoTotal : decimal"
+          ]
+        },
+        {
+          "lineas": [
+            "+ agregarLinea(lote : Lote, cantidad : int, precio : decimal) : void",
+            "+ calcularMontoTotal() : decimal"
+          ]
+        },
+        {
+          "capa": "notas",
+          "lineas": [
+            "Responsabilidades:",
+            "Registrar la venta de varias líneas",
+            "en una sola transacción (ESP-0001)"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 63
+      }
+    },
+    {
+      "id": "DetalleVenta",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "DetalleVenta",
+      "estereotipo": "entity",
+      "padre": "p5",
+      "secciones": [
+        {
+          "lineas": [
+            "- idDetalleVenta : int",
+            "- cantidad : int",
+            "- precioUnitario : decimal"
+          ]
+        },
+        {
+          "lineas": [
+            "+ subtotal() : decimal"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 502,
+        "y": 46
+      }
+    },
+    {
+      "id": "p6",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "RestriccionesVenta (RES)",
+      "pos": {
+        "x": 1341,
+        "y": 869
+      },
+      "tam": {
+        "w": 292,
+        "h": 219
+      }
+    },
+    {
+      "id": "RestriccionVenta",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "RestriccionVenta",
+      "estereotipo": "entity, desactivable",
+      "padre": "p6",
+      "secciones": [
+        {
+          "lineas": [
+            "- idRestriccion : int",
+            "- condicionCliente : string",
+            "- tipoRestriccion : TipoRestriccion",
+            "- motivoAdvertencia : string"
+          ]
+        },
+        {
+          "lineas": [
+            "+ esBloqueante() : bool"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p7",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "DocumentacionTributaria (DOC)",
+      "pos": {
+        "x": 12,
+        "y": 1025
+      },
+      "tam": {
+        "w": 356,
+        "h": 252
+      }
+    },
+    {
+      "id": "ComprobanteTributario",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "ComprobanteTributario",
+      "estereotipo": "entity",
+      "padre": "p7",
+      "secciones": [
+        {
+          "lineas": [
+            "- idComprobante : int",
+            "- numeroComprobante : string {unique}",
+            "- tipoComprobante : TipoComprobante",
+            "- fechaEmision : DateOnly",
+            "- estadoDocumento : EstadoDocumento = Emitido"
+          ]
+        },
+        {
+          "lineas": [
+            "+ anular() : void",
+            "+ esModificable() : bool"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p8",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "ReportesVentas (REP)",
+      "pos": {
+        "x": 70,
+        "y": 1313
+      },
+      "tam": {
+        "w": 246,
+        "h": 257
+      }
+    },
+    {
+      "id": "ReporteVentas",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "ReporteVentas",
+      "estereotipo": "entity",
+      "padre": "p8",
+      "secciones": [
+        {
+          "lineas": [
+            "- idReporte : int",
+            "- tipoReporte : string",
+            "- formato : FormatoReporte",
+            "- fechaInicio : DateOnly",
+            "- fechaFin : DateOnly",
+            "- totalRecaudado : decimal",
+            "- fechaGeneracion : DateTime",
+            "- rutaArchivo : string"
+          ]
+        },
+        {
+          "capa": "notas",
+          "lineas": [
+            "Responsabilidades:",
+            "Índice de reportes generados; sin",
+            "referencias a otras entidades (log)"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p9",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Devoluciones (DEV)",
+      "pos": {
+        "x": 571,
+        "y": 12
+      },
+      "tam": {
+        "w": 585,
+        "h": 285
+      }
+    },
+    {
+      "id": "OrdenDevolucion",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "OrdenDevolucion",
+      "estereotipo": "entity, auditable",
+      "padre": "p9",
+      "secciones": [
+        {
+          "lineas": [
+            "- idDevolucion : int",
+            "- fechaCreacion : DateOnly",
+            "- motivoDevolucion : MotivoDevolucion",
+            "- comentario : string [0..1]",
+            "- estadoOrden : EstadoOrden = Pendiente"
+          ]
+        },
+        {
+          "lineas": [
+            "+ agregarLinea(lote : Lote, cantidad : int) : void",
+            "+ completar() : void",
+            "+ eliminar() : void",
+            "+ esModificable() : bool"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "DetalleDevolucion",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "DetalleDevolucion",
+      "estereotipo": "entity",
+      "padre": "p9",
+      "secciones": [
+        {
+          "lineas": [
+            "- idDetalleDev : int",
+            "- cantidadDevolver : int"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 386,
+        "y": 146
+      }
+    },
+    {
+      "id": "p10",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "AlertasVencimiento (ALV)",
+      "pos": {
+        "x": 781,
+        "y": 333
+      },
+      "tam": {
+        "w": 375,
+        "h": 445
+      }
+    },
+    {
+      "id": "ReglaAlertaVencimiento",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "ReglaAlertaVencimiento",
+      "estereotipo": "entity",
+      "padre": "p10",
+      "secciones": [
+        {
+          "lineas": [
+            "- idAlerta : int",
+            "- descripcion : string",
+            "- umbralMeses : int = 2",
+            "- estado : EstadoRegistro",
+            "- fechaUltimaVerif : DateTime [0..1]"
+          ]
+        },
+        {
+          "lineas": [
+            "+ fechaLimite(hoy : DateOnly) : DateOnly",
+            "+ registrarVerificacion(ahora : DateTime) : void"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "ProductoRetirado",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "ProductoRetirado",
+      "estereotipo": "entity",
+      "padre": "p10",
+      "secciones": [
+        {
+          "lineas": [
+            "- idRetiro : int",
+            "- nombreProducto : string",
+            "- numeroLote : string",
+            "- fechaVencimiento : DateOnly",
+            "- esLoteDefectuoso : bool = false",
+            "- alertaDigemid : string [0..1]",
+            "- fechaRegistro : DateOnly"
+          ]
+        },
+        {
+          "capa": "notas",
+          "lineas": [
+            "Responsabilidades:",
+            "Histórico del retiro; conserva copias",
+            "de texto aunque la remesa se elimine"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 118,
+        "y": 250
+      }
+    },
+    {
+      "id": "p11",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "Reabastecimiento (REA)",
+      "pos": {
+        "x": 1271,
+        "y": 1318
+      },
+      "tam": {
+        "w": 362,
+        "h": 219
+      }
+    },
+    {
+      "id": "ItemReabastecimiento",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "ItemReabastecimiento",
+      "estereotipo": "entity",
+      "padre": "p11",
+      "secciones": [
+        {
+          "lineas": [
+            "- idReabastecimiento : int",
+            "- origen : OrigenReabastecimiento = Automatico",
+            "- prioridad : Prioridad = Normal",
+            "- fechaInclusion : DateOnly"
+          ]
+        },
+        {
+          "lineas": [
+            "+ cambiarPrioridad(p : Prioridad) : void"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "p12",
+      "tipo": "grupo",
+      "estilo": "paquete",
+      "etiqueta": "ComparacionPrecios (COT)",
+      "pos": {
+        "x": 1225,
+        "y": 1573
+      },
+      "tam": {
+        "w": 408,
+        "h": 219
+      }
+    },
+    {
+      "id": "CotizacionProveedor",
+      "tipo": "clase",
+      "variante": "clase",
+      "etiqueta": "CotizacionProveedor",
+      "estereotipo": "entity, auditable",
+      "padre": "p12",
+      "secciones": [
+        {
+          "lineas": [
+            "- idCotizacion : int",
+            "- precioCotizado : decimal",
+            "- fechaCotizacion : DateOnly",
+            "- promocion : string [0..1]"
+          ]
+        },
+        {
+          "lineas": [
+            "+ esMasRecienteQue(otra : CotizacionProveedor) : bool"
+          ]
+        }
+      ],
+      "pos": {
+        "x": 22,
+        "y": 46
+      }
+    },
+    {
+      "id": "n1",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "Mecanismos comunes (detalle en VL-03)\n«desactivable»: hereda de RegistroDesactivable (estado Activo/Inactivo)\n«auditable»: realiza IAuditable (registradoPor : Usuario, RNF-0006)\nTipos enumerados (EstadoLote, TipoComprobante, ...): ver VL-03",
+      "estilo": "leyenda",
+      "pos": {
+        "x": 2525,
+        "y": 985
+      }
+    },
+    {
+      "id": "n2",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "{stockActual >= 0}\n{unique (medicamento, numeroLote)}\n{al registrar: stockActual > 0}\n{desbloquear solo si no estaVencido(hoy)}\n{estadoLote = Disponible implica stockActual > 0\n (CHECK en el motor, sin valor inicial de stock)}\n{regla única del estado (DEC-034): Disponible con\n stock 0 pasa a Agotado; Agotado con stock > 0 y no\n vencida pasa a Disponible; Bloqueado solo cambia\n por alertas y devoluciones}\n{stock y estado se fijan en una sola sentencia}",
+      "pos": {
+        "x": 2525,
+        "y": 288
+      }
+    },
+    {
+      "id": "n3",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "{montoTotal = líneas->sum(cantidad * precioUnitario)}\n{cada línea: remesaVendida.esVendible(hoy)\n (medicamento y remesa Disponible, stock > 0,\n no vencida) y cantidad <= remesaVendida.stockActual}\n{una remesa aparece una sola vez por venta;\n si se repite, se acumula la cantidad}\n{se evalúan todas las restricciones activas\n del medicamento (ESP-0001)}",
+      "pos": {
+        "x": 2525,
+        "y": 727
+      }
+    },
+    {
+      "id": "n4",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "{por cada Venta, a lo sumo un\n comprobante con estadoDocumento = Emitido}\n{Anulado no es modificable (ESP-0011)}",
+      "pos": {
+        "x": 2525,
+        "y": 633
+      }
+    },
+    {
+      "id": "n5",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "{motivo = PorDepuracionDeError implica comentario no vacío}\n{cada línea: remesaDevuelta.entregadoPor = remitidaA}\n{remitidaA es de solo lectura una vez registrada}\n{una remesa aparece una sola vez por orden}\n{estadoOrden <> Eliminada implica líneas->notEmpty()}\n{eliminar(): borra las líneas y marca Eliminada (ESP-0028)}\n{completar(): cada línea cantidadDevolver\n <= remesaDevuelta.stockActual (ESP-0027)}\n{Completada no es modificable ni eliminable (ESP-0027, 0028)}",
+      "pos": {
+        "x": 2525,
+        "y": 12
+      }
+    },
+    {
+      "id": "n6",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "{unique (aReabastecer)}: un medicamento\nfigura a lo sumo una vez en la lista",
+      "pos": {
+        "x": 2525,
+        "y": 908
+      }
+    },
+    {
+      "id": "n7",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "remesaRetirada queda nula si la remesa\nse elimina (ON DELETE SET NULL)\nLa remesa de un retiro no se modifica\n(DEC-035); una remesa admite varios retiros",
+      "pos": {
+        "x": 2525,
+        "y": 521
+      }
+    },
+    {
+      "id": "n8",
+      "tipo": "nota",
+      "capa": "notas",
+      "etiqueta": "{a lo sumo una regla con estado = Activo}\nfechaUltimaVerif nula = todavía no evaluada",
+      "pos": {
+        "x": 2525,
+        "y": 211
+      }
+    }
+  ],
+  "aristas": [
+    {
+      "id": "r1",
+      "origen": "Venta",
+      "destino": "DetalleVenta",
+      "tipo": "composicion",
+      "etiqueta": "líneas",
+      "etqOrigen": "1",
+      "etqDestino": "1..*"
+    },
+    {
+      "id": "r2",
+      "origen": "OrdenDevolucion",
+      "destino": "DetalleDevolucion",
+      "tipo": "composicion",
+      "etiqueta": "líneas",
+      "etqOrigen": "1",
+      "etqDestino": "0..*"
+    },
+    {
+      "id": "r3",
+      "origen": "Venta",
+      "destino": "MetodoPago",
+      "tipo": "asociacion",
+      "etiqueta": "pagadaCon",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r4",
+      "origen": "DetalleVenta",
+      "destino": "Lote",
+      "tipo": "asociacion",
+      "etiqueta": "remesaVendida",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r5",
+      "origen": "ComprobanteTributario",
+      "destino": "Venta",
+      "tipo": "asociacion",
+      "etiqueta": "documenta",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r6",
+      "origen": "Lote",
+      "destino": "Producto",
+      "tipo": "asociacion",
+      "etiqueta": "medicamento",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r7",
+      "origen": "Lote",
+      "destino": "Proveedor",
+      "tipo": "asociacion",
+      "etiqueta": "entregadoPor",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r8",
+      "origen": "Producto",
+      "destino": "Proveedor",
+      "tipo": "asociacion",
+      "etiqueta": "proveedorHabitual",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r9",
+      "origen": "RestriccionVenta",
+      "destino": "Producto",
+      "tipo": "asociacion",
+      "etiqueta": "aplicaA",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r10",
+      "origen": "OrdenDevolucion",
+      "destino": "Proveedor",
+      "tipo": "asociacion",
+      "etiqueta": "remitidaA",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r11",
+      "origen": "DetalleDevolucion",
+      "destino": "Lote",
+      "tipo": "asociacion",
+      "etiqueta": "remesaDevuelta",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r12",
+      "origen": "ProductoRetirado",
+      "destino": "Lote",
+      "tipo": "asociacion",
+      "etiqueta": "remesaRetirada",
+      "etqOrigen": "0..*",
+      "etqDestino": "0..1"
+    },
+    {
+      "id": "r13",
+      "origen": "ItemReabastecimiento",
+      "destino": "Producto",
+      "tipo": "asociacion",
+      "etiqueta": "aReabastecer",
+      "etqOrigen": "0..1",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r14",
+      "origen": "CotizacionProveedor",
+      "destino": "Producto",
+      "tipo": "asociacion",
+      "etiqueta": "cotiza",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "r15",
+      "origen": "CotizacionProveedor",
+      "destino": "Proveedor",
+      "tipo": "asociacion",
+      "etiqueta": "ofrecidaPor",
+      "etqOrigen": "0..*",
+      "etqDestino": "1"
+    },
+    {
+      "id": "nn2",
+      "origen": "n2",
+      "destino": "Lote",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn3",
+      "origen": "n3",
+      "destino": "Venta",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn4",
+      "origen": "n4",
+      "destino": "ComprobanteTributario",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn5",
+      "origen": "n5",
+      "destino": "OrdenDevolucion",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn6",
+      "origen": "n6",
+      "destino": "ItemReabastecimiento",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn7",
+      "origen": "n7",
+      "destino": "ProductoRetirado",
+      "tipo": "nota",
+      "capa": "notas"
+    },
+    {
+      "id": "nn8",
+      "origen": "n8",
+      "destino": "ReglaAlertaVencimiento",
+      "tipo": "nota",
+      "capa": "notas"
+    }
+  ]
+}
