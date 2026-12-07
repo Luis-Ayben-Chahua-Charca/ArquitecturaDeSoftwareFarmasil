@@ -708,7 +708,7 @@
   "tipo": "ESP",
   "archivo": "03-especificaciones.md",
   "linea": 176,
-  "nombre": "Actualización de comprobante tributario",
+  "nombre": "Consulta de comprobantes tributarios",
   "edu": "EDU-0003",
   "ila": "ILA-0010",
   "fase": "Leer"

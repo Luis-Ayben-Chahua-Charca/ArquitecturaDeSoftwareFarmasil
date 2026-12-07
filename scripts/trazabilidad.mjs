@@ -18,11 +18,13 @@ function fichas(archivo, campo, tipo) {
     const m = l.match(new RegExp(`^\\| ${campo} \\| ((?:EDU|ILA|ESP|RNF)-\\d{4}) \\|`));
     if (!m) return;
     const entrada = { tipo, archivo, linea: i + 1 };
-    for (let k = i + 1; k < lineas.length && lineas[k].startsWith('|'); k++) {
+    // La ficha termina en la primera línea que no es de tabla o donde empieza la siguiente ficha:
+    // algunas van pegadas sin línea en blanco (ESP-0010 y ESP-0011).
+    for (let k = i + 1; k < lineas.length && lineas[k].startsWith('|') && !lineas[k].startsWith(`| ${campo} |`); k++) {
       const c = lineas[k].match(/^\| ([^|]+?) \| (.*) \|$/);
       if (!c) continue;
-      if (c[1] === 'Nombre') entrada.nombre = c[2];
-      if (c[1] === 'Atributo de calidad') entrada.atributo = c[2];
+      if (c[1] === 'Nombre') entrada.nombre ??= c[2];
+      if (c[1] === 'Atributo de calidad') entrada.atributo ??= c[2];
     }
     indice[m[1]] = entrada;
   });
